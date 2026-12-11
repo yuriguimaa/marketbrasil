@@ -98,13 +98,26 @@ async function historyOf(symbol: string, period: Period): Promise<History | null
 export const PERF_DAYS = [5, 7, 21, 30, 63, 91, 126, 183, 252, 365] as const;
 
 /**
- * Fechamento de N pregões atrás, para cada N de PERF_DAYS. Se o histórico não cobrir ao menos 90% da janela,
- * a janela fica de fora: "12 meses" calculado sobre 3 meses de dados seria um número errado com rótulo certo.
- * (A folga cobre feriados: um ano tem uns 250 pregões, não 252.)
+ * Fechamento de referência para cada janela de PERF_DAYS, procurado pela data e não pela contagem de barras:
+ * históricos longos de alguns provedores vêm espaçados (o de cripto chega com uma barra a cada ~4 dias).
+ * Bolsa conta pregões (252 por ano); cripto, que negocia todo dia, conta dias corridos.
+ * Se o histórico não alcança a data, a janela fica de fora: "12 meses" calculado sobre 3 meses seria um
+ * número errado com rótulo certo. A folga de 10% cobre feriados e fins de semana nas pontas.
  */
-export function perfRefs(bars: Bar[]): Record<number, number> {
-  const have = bars.length - 1;
-  return Object.fromEntries(PERF_DAYS.filter((d) => have >= d * 0.9).map((d) => [d, bars[Math.max(0, have - d)].close]));
+export function perfRefs(bars: Bar[], calendarDays = false): Record<number, number> {
+  if (bars.length < 2) return {};
+  const DAY = 86400;
+  const last = bars[bars.length - 1].time;
+  const out: Record<number, number> = {};
+  for (const d of PERF_DAYS) {
+    const span = (calendarDays ? d : (d * 365) / 252) * DAY;
+    const target = last - span;
+    if (bars[0].time > target + span * 0.1) continue; // histórico não chega até lá
+    let ref = bars[0];
+    for (const b of bars) { if (b.time > target) break; ref = b; }
+    out[d] = ref.close;
+  }
+  return out;
 }
 
 /** Executa `fn` para cada item com no máximo `limit` em paralelo (respeita os limites dos provedores). */
@@ -226,7 +239,7 @@ export async function buildApp(): Promise<FastifyInstance> {
           const r = await cached(`perf:${s}`, 30 * 60_000, async () => {
             const h = await historyOf(s, '1A');
             if (!h) throw new Error('sem histórico');
-            return perfRefs(h.bars);
+            return perfRefs(h.bars, s in COINGECKO_IDS);
           });
           refs[s] = r;
         } catch { /* ativo fica sem variação */ }

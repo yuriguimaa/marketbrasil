@@ -27,24 +27,35 @@ test('descarta preços zerados ou inválidos', () => {
   assert.equal(cleanBars([bar(1, 0), bar(2, Number.NaN), bar(3, 5)]).length, 1);
 });
 
-test('referências de variação usam o fechamento de N pregões atrás', async () => {
+const D = 86400;
+/** Barras diárias de pregão (sem fins de semana), uma por dia útil, terminando em `n` barras. */
+const tradingDays = (n: number) => {
+  const out: Bar[] = [];
+  for (let t = 0; out.length < n; t += D) { const wd = new Date(t * 1000).getUTCDay(); if (wd % 6) out.push(bar(t, 100 + out.length)); }
+  return out;
+};
+
+test('bolsa: referência de 21 pregões fica perto de um mês atrás', async () => {
   const { perfRefs } = await import('../src/app.js');
-  const bars = Array.from({ length: 300 }, (_, i) => bar(i, 100 + i));
+  const bars = tradingDays(300);
   const r = perfRefs(bars);
-  assert.equal(r[5], 394);
-  assert.equal(r[252], 147);
-  assert.equal(r[365], undefined); // 299 pregões não cobrem 365
+  const back = bars[bars.length - 1].close - r[21];
+  assert.ok(back >= 20 && back <= 23, `voltou ${back} pregões`);
+  assert.ok(r[252]);
 });
 
-test('ano com feriados (250 pregões) ainda conta como 12 meses', async () => {
+test('cripto espaçada (uma barra a cada 4 dias): 7 dias olha 7 dias atrás, não 7 barras', async () => {
   const { perfRefs } = await import('../src/app.js');
-  const r = perfRefs(Array.from({ length: 251 }, (_, i) => bar(i, 100 + i)));
-  assert.equal(r[252], 100);
+  const bars = Array.from({ length: 92 }, (_, i) => bar(i * 4 * D, 100 + i));
+  const r = perfRefs(bars, true);
+  assert.equal(r[7], 100 + 89); // 8 dias atrás (2 barras), não 28
+  assert.equal(r[91], 100 + 68);
 });
 
-test('histórico de 3 meses não vira variação de 12 meses', async () => {
+test('histórico de 3 meses não vira variação de 6 ou 12 meses', async () => {
   const { perfRefs } = await import('../src/app.js');
-  const r = perfRefs(Array.from({ length: 92 }, (_, i) => bar(i, 100 + i)));
+  const bars = Array.from({ length: 92 }, (_, i) => bar(i * D, 100 + i));
+  const r = perfRefs(bars, true);
   assert.ok(r[91]);
   assert.equal(r[183], undefined);
   assert.equal(r[365], undefined);
