@@ -400,7 +400,8 @@ table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-
 @keyframes starPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* .cx-motion: página de Cartões, onde a animação da troca foi pedida explicitamente */
+  :not(.cx-motion, .cx-motion *), :not(.cx-motion *)::before, :not(.cx-motion *)::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
 /* ---------- Brilho que segue o cursor ---------- */
@@ -767,4 +768,170 @@ main:focus { outline: none; }
   .cmp-picker { width: 100%; }
   .cmp-period { margin-left: 0; width: 100%; overflow-x: auto; }
   .cmp-table th:first-child, .cmp-table td:first-child { min-width: 140px; }
+}
+
+/* ===== Cartões XP ===== */
+.cx-hero {
+  --cx-ease: cubic-bezier(0.2, 0, 0, 1);
+  position: relative; overflow: hidden; padding: 22px 22px 18px;
+  background: radial-gradient(120% 90% at 85% 0%, rgba(76, 141, 255, 0.16), transparent 55%),
+              radial-gradient(90% 80% at 0% 100%, rgba(179, 148, 247, 0.08), transparent 60%), var(--panel);
+}
+.cx-hero-text { max-width: 560px; }
+.cx-hero-text h2 { font-size: 24px; margin: 6px 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
+.cx-hero-text p { color: var(--text-2); margin: 0; text-wrap: pretty; }
+.cx-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.cx-eyebrow.up { color: var(--up); }
+
+.cx-deck { --drag: 0px; position: relative; height: 270px; margin: 18px 0 6px; perspective: 1400px; touch-action: pan-y; user-select: none; cursor: grab; }
+.cx-deck[data-dragging='true'] { cursor: grabbing; }
+.cx-deck[data-dragging='true'] .cx-card { transition-duration: 0ms; }
+.cx-card {
+  --tx: 0; --ty: 0;
+  position: absolute; left: 50%; top: 50%; width: 300px; aspect-ratio: 1.586;
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 16px;
+  transform: translate(calc(-50% + var(--drag)), -50%)
+             translateX(calc(var(--o) * 58%))
+             translateZ(calc(var(--abs) * -140px))
+             rotateY(calc(var(--o) * -22deg));
+  z-index: calc(10 - var(--abs));
+  transform-style: preserve-3d;
+  transition-property: transform;
+  transition-duration: 650ms;
+  transition-timing-function: var(--cx-ease);
+}
+.cx-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: rgba(6, 9, 14, 0.5); transition: opacity 450ms var(--cx-ease);
+}
+.cx-card[data-active='true']::after { opacity: 0; }
+.cx-card:not([data-active='true']):hover::after { opacity: 0.25; }
+.cx-card[data-active='true'] { cursor: pointer; transform: translate(calc(-50% + var(--drag)), -54%) scale(1.04); }
+.cx-card:focus-visible { outline: none; }
+.cx-card:focus-visible .cx-front { box-shadow: 0 0 0 2px var(--accent), 0 24px 50px -18px rgba(0, 0, 0, 0.9); }
+.cx-card:active:not([data-active='true']) .cx-tilt { scale: 0.96; }
+.cx-spin, .cx-tilt, .cx-flip { position: absolute; inset: 0; border-radius: inherit; transform-style: preserve-3d; }
+/* giro de chegada: o cartão escolhido passa girando e assenta de frente */
+.cx-spin.go { animation: cx-spin 900ms var(--cx-ease) both; }
+@keyframes cx-spin {
+  from { transform: translateX(calc(var(--sd) * 30%)) rotateY(calc(var(--sd) * 180deg)) translateZ(-40px); }
+  to { transform: none; }
+}
+.cx-tilt {
+  transform: rotateX(calc(var(--ty) * -12deg)) rotateY(calc(var(--tx) * 16deg));
+  transition-property: transform, scale; transition-duration: 180ms, 150ms; transition-timing-function: var(--cx-ease);
+}
+/* virar frente/verso ao clicar no cartão da frente */
+.cx-flip { transition: transform 750ms var(--cx-ease); }
+.cx-card[data-flipped='true'] .cx-flip { transform: rotateY(180deg); }
+.cx-card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cx-back { transform: rotateY(180deg); padding: 0 !important; justify-content: flex-start !important; }
+.cx-card.graphite .cx-back { background: linear-gradient(135deg, #3a3f47, #1b1d22); }
+.cx-card.black .cx-back { background: linear-gradient(135deg, #1d1f23, #060607); }
+.cx-card.metal .cx-back { color: #15181d; background: linear-gradient(120deg, #9aa0a8, #eceef0 40%, #a9afb7 70%, #dfe2e5); }
+.cx-stripe { display: block; height: 22%; margin-top: 9%; background: #050506; }
+.cx-back-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 18px; }
+.cx-sign { font-size: 12px; font-style: italic; padding: 5px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.85); color: #20242b; }
+.cx-back-row { font-size: 12px; font-weight: 600; }
+.cx-back-row small { display: block; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; }
+.cx-back-hint { position: absolute; right: 14px; bottom: 10px; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; }
+.cx-flip-hint {
+  position: absolute; left: 50%; bottom: -26px; translate: -50% 0; white-space: nowrap;
+  font-size: 11px; color: var(--text-3); animation: cx-hint 400ms 500ms var(--cx-ease) both;
+}
+@keyframes cx-hint { from { opacity: 0; transform: translateY(-4px); } }
+.cx-scramble { font-variant-numeric: tabular-nums; }
+
+.cx-card-face {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px;
+  color: #f2f4f7; text-align: left;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -18px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 300ms var(--cx-ease);
+}
+.cx-card.graphite .cx-front { background: linear-gradient(135deg, #4a5059 0%, #262a31 55%, #17191d 100%); }
+.cx-card.black .cx-front { background: linear-gradient(135deg, #2a2d33 0%, #101113 50%, #050506 100%); }
+.cx-card.metal .cx-front {
+  color: #15181d;
+  background: linear-gradient(120deg, #8d939b 0%, #e9ecef 28%, #a9afb7 46%, #f6f7f8 62%, #9aa0a8 100%);
+}
+.cx-card-top { display: flex; align-items: baseline; gap: 6px; }
+.cx-card-top b { font-size: 22px; font-style: italic; font-weight: 800; letter-spacing: 0.02em; }
+.cx-card-top i { font-size: 11px; opacity: 0.75; }
+.cx-chip {
+  margin-left: auto; width: 34px; height: 26px; border-radius: 5px;
+  background: linear-gradient(135deg, #d8c08a, #9c8452 60%, #e3cf9d);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.cx-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; }
+.cx-mark {
+  font-weight: 900; font-size: 20px; padding: 4px 7px; border-radius: 6px; line-height: 1;
+  border: 1.5px solid currentColor; opacity: 0.9;
+}
+.cx-card-name { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
+/* faixa de brilho: varre o cartão quando ele é escolhido e segue o ponteiro depois */
+.cx-shine {
+  position: absolute; inset: -40%; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+  transform: translateX(-70%);
+  transition: transform 900ms var(--cx-ease);
+}
+.cx-card[data-active='true'] .cx-shine { transform: translateX(calc(40% + var(--tx) * 30%)); transition-duration: 900ms; }
+.cx-pop {
+  position: absolute; top: -10px; right: 14px; z-index: 2; font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: #fff; background: var(--accent);
+  opacity: 0; transform: translateY(6px);
+  transition-property: opacity, transform; transition-duration: 300ms; transition-timing-function: var(--cx-ease);
+}
+.cx-card[data-active='true'] .cx-pop { opacity: 1; transform: none; transition-delay: 250ms; }
+
+.cx-dots { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.cx-dot {
+  font: inherit; font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  color: var(--text-2); background: transparent; border: 1px solid var(--border);
+  transition-property: color, background-color, border-color, scale; transition-duration: 200ms, 200ms, 200ms, 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.cx-dot:hover { color: var(--text); border-color: var(--hover-border); }
+.cx-dot:active { scale: 0.96; }
+.cx-dot[aria-selected='true'] { color: var(--text); background: var(--accent-bg); border-color: var(--accent); }
+
+.cx-detail { margin-top: 12px; padding: 20px 22px; }
+.cx-detail-head h2 { margin: 6px 0 4px; font-size: 22px; }
+.cx-detail-head p { margin: 0; color: var(--text-2); max-width: 640px; text-wrap: pretty; }
+.cx-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 14px; }
+.cx-fact { padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border-soft); }
+.cx-fact > span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 6px; }
+.cx-fact b { font-size: 14px; font-weight: 600; }
+.cx-highlights { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cx-highlights li { font-size: 12px; padding: 5px 10px; border-radius: 999px; color: var(--accent); background: var(--accent-bg); }
+
+/* ficha do cartão: entra em blocos escalonados a cada troca */
+.cx-rise { opacity: 0; transform: translateX(calc(var(--dir, 1) * 28px)); filter: blur(4px); animation: cx-rise 420ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+.cx-fact:nth-child(1) { animation-delay: 90ms; }
+.cx-fact:nth-child(2) { animation-delay: 150ms; }
+.cx-fact:nth-child(3) { animation-delay: 210ms; }
+.cx-fact:nth-child(4) { animation-delay: 270ms; }
+.cx-highlights.cx-rise { animation-delay: 350ms; }
+@keyframes cx-rise { to { opacity: 1; transform: none; filter: blur(0); } }
+
+.cx-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.cx-benefits li { display: flex; gap: 8px; font-size: 13px; color: var(--text-2); }
+.cx-benefits li span { color: var(--up); }
+.cx-table th .best-badge { margin-left: 6px; font-size: 10px; }
+.cx-table tbody th { color: var(--text-3); font-weight: 500; text-align: left; white-space: nowrap; }
+.cx-table td { white-space: normal; min-width: 180px; }
+.cx-when { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--border-soft); }
+.cx-when p { margin: 6px 0 0; font-size: 13px; color: var(--text-2); text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .cx-deck { height: 210px; }
+  .cx-card { width: 230px; transform: translate(calc(-50% + var(--drag)), -50%) translateX(calc(var(--o) * 42%)) translateZ(calc(var(--abs) * -160px)) rotateY(calc(var(--o) * -24deg)); }
+  .cx-facts { grid-template-columns: 1fr 1fr; }
+  .cx-benefits, .cx-when { grid-template-columns: 1fr; }
+  .cx-hero-text h2 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* animação pedida explicitamente nesta página: fica, só sem a inclinação que segue o ponteiro */
+  .cx-tilt { transform: none; }
 }

@@ -35,6 +35,7 @@ const Crypto = lazy(() => import('./pages/Crypto'));
 const ETFs = lazy(() => import('./pages/ETFs'));
 const Rankings = lazy(() => import('./pages/Rankings'));
 const Comparator = lazy(() => import('./pages/Comparator'));
+const Cards = lazy(() => import('./pages/Cards'));
 const AssetPage = lazy(() => import('./pages/AssetPage'));
 const Watchlist = lazy(() => import('./pages/Watchlist'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
@@ -69,6 +70,7 @@ function App() {
         <Route path="/etfs" element={page(<ETFs />)} />
         <Route path="/rankings" element={page(<Rankings />)} />
         <Route path="/comparador" element={page(<Comparator />)} />
+        <Route path="/cartoes" element={page(<Cards />)} />
         <Route path="/analise" element={<LegacyAnalysis />} />
         <Route path="/ativo/:symbol" element={page(<AssetPage />)} />
         <Route path="/watchlist" element={page(<Watchlist />)} />
