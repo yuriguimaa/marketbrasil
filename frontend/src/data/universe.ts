@@ -89,6 +89,7 @@ export const BR_MACRO = [
   ...mk('BR', 'rate', 'PCT', 'BCB', [
     ['CDI', 'CDI (a.a.)', 'Juros', 13.65, 0.001],
     ['SELIC', 'Taxa Selic Meta (a.a.)', 'Juros', 13.75, 0.001],
+    ['IPCA', 'IPCA (% no mês)', 'Inflação', 0.39, 0.05],
   ], 2),
 ];
 

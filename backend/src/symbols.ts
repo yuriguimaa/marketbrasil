@@ -20,4 +20,5 @@ export const US_SYMBOLS = new Set([
   'SPY', 'QQQ', 'IWM', 'DIA', 'VOO', 'VTI', 'GLD', 'TLT', 'ARKK', 'O', 'PLD', 'AMT', 'EQIX', 'SPG', 'VICI',
 ]);
 
-export const BCB_SERIES: Record<string, number> = { SELIC: 432, CDI: 4389 };
+// 432 = Selic meta (% a.a.), 4389 = CDI anualizado base 252 (% a.a.), 433 = IPCA (% no mês)
+export const BCB_SERIES: Record<string, number> = { SELIC: 432, CDI: 4389, IPCA: 433 };

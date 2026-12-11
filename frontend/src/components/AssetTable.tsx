@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useFlip, useTransitionNavigate } from '../lib/motion';
 import type { Asset, Fundamentals, Quote } from '../types';
 import { compact, dirClass, num, pct, price, signed } from '../lib/format';
 import { fundamentalsSync, perf, useMarket } from '../services/marketData';
@@ -51,7 +51,9 @@ interface Props {
 export function AssetTable({ assets, columns, defaultSort, limit, maxHeight, empty = 'Nenhum ativo encontrado.' }: Props) {
   const quotes = useMarket((s) => s.quotes);
   const sparks = useMarket((s) => s.sparks);
-  const nav = useNavigate();
+  const nav = useTransitionNavigate();
+  const body = useRef<HTMLTableSectionElement>(null);
+  useFlip(body); // quando a ordem muda (cotação nova ou clique no cabeçalho), as linhas deslizam
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | undefined>(defaultSort);
 
   const rows = useMemo(() => {
@@ -90,9 +92,9 @@ export function AssetTable({ assets, columns, defaultSort, limit, maxHeight, emp
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody ref={body}>
           {rows.map((r) => (
-            <tr key={r.a.symbol} className="click" tabIndex={0} aria-label={`Abrir ${r.a.symbol}, ${r.a.name}`}
+            <tr key={r.a.symbol} data-flip={r.a.symbol} className="click" tabIndex={0} aria-label={`Abrir ${r.a.symbol}, ${r.a.name}`}
               onClick={() => nav('/ativo/' + r.a.symbol)}
               onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); nav('/ativo/' + r.a.symbol); } }}>
               {columns.map((c) => <td key={c.key} className={(c.left ? 'l ' : '') + (c.className ?? '')}>{c.render(r)}</td>)}

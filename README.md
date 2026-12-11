@@ -1,8 +1,8 @@
 # MarketBrasil
 
-Plataforma de acompanhamento dos mercados brasileiro, americano e cripto: cotações, gráficos interativos (TradingView Lightweight Charts), indicadores técnicos e fundamentalistas, rankings, watchlists, carteira e notícias.
+Plataforma de acompanhamento dos mercados brasileiro, americano e cripto: cotações, gráficos interativos (TradingView Lightweight Charts), indicadores técnicos e fundamentalistas, rankings, comparador de ativos, watchlists, carteira e notícias.
 
-Não há cadastro nem login: watchlists, carteira e preferências ficam salvas no navegador.
+O site funciona sem cadastro: watchlists, carteira e preferências ficam salvas no navegador. A conta é opcional (veja abaixo).
 
 ## Como rodar
 
@@ -41,7 +41,7 @@ O backend (Fastify) serve o `frontend/dist` com gzip, cache, cabeçalhos de segu
 |---|---|---|
 | Criptomoedas (preço, volume, market cap, histórico) | CoinGecko | não precisa |
 | Dólar USD/BRL | AwesomeAPI | não precisa |
-| Selic e CDI | Banco Central (SGS) | não precisa |
+| Selic, CDI e IPCA | Banco Central (SGS 432, 4389 e 433) | não precisa |
 | Notícias do mercado brasileiro | RSS (InfoMoney, Money Times, E-Investidor, Exame, Seu Dinheiro) | não precisa |
 | B3 (ações, FIIs, ETFs, BDRs, Ibovespa) | brapi.dev | `BRAPI_TOKEN` (sem token: só PETR4, VALE3, MGLU3, ITUB4) |
 | EUA (ações, ETFs, REITs) | Finnhub | `FINNHUB_TOKEN` |
@@ -50,12 +50,26 @@ Copie `backend/.env.example` para `backend/.env` e preencha as chaves. Elas fica
 
 Ativos sem provedor conectado mostram **dados fictícios marcados como DEMO**. Cotações reais vêm marcadas como **AO VIVO** ou **ATRASO 15MIN**, com o horário da última atualização.
 
+## Comparador de Ativos
+
+Em `/comparador` (o antigo `/analise` redireciona para lá), até 5 ativos lado a lado contra CDI, Ibovespa e IPCA:
+
+- **Gráfico**: rentabilidade acumulada desde o início comum do período, com tooltip único e legenda que oculta linhas.
+- **Indicadores**: rentabilidade no período e anualizada, % do CDI, volatilidade, máximo drawdown, Sharpe e fundamentos. O melhor valor entre os ativos ganha destaque; os benchmarks não concorrem.
+- **Frequência comum**: históricos longos chegam semanais, então todas as séries são levadas à mesma frequência antes de calcular volatilidade e Sharpe.
+- **Link**: o estado fica na URL (`?ativos=PETR4,VALE3&bench=CDI,IBOV&periodo=1A`), e "Copiar link" compartilha a comparação.
+- **Salvos**: as comparações salvas ficam no navegador e, com login, na tabela `saved_comparisons` (migração `002`).
+
+## Animações
+
+Rolagem com inércia (só mouse), transição entre páginas com menu e barra fixos, painéis que surgem ao rolar, barra de progresso de leitura, odômetro nos preços, sparklines que se desenham e reordenação animada de tabelas. Tudo em [frontend/src/lib/motion.ts](frontend/src/lib/motion.ts) e no fim de `styles.css`, sem bibliotecas. Com "reduzir movimento" ligado no sistema (no Windows: Configurações › Acessibilidade › Efeitos visuais › Efeitos de animação), as animações são desligadas.
+
 ## Conta e carteira (opcional)
 
 O site é aberto e funciona sem login. Quem cria uma conta guarda a carteira no Supabase e acessa de qualquer dispositivo; sem conta, a carteira fica no navegador.
 
 - **Login**: e-mail e senha (Supabase Auth). A biblioteca só é baixada por quem usa o login.
-- **Banco**: tabela `portfolio_transactions` com RLS. Cada pessoa só lê e altera as próprias operações. Esquema em [supabase/migrations](supabase/migrations).
+- **Banco**: tabelas `portfolio_transactions` e `saved_comparisons` com RLS. Cada pessoa só lê e altera os próprios dados. Esquema em [supabase/migrations](supabase/migrations).
 - **Importação da B3**: Extrato de Negociação ou Posição em Excel, da Área do Investidor. O arquivo é lido no navegador e não é enviado ao servidor.
 - **Configuração**: copie `frontend/.env.example` para `frontend/.env.local` e informe a URL do projeto e a chave publicável (pública por definição; a proteção vem do RLS). Sem essas variáveis o botão "Entrar" não aparece.
 

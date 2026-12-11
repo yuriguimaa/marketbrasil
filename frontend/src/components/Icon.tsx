@@ -23,6 +23,8 @@ const P: Record<string, string> = {
   back: 'M15 18l-6-6 6-6',
   calendar: 'M4 6a2 2 0 012-2h12a2 2 0 012 2v13a2 2 0 01-2 2H6a2 2 0 01-2-2zM4 10h16M8 2v4M16 2v4M8 14h2M14 14h2M8 17h2',
   info: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.01',
+  compare: 'M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4',
+  link: 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',
 };
 
 /** Marca MarketBrasil: cabeça de touro geométrica (mercado em alta). */

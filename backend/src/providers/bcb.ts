@@ -22,7 +22,7 @@ async function series(sym: string, n: number): Promise<{ time: number; value: nu
 }
 
 export const bcb: Provider = {
-  id: 'bcb', name: 'Banco Central (SGS)', scope: 'Selic meta e CDI',
+  id: 'bcb', name: 'Banco Central (SGS)', scope: 'Selic meta, CDI e IPCA',
   enabled: () => true,
   note: 'API oficial, sem chave. Atualização diária.',
   supports: (s: string) => s in BCB_SERIES,

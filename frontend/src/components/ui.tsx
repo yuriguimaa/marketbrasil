@@ -6,6 +6,7 @@ import { dirClass, pct, price, signed, timeHM } from '../lib/format';
 import { useMarket } from '../services/marketData';
 import { settingsRepo, useRepo, watchlistRepo } from '../services/storage';
 import { Icon } from './Icon';
+import { reducedMotion } from '../lib/motion';
 
 export const Sparkline = memo(function Sparkline({ data, width = 84, height = 30, up }: { data: number[]; width?: number; height?: number; up?: boolean }) {
   if (!data || data.length < 2) return <svg width={width} height={height} />;
@@ -20,24 +21,73 @@ export const Sparkline = memo(function Sparkline({ data, width = 84, height = 30
   return (
     <svg width={width} height={height} className="spark" aria-hidden="true">
       <line x1="0" x2={width} y1={base} y2={base} stroke="var(--border)" strokeDasharray="2 3" strokeWidth="1" />
-      <polyline points={pts.join(' ')} fill="none" stroke={col} strokeWidth="1.4" strokeLinejoin="round" />
+      {/* pathLength=1 permite desenhar a linha com stroke-dashoffset (ver .spark-line no CSS) */}
+      <polyline className="spark-line" pathLength={1} points={pts.join(' ')} fill="none" stroke={col} strokeWidth="1.4" strokeLinejoin="round" />
     </svg>
   );
 });
 
+const FLASH = {
+  up: [{ backgroundColor: 'rgba(31, 191, 117, .38)', color: '#eafff4' }, { backgroundColor: 'transparent' }],
+  down: [{ backgroundColor: 'rgba(239, 69, 82, .38)', color: '#fff0f1' }, { backgroundColor: 'transparent' }],
+};
+
 /**
  * Pisca o valor em verde/vermelho quando a cotação muda (como num terminal de negociação).
- * O `key` remonta o span para reiniciar a animação a cada tick.
+ * Usa a Web Animations API: reinicia a cada tick sem remontar o conteúdo (o odômetro dentro
+ * dele continua rolando de onde estava) e sem forçar layout.
  */
 export function Flash({ value, children, className = '' }: { value?: number; children: ReactNode; className?: string }) {
   const prev = useRef(value);
-  const [tick, setTick] = useState<{ n: number; dir: 'up' | 'down' | '' }>({ n: 0, dir: '' });
+  const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const p = prev.current;
-    if (p != null && value != null && value !== p) setTick((t) => ({ n: t.n + 1, dir: value > p ? 'up' : 'down' }));
     prev.current = value;
+    const el = ref.current;
+    if (!el || p == null || value == null || value === p || reducedMotion()) return;
+    el.animate(FLASH[value > p ? 'up' : 'down'], { duration: 900, easing: 'cubic-bezier(.16, .84, .3, 1)' });
   }, [value]);
-  return <span key={tick.n} className={'flash ' + (tick.dir ? 'flash-' + tick.dir + ' ' : '') + className}>{children}</span>;
+  return <span ref={ref} className={'flash ' + className}>{children}</span>;
+}
+
+const DIGITS = [...'0123456789'];
+
+function OdometerDigit({ d, delay }: { d: number; delay: number }) {
+  // nasce no 0 e rola até o dígito no quadro seguinte; depois rola a cada mudança
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    const f = requestAnimationFrame(() => setShown(d));
+    return () => cancelAnimationFrame(f);
+  }, [d]);
+  return (
+    <span className="odo-d">
+      <span className="odo-strip" style={{ transform: `translateY(${-shown * 10}%)`, transitionDelay: delay + 'ms' }}>
+        {DIGITS.map((c) => <span key={c}>{c}</span>)}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Odômetro: cada dígito é uma fita de 0 a 9 que rola até o valor. As posições contam da direita,
+ * então "9,98" → "10,02" mantém as casas decimais no lugar. Leitores de tela leem o texto inteiro.
+ */
+export function Odometer({ text }: { text: string }) {
+  const chars = [...text];
+  const n = chars.length;
+  return (
+    <span className="odo">
+      <span className="sr-only">{text}</span>
+      <span className="odo-run" aria-hidden="true">
+        {chars.map((c, i) => {
+          const pos = n - i;
+          return c >= '0' && c <= '9'
+            ? <OdometerDigit key={'d' + pos} d={+c} delay={Math.min(i, 8) * 28} />
+            : <span key={'s' + pos + c} className="odo-c">{c}</span>;
+        })}
+      </span>
+    </span>
+  );
 }
 
 export const Change =({ v, box = false, d = 2 }: { v?: number; box?: boolean; d?: number }) => (
@@ -96,7 +146,7 @@ export function MarketCard({ a, label }: { a: Asset; label?: string }) {
   return (
     <Link to={'/ativo/' + a.symbol} className="mcard">
       <div className="t"><span className="lbl">{label ?? a.name}</span><SourceTag source={q?.source} delayMin={q?.delayMin} /></div>
-      <div className="p num"><Flash value={q?.price}>{q ? price(q.price, a) : '—'}</Flash></div>
+      <div className="p num"><Flash value={q?.price}>{q ? <Odometer text={price(q.price, a)} /> : '—'}</Flash></div>
       <div className={'c num ' + dirClass(q?.change)}>
         {isRate ? (q && q.change !== 0 ? signed(q.change) + ' p.p.' : 'estável') : <>{signed(q?.change, a.unit === 'PTS' ? 0 : undefined)} ({pct(q?.changePct)})</>}
       </div>

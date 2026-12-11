@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { stopSmoothScroll, useTransitionNavigate, useViewTransitionLinks } from '../lib/motion';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ALL_ASSETS, CLASS_LABEL } from '../data/universe';
@@ -19,7 +20,7 @@ const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
   ] },
   { group: 'Ferramentas', items: [
     ['/rankings', 'Rankings', 'ranking'],
-    ['/analise', 'Análise de Ativos', 'analysis'],
+    ['/comparador', 'Comparador de Ativos', 'compare'],
     ['/noticias', 'Notícias', 'news'],
     ['/calendario', 'Calendário Econômico', 'calendar'],
   ] },
@@ -68,7 +69,7 @@ function Search() {
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState(0);
   const ref = useRef<HTMLInputElement>(null);
-  const nav = useNavigate();
+  const nav = useTransitionNavigate();
   const quotes = useMarket((s) => s.quotes);
 
   const results = useMemo(() => {
@@ -158,7 +159,9 @@ function Clock() {
 export function Layout() {
   const [navOpen, setNavOpen] = useState(false);
   const loc = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useViewTransitionLinks();
+  // antes da pintura: a nova tela já nasce no topo (e a captura da transição também)
+  useLayoutEffect(() => { stopSmoothScroll(); window.scrollTo(0, 0); }, [loc.pathname]);
   return (
     <div className={'app' + (navOpen ? ' nav-open' : '')} onKeyDown={(e) => { if (e.key === 'Escape' && navOpen) setNavOpen(false); }}>
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
@@ -169,6 +172,7 @@ export function Layout() {
           <button className="icon-btn menu-btn" onClick={() => setNavOpen((v) => !v)} aria-label={navOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={navOpen}><Icon name="menu" /></button>
           <Search />
           <Clock />
+          <span className="scroll-progress" aria-hidden="true" />
         </header>
         <main id="conteudo" tabIndex={-1} className="content page-enter" key={loc.pathname}>
           <ErrorBoundary resetKey={loc.pathname}><Outlet /></ErrorBoundary>

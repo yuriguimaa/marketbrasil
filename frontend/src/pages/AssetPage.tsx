@@ -4,7 +4,7 @@ import { CLASS_LABEL, getAsset, hasFundamentals } from '../data/universe';
 import { PriceChart } from '../components/PriceChart';
 import { TradingViewChart, tvSymbol } from '../components/TradingViewChart';
 import { NewsRow, useNews } from '../components/NewsList';
-import { DemoNotice, Flash, Logo, MarketTag, Panel, Seg, SourceTag, StarButton } from '../components/ui';
+import { DemoNotice, Flash, Logo, MarketTag, Odometer, Panel, Seg, SourceTag, StarButton } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { loadFundamentals, loadHistory, perf, useMarket } from '../services/marketData';
 import { relatedTo } from '../services/news';
@@ -63,13 +63,14 @@ export default function AssetPage() {
       <div className="asset-head">
         <Logo a={a} />
         <div>
-          <h1>{a.symbol} <MarketTag a={a} /><span className="tag">{CLASS_LABEL[a.cls]}</span><StarButton symbol={a.symbol} /></h1>
+          <h1>{a.symbol} <MarketTag a={a} /><span className="tag">{CLASS_LABEL[a.cls]}</span><StarButton symbol={a.symbol} />
+            <Link to={'/comparador?ativos=' + a.symbol} className="btn sm compare-btn" title={'Comparar ' + a.symbol + ' com outros ativos'}><Icon name="compare" size={13} />Comparar</Link></h1>
           <div className="muted" style={{ fontSize: 12.5 }}>{a.name} · {a.exchange}{a.sector ? ' · ' + a.sector : ''}</div>
         </div>
         {tvOnly ? (
           <div className="dim" style={{ marginLeft: 'auto', textAlign: 'right', fontSize: 12, maxWidth: 260 }}>Cotação no gráfico abaixo, fornecida pelo TradingView (B3 com até 15 min de atraso).</div>
         ) : <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-          <div className="px num"><Flash value={q?.price}>{q ? (isRate ? price(q.price, a) : `${curr} ${price(q.price, a)}`) : '—'}</Flash></div>
+          <div className="px num"><Flash value={q?.price}>{q ? <Odometer text={isRate ? price(q.price, a) : `${curr} ${price(q.price, a)}`} /> : '—'}</Flash></div>
           <div className={'chgline num ' + dirClass(q?.change)}>
             {isRate ? signed(q?.change) + ' p.p.' : `${signed(q?.change, a.decimals ?? 2)} (${pct(q?.changePct)})`} <span className="dim" style={{ fontWeight: 400 }}>hoje</span>
           </div>
