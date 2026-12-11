@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createChart, LineStyle, type IChartApi, type ISeriesApi, type Time } from 'lightweight-charts';
 import { chartTheme } from '../PriceChart';
 import { pct } from '../../lib/format';
@@ -15,12 +15,30 @@ function valueAt(pts: Point[], t: number): number | undefined {
 const dateLabel = (t: number) => new Date(t * 1000).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 interface Tip { x: number; y: number; t: number }
+interface Range { from: number; to: number }
+
+/**
+ * Recalcula a rentabilidade a partir de `from`: com zoom, cada linha mostra quanto rendeu desde o
+ * início do trecho visível (senão a comparação do trecho fica distorcida pelo que veio antes).
+ */
+export function rebase(pts: Point[], from: number): Point[] {
+  const base = valueAt(pts, from) ?? pts[0]?.v;
+  if (base == null) return pts;
+  const k = 1 + base / 100;
+  return pts.map((p) => ({ t: p.t, v: ((1 + p.v / 100) / k - 1) * 100 }));
+}
+
+const ZOOM_STEP = 0.6;
 
 /**
  * Rentabilidade acumulada de todos os itens no mesmo eixo, com tooltip único
  * (data e valor de cada linha naquele dia, do maior para o menor).
  */
-export function PerformanceChart({ items, hidden, height = 380 }: { items: ComputedItem[]; hidden: Set<string>; height?: number }) {
+export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: {
+  items: ComputedItem[]; hidden: Set<string>; height?: number;
+  /** Rentabilidade de cada linha no trecho visível (null sem zoom), para a legenda acompanhar o gráfico. */
+  onZoomValues?: (v: Record<string, number | undefined> | null) => void;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const series = useRef(new Map<string, ISeriesApi<'Line'>>());
@@ -28,16 +46,26 @@ export function PerformanceChart({ items, hidden, height = 380 }: { items: Compu
   const [tip, setTip] = useState<Tip | null>(null);
   const [tipW, setTipW] = useState(180);
   const tipRef = useRef<HTMLDivElement>(null);
+  /** Trecho visível quando há zoom; null = período inteiro. */
+  const [range, setRange] = useState<Range | null>(null);
+  const zoomed = useRef(false);
+  zoomed.current = range != null;
+
+  // curvas exibidas: originais ou recalculadas a partir do início do zoom
+  const shown = useMemo(() => (range ? items.map((it) => ({ ...it, cumulative: rebase(it.cumulative, range.from) })) : items), [items, range]);
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
+    setRange(null);
     const chart = createChart(el, {
       ...chartTheme(height), width: el.clientWidth,
       localization: { locale: 'pt-BR', priceFormatter: (p: number) => (p > 0 ? '+' : '') + p.toFixed(1).replace('.', ',') + '%' },
       timeScale: { borderColor: '#222a37', rightOffset: 2, fixLeftEdge: true, fixRightEdge: true },
       crosshair: { ...chartTheme(height).crosshair, horzLine: { visible: false, labelVisible: false } },
-      handleScroll: false, handleScale: false,
+      // arrastar move; roda do mouse e pinça (toque e touchpad) dão zoom (a roda é tratada em onWheel)
+      handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+      handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: false, axisDoubleClickReset: false },
     });
     chartRef.current = chart;
     const map = new Map<string, ISeriesApi<'Line'>>();
@@ -56,12 +84,74 @@ export function PerformanceChart({ items, hidden, height = 380 }: { items: Compu
       if (!p.point || p.time == null || p.point.x < 0) { setTip(null); return; }
       setTip({ x: p.point.x, y: p.point.y, t: Number(p.time) });
     });
-    const ro = new ResizeObserver(() => { chart.applyOptions({ width: el.clientWidth }); chart.timeScale().fitContent(); });
+
+    // o trecho visível vira estado depois que o movimento assenta (recalcular a cada quadro pesaria)
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const first = Math.min(...items.flatMap((it) => it.cumulative.slice(0, 1).map((p) => p.t)));
+    const last = Math.max(...items.flatMap((it) => it.cumulative.slice(-1).map((p) => p.t)));
+    chart.timeScale().subscribeVisibleTimeRangeChange((r) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!r) return;
+        const from = Number(r.from), to = Number(r.to);
+        const full = from <= first + 86400 && to >= last - 86400;
+        setRange((prev) => (full ? null : prev && prev.from === from && prev.to === to ? prev : { from, to }));
+      }, 160);
+    });
+
+    // Roda do mouse dá zoom em volta do cursor; rolagem horizontal (touchpad) move no tempo.
+    // Com o gráfico já mostrando o período inteiro, girar para afastar rola a página normalmente,
+    // para o gráfico não prender quem só quer descer a página.
+    const lastIndex = Math.max(0, ...items.map((it) => it.cumulative.length - 1));
+    const onWheel = (e: WheelEvent) => {
+      const ts = chart.timeScale();
+      const r = ts.getVisibleLogicalRange();
+      if (!r) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        const shift = (e.deltaX / el.clientWidth) * (r.to - r.from);
+        ts.setVisibleLogicalRange({ from: r.from + shift, to: r.to + shift });
+        return;
+      }
+      const full = r.from <= 0.5 && r.to >= lastIndex - 0.5;
+      if (e.deltaY > 0 && full) return; // deixa a página rolar
+      e.preventDefault(); // senão a página rola (ou, com Ctrl, o navegador dá zoom na página inteira)
+      // linha (Firefox) e página valem mais que pixel; a pinça do touchpad chega com Ctrl e deltas pequenos
+      const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
+      zoomAt(chart, Math.exp(Math.max(-1, Math.min(1, dy * (e.ctrlKey ? 0.01 : 0.0025)))), e.clientX - el.getBoundingClientRect().left);
+    };
+    const onDbl = () => chart.timeScale().fitContent();
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('dblclick', onDbl);
+    // sem zoom, o gráfico acompanha a largura mostrando o período inteiro; com zoom, mantém o trecho escolhido
+    const ro = new ResizeObserver(() => {
+      chart.applyOptions({ width: el.clientWidth });
+      if (!zoomed.current) chart.timeScale().fitContent();
+    });
     ro.observe(el);
-    return () => { ro.disconnect(); chart.remove(); chartRef.current = null; series.current = new Map(); };
-    // `hidden` é aplicado no efeito abaixo, sem recriar o gráfico
+    return () => {
+      clearTimeout(timer); ro.disconnect();
+      el.removeEventListener('wheel', onWheel); el.removeEventListener('dblclick', onDbl);
+      chart.remove(); chartRef.current = null; series.current = new Map();
+    };
+    // `hidden` e o recálculo do zoom são aplicados nos efeitos abaixo, sem recriar o gráfico
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, height]);
+
+  // troca os dados pelos recalculados mantendo exatamente o trecho visível
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!chart) return;
+    const ts = chart.timeScale();
+    const logical = ts.getVisibleLogicalRange();
+    shown.forEach((it) => series.current.get(it.symbol)?.setData(it.cumulative.map((p) => ({ time: p.t as Time, value: p.v }))));
+    if (logical) ts.setVisibleLogicalRange(logical);
+  }, [shown]);
+
+  useEffect(() => {
+    if (!onZoomValues) return;
+    onZoomValues(range ? Object.fromEntries(shown.map((it) => [it.symbol, valueAt(it.cumulative, range.to)])) : null);
+  }, [shown, range, onZoomValues]);
 
   useEffect(() => {
     series.current.forEach((s, sym) => s.applyOptions({ visible: !hidden.has(sym) }));
@@ -70,7 +160,7 @@ export function PerformanceChart({ items, hidden, height = 380 }: { items: Compu
   useEffect(() => { if (tipRef.current) setTipW(tipRef.current.offsetWidth); }, [tip]);
 
   const rows = tip
-    ? items.filter((it) => !hidden.has(it.symbol))
+    ? shown.filter((it) => !hidden.has(it.symbol))
       .map((it) => ({ it, v: valueAt(it.cumulative, tip.t) }))
       .filter((r) => r.v != null)
       .sort((a, b) => b.v! - a.v!)
@@ -80,7 +170,19 @@ export function PerformanceChart({ items, hidden, height = 380 }: { items: Compu
 
   return (
     <div ref={wrap} className="cmp-chart" onMouseLeave={() => setTip(null)}>
-      <div ref={box} style={{ height }} role="img" aria-label={'Rentabilidade acumulada: ' + items.map((it) => `${it.symbol} ${pct(it.metrics.total)}`).join(', ')} />
+      <div className="cmp-zoom">
+        <span className="cmp-zoom-info">
+          {range
+            ? <>Rentabilidade desde <b>{dateLabel(range.from)}</b> até {dateLabel(range.to)}</>
+            : <span className="dim">Roda do mouse ou pinça para zoom · arraste para mover · duplo clique volta</span>}
+        </span>
+        <div className="cmp-zoom-btns" role="group" aria-label="Zoom do gráfico">
+          <button type="button" className="icon-btn" aria-label="Aproximar" title="Aproximar" onClick={() => chartRef.current && zoomAt(chartRef.current, ZOOM_STEP)}>+</button>
+          <button type="button" className="icon-btn" aria-label="Afastar" title="Afastar" disabled={!range} onClick={() => chartRef.current && zoomAt(chartRef.current, 1 / ZOOM_STEP)}>−</button>
+          <button type="button" className="btn sm" disabled={!range} onClick={() => chartRef.current?.timeScale().fitContent()}>Ver tudo</button>
+        </div>
+      </div>
+      <div ref={box} style={{ height, touchAction: 'pan-y' }} role="img" aria-label={'Rentabilidade acumulada: ' + items.map((it) => `${it.symbol} ${pct(it.metrics.total)}`).join(', ')} />
       {tip && rows.length > 0 && (
         <div ref={tipRef} className="cmp-tip" style={{ left: Math.max(4, left), top: 8 }}>
           <div className="cmp-tip-date">{dateLabel(tip.t)}</div>
@@ -97,8 +199,27 @@ export function PerformanceChart({ items, hidden, height = 380 }: { items: Compu
   );
 }
 
+/**
+ * Aproxima (`factor` < 1) ou afasta (> 1) o eixo do tempo em volta da coordenada `x` (padrão: centro).
+ * Limita a pelo menos 5 pontos visíveis; afastar além do período inteiro volta ao período inteiro.
+ */
+function zoomAt(chart: IChartApi, factor: number, x?: number) {
+  const ts = chart.timeScale();
+  const r = ts.getVisibleLogicalRange();
+  if (!r) return;
+  const width = r.to - r.from;
+  const pivot = x != null ? ts.coordinateToLogical(x) ?? (r.from + r.to) / 2 : (r.from + r.to) / 2;
+  const next = Math.max(5, width * factor);
+  const ratio = (pivot - r.from) / width;
+  ts.setVisibleLogicalRange({ from: pivot - next * ratio, to: pivot + next * (1 - ratio) });
+}
+
 /** Legenda clicável: cada item liga/desliga a linha no gráfico. */
-export function ChartLegend({ items, hidden, onToggle }: { items: ComputedItem[]; hidden: Set<string>; onToggle: (s: string) => void }) {
+export function ChartLegend({ items, hidden, onToggle, values }: {
+  items: ComputedItem[]; hidden: Set<string>; onToggle: (s: string) => void;
+  /** Com zoom: rentabilidade no trecho visível no lugar da do período inteiro. */
+  values?: Record<string, number | undefined> | null;
+}) {
   return (
     <div className="cmp-legend" role="group" aria-label="Linhas do gráfico">
       {items.map((it) => {
@@ -108,7 +229,10 @@ export function ChartLegend({ items, hidden, onToggle }: { items: ComputedItem[]
             title={(off ? 'Mostrar ' : 'Ocultar ') + it.symbol}>
             <i className={it.benchmark ? 'cmp-dash' : 'cmp-line'} style={{ color: it.color }} />
             <span>{it.symbol}</span>
-            <span className={'num ' + ((it.metrics.total ?? 0) >= 0 ? 'up' : 'down')}>{it.state === 'ready' ? pct(it.metrics.total) : '—'}</span>
+            {(() => {
+              const v = values ? values[it.symbol] : it.metrics.total;
+              return <span className={'num ' + ((v ?? 0) >= 0 ? 'up' : 'down')}>{it.state === 'ready' && v != null ? pct(v) : '—'}</span>;
+            })()}
           </button>
         );
       })}

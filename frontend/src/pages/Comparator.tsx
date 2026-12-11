@@ -127,6 +127,7 @@ export default function Comparator() {
 
   // ---------- legenda ----------
   const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const [zoomValues, setZoomValues] = useState<Record<string, number | undefined> | null>(null);
   const toggle = (s: string) => setHidden((h) => { const n = new Set(h); if (n.has(s)) n.delete(s); else n.add(s); return n; });
 
   // ---------- salvar e compartilhar ----------
@@ -198,8 +199,8 @@ export default function Comparator() {
             </>}>
             {anyLoading && !chartItems.length ? <CompareSkeleton /> : chartItems.length ? (
               <div className={anyLoading ? 'cmp-refreshing' : undefined}>
-                <PerformanceChart items={chartItems} hidden={hidden} />
-                <ChartLegend items={chartItems} hidden={hidden} onToggle={toggle} />
+                <PerformanceChart items={chartItems} hidden={hidden} onZoomValues={setZoomValues} />
+                <ChartLegend items={chartItems} hidden={hidden} onToggle={toggle} values={zoomValues} />
               </div>
             ) : <div className="empty">Nenhum histórico disponível para esta seleção.</div>}
           </Panel>
