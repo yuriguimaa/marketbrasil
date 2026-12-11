@@ -33,7 +33,21 @@ test('referências de variação usam o fechamento de N pregões atrás', async 
   const r = perfRefs(bars);
   assert.equal(r[5], 394);
   assert.equal(r[252], 147);
-  assert.equal(r[365], 100); // histórico curto: usa o mais antigo
+  assert.equal(r[365], undefined); // 299 pregões não cobrem 365
+});
+
+test('ano com feriados (250 pregões) ainda conta como 12 meses', async () => {
+  const { perfRefs } = await import('../src/app.js');
+  const r = perfRefs(Array.from({ length: 251 }, (_, i) => bar(i, 100 + i)));
+  assert.equal(r[252], 100);
+});
+
+test('histórico de 3 meses não vira variação de 12 meses', async () => {
+  const { perfRefs } = await import('../src/app.js');
+  const r = perfRefs(Array.from({ length: 92 }, (_, i) => bar(i, 100 + i)));
+  assert.ok(r[91]);
+  assert.equal(r[183], undefined);
+  assert.equal(r[365], undefined);
 });
 
 test('limite por pessoa usa x-real-ip só na Vercel', async () => {

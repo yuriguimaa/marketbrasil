@@ -97,9 +97,14 @@ async function historyOf(symbol: string, period: Period): Promise<History | null
 /** Pregões de referência para as variações (5 = semana, 21 = mês, 252 = ano; 7, 30, 91, 183 e 365 para cripto, que negocia todo dia). */
 export const PERF_DAYS = [5, 7, 21, 30, 63, 91, 126, 183, 252, 365] as const;
 
-/** Fechamento de N pregões atrás, para cada N de PERF_DAYS (o mais antigo disponível, se o histórico for curto). */
+/**
+ * Fechamento de N pregões atrás, para cada N de PERF_DAYS. Se o histórico não cobrir ao menos 90% da janela,
+ * a janela fica de fora: "12 meses" calculado sobre 3 meses de dados seria um número errado com rótulo certo.
+ * (A folga cobre feriados: um ano tem uns 250 pregões, não 252.)
+ */
 export function perfRefs(bars: Bar[]): Record<number, number> {
-  return Object.fromEntries(PERF_DAYS.map((d) => [d, bars[Math.max(0, bars.length - 1 - d)].close]));
+  const have = bars.length - 1;
+  return Object.fromEntries(PERF_DAYS.filter((d) => have >= d * 0.9).map((d) => [d, bars[Math.max(0, have - d)].close]));
 }
 
 /** Executa `fn` para cada item com no máximo `limit` em paralelo (respeita os limites dos provedores). */
