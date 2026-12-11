@@ -221,6 +221,8 @@ export function DemoNotice() {
   const backend = useMarket((s) => s.backend);
   const live = useMarket((s) => s.liveCount);
   const quotes = useMarket((s) => s.quotes);
+  // ainda verificando a API ou esperando as primeiras cotações: nada de aviso piscando (e empurrando o layout)
+  if (backend === 'checking' || (backend === 'online' && live === 0)) return null;
   if (backend === 'online' && live > 0) {
     // futuros da B3 não têm fonte gratuita: o aviso deles fica só na aba Futuros
     const demo = ALL_ASSETS.filter((a) => a.cls !== 'future' && quotes[a.symbol]?.source === 'demo');
@@ -235,7 +237,9 @@ export function DemoNotice() {
   return (
     <div className="notice">
       <b>Modo demonstração</b>
-      <span>Cotações, históricos e indicadores exibidos são fictícios. Inicie o backend (<code>npm run dev:api</code>) e configure as chaves das APIs para dados reais.</span>
+      {import.meta.env.DEV
+        ? <span>Cotações, históricos e indicadores exibidos são fictícios. Inicie o backend (<code>npm run dev:api</code>) e configure as chaves das APIs para dados reais.</span>
+        : <span>Não foi possível conectar ao serviço de cotações. Os valores exibidos são fictícios até a conexão voltar.</span>}
     </div>
   );
 }

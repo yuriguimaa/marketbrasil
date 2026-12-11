@@ -34,17 +34,28 @@ const toRow = (t: Transaction) => ({ id: t.id, symbol: t.symbol, side: t.side, q
 const fromRow = (r: Row): Transaction => ({ id: r.id, symbol: r.symbol, side: r.side, qty: Number(r.qty), price: Number(r.price), fees: Number(r.fees) || 0, date: r.trade_date, source: r.source });
 const same = (a: Transaction, b: Transaction) => a.symbol === b.symbol && a.side === b.side && a.qty === b.qty && a.price === b.price && (a.fees ?? 0) === (b.fees ?? 0) && a.date === b.date;
 
+async function fetchAll(): Promise<Row[]> {
+  const c = await getClient();
+  const all: Row[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await c.from(TABLE).select('id,symbol,side,qty,price,fees,trade_date,source').order('trade_date').order('created_at').range(from, from + 999);
+    if (error) throw error;
+    all.push(...(data as Row[]));
+    if (!data || data.length < 1000) break;
+  }
+  return all;
+}
+
 async function load(uid: string) {
   setStatus({ mode: 'cloud', loading: true, error: undefined });
   try {
-    const c = await getClient();
-    const all: Row[] = [];
-    for (let from = 0; ; from += 1000) {
-      const { data, error } = await c.from(TABLE).select('id,symbol,side,qty,price,fees,trade_date,source').order('trade_date').order('created_at').range(from, from + 999);
-      if (error) throw error;
-      all.push(...(data as Row[]));
-      if (!data || data.length < 1000) break;
-    }
+    let all: Row[];
+    // Uma alteração feita durante o carregamento ainda pode estar a caminho do banco: espera a fila
+    // esvaziar e lê de novo, senão a leitura antiga apagaria da tela o que acabou de ser salvo.
+    do {
+      await queue.catch(() => {});
+      all = await fetchAll();
+    } while (pending > 0 && userId === uid);
     if (userId !== uid) return; // trocou de conta no meio do caminho
     cloud = all.map(fromRow);
     setStatus({ loading: false });
@@ -108,16 +119,21 @@ export function usePortfolioStatus(): PortfolioStatus { return useSyncExternalSt
 /** Leva as operações salvas neste navegador para a conta e limpa a cópia local. */
 export async function moveLocalToAccount(): Promise<number> {
   if (status.mode !== 'cloud' || status.loading) throw new Error('Entre na sua conta primeiro.');
-  const local = localPortfolioRepo.get();
-  const have = new Set(cloud.map((t) => t.id));
-  const add = local.filter((t) => !have.has(t.id)).map((t) => ({ ...t, source: 'local' as const }));
-  const c = await getClient();
-  for (let i = 0; i < add.length; i += 500) {
-    const { error } = await c.from(TABLE).upsert(add.slice(i, i + 500).map(toRow), { onConflict: 'user_id,id' });
-    if (error) throw error;
-  }
-  cloud = [...cloud, ...add];
-  localPortfolioRepo.set([]);
-  emit();
-  return add.length;
+  // entra na mesma fila das outras gravações, para não concorrer com uma alteração em andamento
+  const run = queue.catch(() => {}).then(async () => {
+    const local = localPortfolioRepo.get();
+    const have = new Set(cloud.map((t) => t.id));
+    const add = local.filter((t) => !have.has(t.id)).map((t) => ({ ...t, source: 'local' as const }));
+    const c = await getClient();
+    for (let i = 0; i < add.length; i += 500) {
+      const { error } = await c.from(TABLE).upsert(add.slice(i, i + 500).map(toRow), { onConflict: 'user_id,id' });
+      if (error) throw error;
+    }
+    cloud = [...cloud, ...add];
+    localPortfolioRepo.set([]);
+    emit();
+    return add.length;
+  });
+  queue = run.catch(() => {}); // uma falha aqui não pode travar as próximas gravações
+  return run;
 }

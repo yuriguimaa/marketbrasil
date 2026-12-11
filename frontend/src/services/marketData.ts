@@ -123,7 +123,10 @@ export const getQuote = (symbol: string): Quote | undefined => state.quotes[symb
 export const perf = (a: Asset, days: number): number | undefined => {
   const q = state.quotes[a.symbol];
   // nunca mistura cotação real com histórico fictício
-  if (q && q.source !== 'demo') return perfCache.get(a.symbol + ':' + days);
+  if (q && q.source !== 'demo') {
+    const ref = perfRefs.get(a.symbol)?.[days];
+    return ref ? (q.price / ref - 1) * 100 : undefined;
+  }
   return demoPerf(a, days);
 };
 
@@ -131,33 +134,20 @@ export const perf = (a: Asset, days: number): number | undefined => {
 let historySet = new Set<string>();
 let fundamentalsSet = new Set<string>();
 
-/** Variações calculadas a partir do histórico real (preenchido por warmPerf). */
-const perfCache = new Map<string, number>();
-let warmed = false;
+/** Fechamentos de referência (N pregões atrás) do histórico real, preenchidos por warmPerf. */
+const perfRefs = new Map<string, Record<number, number>>();
+let warmedAt = 0;
+/** Uma chamada em lote para todos os ativos (antes era um histórico de 1 ano por ativo). */
 async function warmPerf() {
-  if (warmed) return;
-  warmed = true;
-  // só ativos com histórico real, em lotes pequenos para respeitar os limites dos provedores
+  if (Date.now() - warmedAt < 30 * 60_000) return;
+  warmedAt = Date.now();
   const syms = Object.keys(lastLive).filter((s) => historySet.has(s) && getAsset(s)?.cls !== 'rate');
-  for (let i = 0; i < syms.length; i += 3) {
-    await Promise.all(syms.slice(i, i + 3).map(warmOne));
-  }
+  if (!syms.length) return;
+  const res = await api.perf(syms);
+  if (!res?.refs) { warmedAt = 0; return; } // tenta de novo no próximo ciclo
+  for (const [s, r] of Object.entries(res.refs)) perfRefs.set(s, r);
   state = { ...state };
   emit();
-}
-async function warmOne(sym: string) {
-  {
-    try {
-      const h = await loadHistory(sym, '1A');
-      if (h.source === 'demo' || h.bars.length < 2) return;
-      const price = lastLive[sym].q.price;
-      const bars = h.bars;
-      for (const d of [5, 7, 21, 63, 126, 252, 365]) {
-        const ref = bars[Math.max(0, bars.length - 1 - d)].close;
-        perfCache.set(sym + ':' + d, (price / ref - 1) * 100);
-      }
-    } catch { /* ignora */ }
-  }
 }
 
 const histCache = new Map<string, { at: number; h: History }>();
@@ -182,9 +172,12 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
   const key = symbol + ':' + period;
   if (state.backend === 'checking') await Promise.race([backendReady, new Promise((r) => setTimeout(r, 8000))]);
   let h: History | null = null;
+  // falha temporária (429, 5xx, rede): mostra o fictício agora, mas não o guarda, para tentar o real de novo
+  let failed = false;
   if (state.backend === 'online' && historySet.has(symbol)) {
     const r = await api.history(symbol, period);
     if (r?.bars?.length) h = { symbol, period, intraday: r.intraday, bars: r.bars, source: r.source };
+    else failed = true;
   }
   if (!h) {
     h = demoHistory(a, period);
@@ -196,7 +189,7 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
       h = { ...h, bars: h.bars.map((b) => ({ ...b, open: b.open * k, high: b.high * k, low: b.low * k, close: b.close * k })) };
     }
   }
-  histCache.set(key, { at: Date.now(), h });
+  if (!failed) histCache.set(key, { at: Date.now(), h });
   return h;
 }
 

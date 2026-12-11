@@ -41,6 +41,8 @@ export const api = {
     get<{ quotes: Record<string, Quote & { spark?: number[] }> }>('/quotes?symbols=' + encodeURIComponent(symbols.join(',')), 20000),
   history: (symbol: string, period: Period) =>
     get<{ bars: Bar[]; intraday: boolean; source: Quote['source'] }>(`/history?symbol=${encodeURIComponent(symbol)}&period=${period}`, 10000),
+  perf: (symbols: string[]) =>
+    get<{ refs: Record<string, Record<number, number>> }>('/perf?symbols=' + encodeURIComponent(symbols.join(',')), 30000),
   fundamentals: (symbol: string) => get<Fundamentals>(`/fundamentals?symbol=${encodeURIComponent(symbol)}`),
   calendar: () => get<EconCalendar>('/calendar', 30000),
   news: (q?: string, limit = 40) =>

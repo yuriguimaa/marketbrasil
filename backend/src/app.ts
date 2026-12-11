@@ -23,7 +23,8 @@ import { calendar } from './providers/calendar.js';
 import { getLogo } from './providers/logos.js';
 import { yahoo, YAHOO_SYMBOLS } from './providers/yahoo.js';
 import { B3_INDEX, B3_SYMBOLS, BCB_SERIES, COINGECKO_IDS, US_SYMBOLS } from './symbols.js';
-import { PERIODS, type Bar, type Period, type Provider, type Quotes } from './types.js';
+import { PERIODS, type Bar, type History, type Period, type Provider, type Quotes } from './types.js';
+import { cached } from './cache.js';
 
 // Fontes oficiais primeiro; o Yahoo (não oficial) só completa o que faltar.
 // No histórico vale o primeiro provedor que retornar dados.
@@ -52,6 +53,17 @@ const LOGO_CSP = "default-src 'none'; style-src 'unsafe-inline'";
 /** CORS: por padrão só a própria origem. ALLOWED_ORIGINS=https://a.com,https://b.com libera outras. */
 const allowedOrigins = new Set((process.env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean));
 
+/**
+ * Chave do limite por pessoa. Na Vercel todas as conexões chegam pelo proxy dela, então o IP do socket
+ * é o mesmo para todo mundo; o IP real vem em x-real-ip, que a Vercel sempre reescreve (não dá para forjar).
+ * Fora da Vercel, use TRUST_PROXY=1 atrás de um proxy reverso.
+ * Observação: o contador fica na memória de cada instância; um limite global exige um store compartilhado (Redis).
+ */
+export function clientKey(req: { ip: string; headers: Record<string, string | string[] | undefined> }): string {
+  const real = process.env.VERCEL ? req.headers['x-real-ip'] : undefined;
+  return (typeof real === 'string' && real) || req.ip;
+}
+
 // ---------- Utilitários ----------
 const parseSymbols = (raw?: string) => (raw ?? '').split(',').map((s) => s.trim().toUpperCase()).filter((s) => SYMBOL_RE.test(s)).slice(0, 300);
 
@@ -67,6 +79,33 @@ export function cleanBars(bars: Bar[]): Bar[] {
     const r = b.close / w[w.length >> 1];
     return r > 0.25 && r < 4;
   });
+}
+
+/** Histórico limpo do primeiro provedor que responder com dados (oficiais antes do Yahoo). */
+async function historyOf(symbol: string, period: Period): Promise<History | null> {
+  for (const p of QUOTE_PROVIDERS) {
+    if (!p.history || !p.supports(symbol)) continue;
+    try {
+      const h = await p.history(symbol, period);
+      if (h?.bars) h.bars = cleanBars(h.bars);
+      if (h && h.bars.length >= 2) return h;
+    } catch (e) { console.warn(`[history] ${p.id} ${symbol}:`, (e as Error).message); }
+  }
+  return null;
+}
+
+/** Pregões de referência para as variações (5 = semana, 21 = mês, 252 = ano; 7, 30, 91, 183 e 365 para cripto, que negocia todo dia). */
+export const PERF_DAYS = [5, 7, 21, 30, 63, 91, 126, 183, 252, 365] as const;
+
+/** Fechamento de N pregões atrás, para cada N de PERF_DAYS (o mais antigo disponível, se o histórico for curto). */
+export function perfRefs(bars: Bar[]): Record<number, number> {
+  return Object.fromEntries(PERF_DAYS.map((d) => [d, bars[Math.max(0, bars.length - 1 - d)].close]));
+}
+
+/** Executa `fn` para cada item com no máximo `limit` em paralelo (respeita os limites dos provedores). */
+async function mapLimit<T>(items: T[], limit: number, fn: (x: T) => Promise<void>) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
 }
 
 // ---------- Arquivos do frontend ----------
@@ -106,6 +145,7 @@ export async function buildApp(): Promise<FastifyInstance> {
     global: false,
     max: Number(process.env.RATE_LIMIT ?? 240),
     timeWindow: '1 minute',
+    keyGenerator: clientKey,
     errorResponseBuilder: () => ({ statusCode: 429, error: 'muitas requisições; tente novamente em 1 minuto' }),
   });
 
@@ -163,15 +203,32 @@ export async function buildApp(): Promise<FastifyInstance> {
     }, async (req, reply) => {
       const [symbol] = parseSymbols(req.query.symbol);
       if (!symbol) return reply.code(400).send({ error: 'símbolo inválido' });
-      for (const p of QUOTE_PROVIDERS) {
-        if (!p.history || !p.supports(symbol)) continue;
-        try {
-          const h = await p.history(symbol, req.query.period);
-          if (h?.bars) h.bars = cleanBars(h.bars);
-          if (h && h.bars.length >= 2) return h;
-        } catch (e) { console.warn(`[history] ${p.id} ${symbol}:`, (e as Error).message); }
-      }
+      const h = await historyOf(symbol, req.query.period);
+      if (h) return h;
       return reply.code(404).send({ error: 'histórico indisponível' });
+    });
+
+    // Variações de vários ativos numa só chamada: o frontend pedia um histórico de 1 ano por ativo.
+    // Devolve os fechamentos de referência; a variação é calculada no navegador sobre a cotação atual.
+    api.get<{ Querystring: { symbols: string } }>('/perf', {
+      config: limited,
+      schema: { querystring: { type: 'object', required: ['symbols'], properties: { symbols: { type: 'string', minLength: 1, maxLength: 4000 } } } },
+    }, async (req, reply) => {
+      const symbols = parseSymbols(req.query.symbols).filter((s) => QUOTE_PROVIDERS.some((p) => p.history && p.supports(s)));
+      const refs: Record<string, Record<number, number>> = {};
+      await mapLimit(symbols, 6, async (s) => {
+        try {
+          const r = await cached(`perf:${s}`, 30 * 60_000, async () => {
+            const h = await historyOf(s, '1A');
+            if (!h) throw new Error('sem histórico');
+            return perfRefs(h.bars);
+          });
+          refs[s] = r;
+        } catch { /* ativo fica sem variação */ }
+      });
+      // dados públicos e iguais para todos: a CDN da Vercel atende a maior parte dos acessos
+      reply.header('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600');
+      return { refs };
     });
 
     api.get<{ Querystring: { symbol: string } }>('/fundamentals', {

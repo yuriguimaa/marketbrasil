@@ -14,6 +14,13 @@ npm run dev:api     # serviço de dados (Fastify + TypeScript) em http://localho
 npm run dev:web     # interface em http://localhost:5173
 ```
 
+Testes e checagem de tipos (os mesmos que a CI roda a cada push e pull request, em `.github/workflows/ci.yml`):
+
+```bash
+npm test            # cálculos do comparador, indicadores, importação da B3, carteira e backend
+npm run typecheck
+```
+
 ### Publicar na Vercel (produção atual: https://marketbrasil.vercel.app)
 
 O backend roda como função serverless (`api/index.js` → `backend/dist/app.js`, compilado de `backend/src` no build) e o frontend como site estático. Rotas, cabeçalhos de segurança e cache estão em `vercel.json`.

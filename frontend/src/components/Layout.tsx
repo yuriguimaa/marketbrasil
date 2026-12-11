@@ -147,10 +147,16 @@ function Clock() {
     <div className="top-right">
       <span className="mkt-status hide-sm" title="Pregão regular B3 (10h–17h)"><span className={'dot ' + (br.isOpen ? 'on' : 'off')} />B3 {br.label.toLowerCase()} · {clockIn('America/Sao_Paulo', now)}</span>
       <span className="mkt-status hide-sm" title="Pregão regular NYSE/Nasdaq (9h30–16h ET)"><span className={'dot ' + (us.isOpen ? 'on' : 'off')} />NYSE {us.label.toLowerCase()} · {clockIn('America/New_York', now)}</span>
-      <span className="mkt-status" title={backend === 'online' ? 'Backend conectado' : 'Sem backend: dados de demonstração'}>
-        <span className={'dot ' + (backend === 'online' && live > 0 ? 'on' : 'warn')} />
-        {backend === 'online' && live > 0 ? 'API' : 'Demo'}
-      </span>
+      {(() => {
+        const ok = backend === 'online' && live > 0;
+        const wait = backend === 'checking' || (backend === 'online' && live === 0);
+        return (
+          <span className="mkt-status" title={ok ? 'Backend conectado' : wait ? 'Conectando ao serviço de cotações' : 'Sem backend: dados de demonstração'}>
+            <span className={'dot ' + (ok ? 'on' : wait ? 'off' : 'warn')} />
+            {ok ? 'API' : wait ? '…' : 'Demo'}
+          </span>
+        );
+      })()}
       <Account />
     </div>
   );
