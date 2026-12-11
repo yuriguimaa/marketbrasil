@@ -10,7 +10,7 @@ import { Change, Logo, MarketCard, Panel, Seg } from './ui';
 import { useState } from 'react';
 
 export function CardRow({ items }: { items: [string, string][] }) {
-  return <div className="cards">{items.map(([s, l]) => <MarketCard key={s} a={getAsset(s)!} label={l} />)}</div>;
+  return <div className="cards row">{items.map(([s, l]) => <MarketCard key={s} a={getAsset(s)!} label={l} />)}</div>;
 }
 
 export function Movers({ assets, n = 5 }: { assets: Asset[]; n?: number }) {

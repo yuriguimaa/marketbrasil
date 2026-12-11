@@ -139,6 +139,19 @@ kbd { font: 500 10.5px var(--font); color: var(--text-3); border: 1px solid var(
 
 /* ---------- Market cards ---------- */
 .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); }
+/* faixa de cartões: sempre uma linha por grupo (sem buracos); estreito demais, rola para o lado */
+.cards.row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(124px, 1fr); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.cards.row::-webkit-scrollbar { display: none; }
+.cards.row .mcard { scroll-snap-align: start; container-type: inline-size; }
+/* cartão estreito: o minigráfico sai para o nome e o número caberem inteiros */
+@container (max-width: 190px) { .mcard .spark { display: none; } }
+.mcard.rate { grid-template-columns: 1fr; }
+.cards.row .mcard { grid-template-columns: minmax(0, 1fr) auto; }
+/* selo de origem compacto dos cartões: ponto colorido, texto no title */
+.src-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); }
+.src-dot.live { background: var(--up); box-shadow: 0 0 0 3px var(--up-bg); }
+.src-dot.delayed { background: var(--crypto); box-shadow: 0 0 0 3px rgba(179, 148, 247, 0.14); }
+.src-dot.demo { background: var(--warn); }
 .mcard {
   background: var(--panel); border: 1px solid var(--border-soft); border-radius: var(--radius);
   padding: 10px 12px 8px; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; min-width: 0;
@@ -151,6 +164,8 @@ kbd { font: 500 10.5px var(--font); color: var(--text-3); border: 1px solid var(
 .mcard .p { font-size: 16px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
 .mcard .c { font-size: 11.5px; white-space: nowrap; }
 .mcard .spark { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.mcard .t, .mcard .p, .mcard .c { grid-column: 1; min-width: 0; }
+.mcard .c { overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Tags / badges ---------- */
 .tag { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; border: 1px solid var(--border); color: var(--text-2); background: var(--panel-2); white-space: nowrap; }
@@ -935,3 +950,31 @@ main:focus { outline: none; }
   /* animação pedida explicitamente nesta página: fica, só sem a inclinação que segue o ponteiro */
   .cx-tilt { transform: none; }
 }
+
+/* ===== Visão Geral ===== */
+.ov-you { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px; margin-bottom: 14px; }
+.ov-you.single { grid-template-columns: minmax(0, 1fr); }
+.ov-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border-soft); color: inherit; text-decoration: none; min-width: 0; }
+a.ov-card:hover { border-color: var(--hover-border); background: var(--hover-bg); }
+.ov-label { font-size: 11.5px; color: var(--text-2); font-weight: 500; }
+.ov-big { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+.ov-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+.ov-watch { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.ov-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border-soft); font-size: 12px; color: inherit; text-decoration: none; }
+.ov-chip:hover { border-color: var(--hover-border); }
+.ov-event { display: grid; grid-template-columns: 52px auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--border-soft); color: inherit; text-decoration: none; font-size: 12.5px; }
+.ov-ev-head { margin: 10px 14px 2px; }
+.ov-ev-head + .ov-event { border-top: 0; }
+.ov-event:hover { background: var(--hover); }
+.ov-when { color: var(--text-3); font-variant-numeric: tabular-nums; font-size: 12px; }
+.ov-ev-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-ev-val { font-size: 12px; white-space: nowrap; }
+.ov-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ov-tool { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border-soft); color: inherit; text-decoration: none; }
+.ov-tool:hover { border-color: var(--hover-border); background: var(--hover-bg); }
+.ov-tool b { display: block; font-size: 13px; margin-bottom: 2px; }
+.ov-tool span span { display: block; font-size: 12px; color: var(--text-3); }
+.ov-tool-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--accent); background: var(--accent-bg); }
+.ov-tool-go { color: var(--text-3); transition: translate 150ms cubic-bezier(0.2, 0, 0, 1); }
+.ov-tool:hover .ov-tool-go { translate: 3px 0; color: var(--accent); }
+@media (max-width: 760px) { .ov-you, .ov-tools { grid-template-columns: minmax(0, 1fr); } }

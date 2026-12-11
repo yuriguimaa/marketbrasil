@@ -98,7 +98,11 @@ function CardDeck({ selected, dir, turns, flipped, onSelect, onFlip }: {
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
     if (!d.moved && Math.abs(dx) < 6) return;
-    if (!d.moved) { d.moved = true; setDragging(true); deck.current?.setPointerCapture(e.pointerId); }
+    if (!d.moved) {
+      d.moved = true; setDragging(true);
+      // o ponteiro pode já ter sido solto (toque muito rápido): sem captura, o arraste segue igual
+      try { deck.current?.setPointerCapture(e.pointerId); } catch { /* sem captura */ }
+    }
     // resistência nas pontas
     const atEdge = (dx > 0 && selected === 0) || (dx < 0 && selected === XP_CARDS.length - 1);
     setDx(atEdge ? dx * 0.25 : dx);

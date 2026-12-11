@@ -7,6 +7,7 @@ import { Change, DemoNotice, Logo, MarketTag, Modal, Panel, Seg, UpdatedAt } fro
 import { Icon } from '../components/Icon';
 import { useMarket } from '../services/marketData';
 import { localPortfolioRepo, uid, useRepo, type Transaction } from '../services/storage';
+import { holdingsOf } from '../lib/holdings';
 import { moveLocalToAccount, portfolioRepo, usePortfolioStatus } from '../services/portfolio';
 import { authEnabled } from '../services/auth';
 import { B3Import } from '../components/B3Import';
@@ -74,18 +75,7 @@ export default function Portfolio() {
   const showMove = pf.mode === 'cloud' && !pf.loading && localTxs.length > 0 && !hideMove;
 
   const positions = useMemo(() => {
-    const m = new Map<string, { qty: number; cost: number; realized: number }>();
-    for (const t of txs.slice().sort((x, y) => x.date.localeCompare(y.date))) {
-      const p = m.get(t.symbol) ?? { qty: 0, cost: 0, realized: 0 };
-      if (t.side === 'buy') { p.cost += t.qty * t.price + (t.fees ?? 0); p.qty += t.qty; }
-      else if (p.qty > 0) {
-        const q = Math.min(t.qty, p.qty);
-        const avg = p.cost / p.qty;
-        p.realized += (t.price - avg) * q - (t.fees ?? 0);
-        p.cost -= avg * q; p.qty -= q;
-      }
-      m.set(t.symbol, p);
-    }
+    const m = holdingsOf(txs);
     const out: Position[] = [];
     for (const [sym, p] of m) {
       const a = getAsset(sym);

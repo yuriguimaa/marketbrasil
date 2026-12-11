@@ -3,7 +3,8 @@ import { ALL_ASSETS } from '../data/universe';
 import { Link } from 'react-router-dom';
 import type { Asset, DataSource, Quote } from '../types';
 import { dirClass, pct, price, signed, timeHM } from '../lib/format';
-import { useMarket } from '../services/marketData';
+import { loadHistory, useMarket } from '../services/marketData';
+import { lastRateChange, type RateChange } from '../lib/rates';
 import { settingsRepo, useRepo, watchlistRepo } from '../services/storage';
 import { Icon } from './Icon';
 import { reducedMotion } from '../lib/motion';
@@ -99,12 +100,21 @@ export const MarketTag = ({ a }: { a: Asset }) =>
   : a.market === 'US' ? <span className="tag us">USD</span>
   : <span className="tag crypto">◆ USD</span>;
 
-export function SourceTag({ source, delayMin }: { source?: DataSource; delayMin?: number }) {
+/** Selo da origem da cotação. `dot`: só um ponto colorido (com o texto no title), para cartões estreitos. */
+export function SourceTag({ source, delayMin, dot }: { source?: DataSource; delayMin?: number; dot?: boolean }) {
   const [s] = useRepo(settingsRepo);
   if (!source) return null;
-  if (source === 'demo') return s.showDemoBadges ? <span className="tag demo" title="Dados fictícios de demonstração">DEMO</span> : null;
-  if (source === 'delayed') return <span className="tag delayed" title="Cotação com atraso">ATRASO {delayMin ?? 15}MIN</span>;
-  return <span className="tag live">AO VIVO</span>;
+  if (source === 'demo') {
+    if (!s.showDemoBadges) return null;
+    return dot ? <span className="src-dot demo" title="Dados fictícios de demonstração" aria-label="Demonstração" />
+      : <span className="tag demo" title="Dados fictícios de demonstração">DEMO</span>;
+  }
+  if (source === 'delayed') {
+    const label = `Cotação com atraso de ${delayMin ?? 15} min`;
+    return dot ? <span className="src-dot delayed" title={label} aria-label={label} />
+      : <span className="tag delayed" title="Cotação com atraso">ATRASO {delayMin ?? 15}MIN</span>;
+  }
+  return dot ? <span className="src-dot live" title="Ao vivo" aria-label="Ao vivo" /> : <span className="tag live">AO VIVO</span>;
 }
 
 /** Ativos com logo disponível (empresas, fundos e criptos). Índices, futuros e taxas usam o selo de texto. */
@@ -144,14 +154,44 @@ export function MarketCard({ a, label }: { a: Asset; label?: string }) {
   const spark = useMarket((s) => s.sparks[a.symbol]);
   const isRate = a.unit === 'PCT';
   return (
-    <Link to={'/ativo/' + a.symbol} className="mcard">
-      <div className="t"><span className="lbl">{label ?? a.name}</span><SourceTag source={q?.source} delayMin={q?.delayMin} /></div>
+    <Link to={'/ativo/' + a.symbol} className={'mcard' + (isRate ? ' rate' : '')}>
+      <div className="t"><span className="lbl" title={label ?? a.name}>{label ?? a.name}</span><SourceTag source={q?.source} delayMin={q?.delayMin} dot /></div>
       <div className="p num"><Flash value={q?.price}>{q ? <Odometer text={price(q.price, a)} /> : '—'}</Flash></div>
-      <div className={'c num ' + dirClass(q?.change)}>
-        {isRate ? (q && q.change !== 0 ? signed(q.change) + ' p.p.' : 'estável') : <>{signed(q?.change, a.unit === 'PTS' ? 0 : undefined)} ({pct(q?.changePct)})</>}
-      </div>
-      <Sparkline data={spark ?? []} width={72} up={isRate ? undefined : (q?.change ?? 0) >= 0} />
+      {isRate ? <RateMove symbol={a.symbol} /> : (
+        <div className={'c num ' + dirClass(q?.change)}>{signed(q?.change, a.unit === 'PTS' ? 0 : undefined)} ({pct(q?.changePct)})</div>
+      )}
+      {/* taxa anda em degraus: o minigráfico parecia uma queda forte; no lugar, a última mudança */}
+      {!isRate && <Sparkline data={spark ?? []} width={72} up={(q?.change ?? 0) >= 0} />}
     </Link>
+  );
+}
+
+const rateMoves = new Map<string, Promise<RateChange | null>>();
+const monthYear = (t: number) => {
+  const d = new Date(t * 1000);
+  return d.toLocaleDateString('pt-BR', { month: 'short', timeZone: 'UTC' }).replace('.', '') + '/' + String(d.getUTCFullYear()).slice(2);
+};
+
+/** "−0,25 p.p. em nov./26": a última mudança da taxa no último ano. */
+function RateMove({ symbol }: { symbol: string }) {
+  const [move, setMove] = useState<RateChange | null | undefined>();
+  useEffect(() => {
+    let alive = true;
+    let p = rateMoves.get(symbol);
+    if (!p) {
+      p = loadHistory(symbol, '1A').then((h) => (h.source === 'demo' ? null : lastRateChange(h.bars))).catch(() => null);
+      rateMoves.set(symbol, p);
+    }
+    p.then((m) => { if (alive) setMove(m); });
+    return () => { alive = false; };
+  }, [symbol]);
+  if (move === undefined) return <div className="c dim">…</div>;
+  if (!move) return <div className="c dim">sem mudança em 12 meses</div>;
+  const when = monthYear(move.time);
+  return (
+    <div className={'c num ' + dirClass(move.delta)} title={`Última mudança: ${signed(move.delta)} ponto percentual em ${when}`}>
+      {signed(move.delta)} <span className="dim">em {when}</span>
+    </div>
   );
 }
 
