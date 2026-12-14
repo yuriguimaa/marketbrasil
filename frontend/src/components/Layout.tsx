@@ -21,6 +21,7 @@ const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
   { group: 'Ferramentas', items: [
     ['/rankings', 'Rankings', 'ranking'],
     ['/comparador', 'Comparador de Ativos', 'compare'],
+    ['/investimentos', 'Área de Investimentos', 'invest'],
     ['/cartoes', 'Cartões XP', 'card'],
     ['/noticias', 'Notícias', 'news'],
     ['/calendario', 'Calendário Econômico', 'calendar'],
