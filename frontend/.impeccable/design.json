@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T20:25:00.728678+00:00",
+  "title": "Design System: MarketBrasil",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#0b0e13",
+        "tonalRamp": [
+          "oklch(15% 0.007 255)",
+          "oklch(25% 0.01 255)",
+          "oklch(35% 0.013 255)",
+          "oklch(45% 0.017 255)",
+          "oklch(58% 0.019 255)",
+          "oklch(70% 0.015 255)",
+          "oklch(82% 0.011 255)",
+          "oklch(95% 0.007 255)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#141922",
+        "tonalRamp": [
+          "oklch(15% 0.007 255)",
+          "oklch(25% 0.01 255)",
+          "oklch(35% 0.013 255)",
+          "oklch(45% 0.017 255)",
+          "oklch(58% 0.019 255)",
+          "oklch(70% 0.015 255)",
+          "oklch(82% 0.011 255)",
+          "oklch(95% 0.007 255)"
+        ]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#4c8dff",
+        "tonalRamp": [
+          "oklch(15% 0.06 262)",
+          "oklch(25% 0.09 262)",
+          "oklch(35% 0.12 262)",
+          "oklch(45% 0.15 262)",
+          "oklch(58% 0.171 262)",
+          "oklch(70% 0.135 262)",
+          "oklch(82% 0.099 262)",
+          "oklch(95% 0.06 262)"
+        ]
+      },
+      "gain-green": {
+        "role": "semantic",
+        "displayName": "Gain Green",
+        "canonical": "#1fbf75",
+        "tonalRamp": [
+          "oklch(15% 0.053 155)",
+          "oklch(25% 0.08 155)",
+          "oklch(35% 0.107 155)",
+          "oklch(45% 0.133 155)",
+          "oklch(58% 0.152 155)",
+          "oklch(70% 0.12 155)",
+          "oklch(82% 0.088 155)",
+          "oklch(95% 0.053 155)"
+        ]
+      },
+      "loss-red": {
+        "role": "semantic",
+        "displayName": "Loss Red",
+        "canonical": "#ef4552",
+        "tonalRamp": [
+          "oklch(15% 0.067 22)",
+          "oklch(25% 0.1 22)",
+          "oklch(35% 0.133 22)",
+          "oklch(45% 0.167 22)",
+          "oklch(58% 0.19 22)",
+          "oklch(70% 0.15 22)",
+          "oklch(82% 0.11 22)",
+          "oklch(95% 0.067 22)"
+        ]
+      },
+      "market-br": {
+        "role": "tertiary",
+        "displayName": "B3 Gold",
+        "canonical": "#e9b949",
+        "tonalRamp": [
+          "oklch(15% 0.043 85)",
+          "oklch(25% 0.065 85)",
+          "oklch(35% 0.087 85)",
+          "oklch(45% 0.108 85)",
+          "oklch(58% 0.123 85)",
+          "oklch(70% 0.098 85)",
+          "oklch(82% 0.072 85)",
+          "oklch(95% 0.043 85)"
+        ]
+      },
+      "market-us": {
+        "role": "tertiary",
+        "displayName": "US Blue",
+        "canonical": "#6ea8fe",
+        "tonalRamp": [
+          "oklch(15% 0.047 258)",
+          "oklch(25% 0.07 258)",
+          "oklch(35% 0.093 258)",
+          "oklch(45% 0.117 258)",
+          "oklch(58% 0.133 258)",
+          "oklch(70% 0.105 258)",
+          "oklch(82% 0.077 258)",
+          "oklch(95% 0.047 258)"
+        ]
+      },
+      "market-crypto": {
+        "role": "tertiary",
+        "displayName": "Crypto Violet",
+        "canonical": "#b394f7",
+        "tonalRamp": [
+          "oklch(15% 0.047 295)",
+          "oklch(25% 0.07 295)",
+          "oklch(35% 0.093 295)",
+          "oklch(45% 0.117 295)",
+          "oklch(58% 0.133 295)",
+          "oklch(70% 0.105 295)",
+          "oklch(82% 0.077 295)",
+          "oklch(95% 0.047 295)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "One per page."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Largest element of a quote card."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Heading of each panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and table cells."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, inputs, segmented controls."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase table headers and footers."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Source and status badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "active-marker",
+        "value": "inset 2px 0 0 #4c8dff",
+        "purpose": "Active nav item / selected row."
+      },
+      {
+        "name": "tab-underline",
+        "value": "inset 0 -2px 0 #4c8dff",
+        "purpose": "Active tab."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgba(76,141,255,.25)",
+        "purpose": "Input focus."
+      },
+      {
+        "name": "hover-card",
+        "value": "0 10px 28px -8px rgba(0,0,0,.85), 0 0 0 1px rgba(76,141,255,.35), 0 0 22px -6px rgba(76,141,255,.35)",
+        "purpose": "Hovered interactive card only."
+      },
+      {
+        "name": "drawer",
+        "value": "0 0 40px rgba(0,0,0,.6)",
+        "purpose": "Off-canvas sidebar on mobile."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16,.84,.3,1)",
+        "purpose": "Page rise-in, 380-420ms, staggered 30-40ms."
+      },
+      {
+        "name": "cx-ease",
+        "value": "cubic-bezier(0.2,0,0,1)",
+        "purpose": "Cartões XP deck: fan, flip, arrival spin (900ms)."
+      },
+      {
+        "name": "state",
+        "value": "120ms",
+        "purpose": "Hover/background/border transitions on controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1280px"
+      },
+      {
+        "name": "md",
+        "value": "1100px"
+      },
+      {
+        "name": "sm",
+        "value": "760px"
+      },
+      {
+        "name": "xs",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default compact action.",
+      "html": "<button class=\"ds-btn\">Adicionar</button>",
+      "css": ".ds-btn{height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--border,#222a37);background:var(--panel-2,#181e28);color:var(--text,#e7eaf0);font:500 12.5px Inter,system-ui,sans-serif;transition:background .12s,border-color .12s;cursor:pointer}.ds-btn:hover{background:#1c2330;border-color:#2c3546}.ds-btn:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}.ds-btn:active{transform:scale(.96)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a view.",
+      "html": "<button class=\"ds-btn-primary\">Comparar</button>",
+      "css": ".ds-btn-primary{height:30px;padding:0 12px;border-radius:6px;border:1px solid #4c8dff;background:#4c8dff;color:#fff;font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .12s}.ds-btn-primary:hover{background:#5b98ff}.ds-btn-primary:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}.ds-btn-primary:active{transform:scale(.96)}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text and search fields.",
+      "html": "<input class=\"ds-input\" placeholder=\"Buscar ativo\">",
+      "css": ".ds-input{height:30px;border-radius:6px;border:1px solid #222a37;background:#0b0e13;color:#e7eaf0;padding:0 10px;font:12.5px Inter,system-ui,sans-serif;outline:none}.ds-input:hover{border-color:#34405a}.ds-input:focus-visible{border-color:#4c8dff;box-shadow:0 0 0 3px rgba(76,141,255,.25)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "description": "Period and market switches.",
+      "html": "<div class=\"ds-seg\"><button>1D</button><button class=\"on\">1M</button><button>1A</button></div>",
+      "css": ".ds-seg{display:inline-flex;background:#0b0e13;border:1px solid #222a37;border-radius:7px;padding:2px;gap:2px}.ds-seg button{background:none;border:0;padding:4px 9px;border-radius:5px;color:#a0a8b6;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}.ds-seg button:hover{color:#e7eaf0}.ds-seg button.on{background:#181e28;color:#e7eaf0;box-shadow:0 0 0 1px #222a37}.ds-seg button:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Toggleable filter or series legend.",
+      "html": "<button class=\"ds-chip on\"><i></i>Ibovespa</button>",
+      "css": ".ds-chip{height:24px;padding:0 8px;border-radius:5px;border:1px solid #222a37;background:none;color:#a0a8b6;font:500 11.5px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.ds-chip:hover{color:#e7eaf0}.ds-chip.on{color:#e7eaf0;background:#181e28;border-color:#303a4b}.ds-chip i{width:8px;height:2px;border-radius:2px;background:#e9b949}.ds-chip:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}"
+    },
+    {
+      "name": "Market Card",
+      "kind": "card",
+      "refersTo": "market-card",
+      "description": "Signature quote tile with source tag and change.",
+      "html": "<a class=\"ds-mcard\" href=\"#\"><span class=\"t\">PETR4 <span class=\"tag\">atraso</span></span><span class=\"p\">R$ 38,42</span><span class=\"c up\">+1,24%</span></a>",
+      "css": ".ds-mcard{display:grid;gap:2px;width:170px;background:#141922;border:1px solid #1a212c;border-radius:8px;padding:10px 12px 8px;color:#e7eaf0;text-decoration:none;font:13px/1.45 Inter,system-ui,sans-serif;font-feature-settings:'tnum' 1;transition:border-color .12s,background .12s}.ds-mcard:hover{border-color:#222a37;background:#181e28}.ds-mcard:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}.ds-mcard .t{font-size:11.5px;color:#a0a8b6;font-weight:500;display:flex;gap:6px;align-items:center}.ds-mcard .tag{height:16px;padding:0 4px;border-radius:4px;font-size:9.5px;font-weight:600;border:1px solid #222a37;background:#181e28;display:inline-flex;align-items:center}.ds-mcard .p{font-size:16px;font-weight:600;letter-spacing:-.01em}.ds-mcard .c{font-size:11.5px}.ds-mcard .up{color:#1fbf75}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Basic container with header and source footer.",
+      "html": "<section class=\"ds-panel\"><header><h3>Destaques</h3></header><div class=\"b\">Conteúdo</div><footer>Fonte: brapi.dev · atraso de 15 min</footer></section>",
+      "css": ".ds-panel{background:#141922;border:1px solid #1a212c;border-radius:8px;color:#e7eaf0;font:13px/1.45 Inter,system-ui,sans-serif;width:320px}.ds-panel header{min-height:44px;display:flex;align-items:center;padding:11px 14px;border-bottom:1px solid #1a212c;box-sizing:border-box}.ds-panel h3{margin:0;font-size:13px;font-weight:600}.ds-panel .b{padding:14px}.ds-panel footer{padding:8px 14px;border-top:1px solid #1a212c;font-size:11px;color:#7d8697}"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sidebar navigation entry.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Visão Geral</a><a class=\"active\" href=\"#\">Comparador</a></nav>",
+      "css": ".ds-nav{display:grid;gap:2px;width:220px;font:500 13px Inter,system-ui,sans-serif}.ds-nav a{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6px;color:#a0a8b6;text-decoration:none;transition:background .12s,color .12s}.ds-nav a:hover{background:#141922;color:#e7eaf0}.ds-nav a.active{background:#181e28;color:#e7eaf0;box-shadow:inset 2px 0 0 #4c8dff}.ds-nav a:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Painel do Assessor",
+    "overview": "MarketBrasil is the screen an investment advisor turns toward a client. It has to be dense enough for the advisor to answer any market question without leaving the page, and calm enough that the client reads it at a glance. Numbers lead; everything else (chrome, labels, color) steps back so prices, changes and sources carry the page.\n\nThe surface is a dark, flat stack of tonal panels on a near-black ground, set in one typeface with tabular figures. Color is spent almost entirely on meaning: green for gain, red for loss, signal blue for the one thing you can act on, and a fixed hue per market. Motion is short and purposeful: a quote flashes when it changes, a page rises in once, a card shows it can be picked.\n\nIt must never read as a flashy crypto site (neon, glow, casino gradients), a traditional bank (bureaucratic navy and grey), a generic SaaS template (identical rounded cards, illustrations, purple gradients), or a cluttered home broker (banners, pop-ups and offers fighting the data).",
+    "keyCharacteristics": [
+      "Dark, flat, tonal layering; borders instead of shadows.",
+      "One family (Inter) with tabular figures everywhere numbers appear.",
+      "Small, dense type scale (11-13px body range); size is reserved for the price and the page title.",
+      "Color carries meaning, not decoration.",
+      "Every quote shows its source and freshness."
+    ],
+    "rules": [
+      {
+        "name": "The Meaning-Only Rule",
+        "body": "Green and red mean gain and loss and nothing else; blue means \"you can act here\". If a color is not signalling a state, a market or an action, it should be a neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Market Mark Rule",
+        "body": "Market hues appear as small marks next to the data, never as the background of a panel or the color of body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tonal Stack Rule",
+        "body": "A surface is lifted by moving one step up the neutral ramp and gaining a border, not by adding a shadow. Shadows exist only as state indicators (active, focus, hover).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every figure in tabular numerals and right-align numeric columns.",
+      "**Do** show the data source tag or dot (ao vivo, com atraso, demonstração) next to every quote.",
+      "**Do** separate surfaces with the neutral ramp (#0b0e13, #141922, #181e28) and 1px borders.",
+      "**Do** keep body copy at 13px and controls at 12.5px; reserve larger sizes for prices and page titles.",
+      "**Do** use Signal Blue (#4c8dff) only for actions, focus and the active state.",
+      "**Do** keep each market's hue (#e9b949, #6ea8fe, #b394f7) as a small mark beside its data."
+    ],
+    "donts": [
+      "**Don't** use neon, glow-heavy effects or casino-style gradients (flashy crypto site).",
+      "**Don't** use bureaucratic navy-and-grey corporate styling (traditional bank).",
+      "**Don't** use identical rounded marketing cards, illustrations or purple gradients (generic SaaS template).",
+      "**Don't** add banners, pop-ups or promotional blocks that compete with the data (cluttered home broker).",
+      "**Don't** use green or red for anything other than gain and loss.",
+      "**Don't** add resting drop shadows to panels or cards.",
+      "**Don't** add a second typeface."
+    ]
+  }
+}
