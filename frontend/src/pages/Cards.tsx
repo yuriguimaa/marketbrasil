@@ -7,6 +7,8 @@ import { BANK_COMPARISON, COMMON_BENEFITS, XP_CARDS, type CreditCard } from '../
  * Cartões XP Visa Infinite: o leque de cartões é o seletor. O escolhido vem para a frente,
  * os outros recuam para os lados, e a ficha dele entra em blocos escalonados.
  */
+const BANK_ROWS = [['Recompensa', 'reward'], ['Anuidade', 'annualFee'], ['Salas VIP', 'lounges'], ['Limite', 'limit']] as const;
+
 export default function Cards() {
   usePageMeta('Cartões XP', 'Linha XP Visa Infinite: elegibilidade, investback, salas VIP e anuidade de cada cartão, e o comparativo com Itaú Personnalité e Santander Select.');
   // dir: sentido da passagem (1 = para a direita da fila); turns conta as trocas, para o giro não tocar no primeiro paint
@@ -54,19 +56,29 @@ export default function Cards() {
       <div style={{ marginTop: 12 }}>
         <Panel flush title="XP vs. bancos tradicionais"
           foot="Dados de referência; condições, elegibilidade e benefícios podem mudar. Confirme com a XP e com cada banco antes de contratar.">
-          <div className="table-wrap">
-            <table className="data cx-table">
-              <thead><tr><th />{BANK_COMPARISON.map((b) => <th key={b.bank}>{b.bank}{b.recommended && <span className="best-badge">recomendado</span>}</th>)}</tr></thead>
-              <tbody>
-                {([['Recompensa', 'reward'], ['Anuidade', 'annualFee'], ['Salas VIP', 'lounges'], ['Limite', 'limit'], ['Público', 'audience']] as const).map(([label, key]) => (
-                  <tr key={key}><th scope="row">{label}</th>{BANK_COMPARISON.map((b) => <td key={b.bank}>{b[key]}</td>)}</tr>
+          <div className="cx-banks">
+            {BANK_COMPARISON.map((b) => (
+              <article key={b.bank} className={'cx-bank' + (b.recommended ? ' best' : '')}>
+                {b.recommended && <span className="cx-bank-flag">Recomendado</span>}
+                <header className="cx-bank-head">
+                  <span className="cx-bank-mono" aria-hidden="true">{b.bank.slice(0, 2).toUpperCase()}</span>
+                  <span><b>{b.bank}</b><small>{b.audience}</small></span>
+                </header>
+                {BANK_ROWS.map(([label, key]) => (
+                  <div key={key} className="cx-bank-row"><span>{label}</span><b>{b[key]}</b></div>
                 ))}
-              </tbody>
-            </table>
+              </article>
+            ))}
           </div>
           <div className="cx-when">
-            <div><span className="cx-eyebrow up">Quando a XP faz mais sentido</span><p>Investidor que quer simplicidade: Visa Infinite sem anuidade e cashback que volta para os investimentos e cresce com juros compostos. Melhor ainda para quem já concentra o patrimônio na XP.</p></div>
-            <div><span className="cx-eyebrow">Quando olhar os bancos</span><p>Quem domina milhas e transferências bonificadas para voar de executiva, ou quem tem renda alta e pouco patrimônio investido e precisa de um limite maior.</p></div>
+            <div className="cx-when-card xp">
+              <span className="cx-when-icon" aria-hidden="true">✓</span>
+              <div><span className="cx-eyebrow up">Quando a XP faz mais sentido</span><p>Investidor que quer simplicidade: Visa Infinite sem anuidade e cashback que volta para os investimentos e cresce com juros compostos. Melhor ainda para quem já concentra o patrimônio na XP.</p></div>
+            </div>
+            <div className="cx-when-card">
+              <span className="cx-when-icon" aria-hidden="true">✈</span>
+              <div><span className="cx-eyebrow">Quando olhar os bancos</span><p>Quem domina milhas e transferências bonificadas para voar de executiva, ou quem tem renda alta e pouco patrimônio investido e precisa de um limite maior.</p></div>
+            </div>
           </div>
         </Panel>
       </div>
