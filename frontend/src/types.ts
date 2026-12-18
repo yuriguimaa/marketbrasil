@@ -4,6 +4,7 @@ export type AssetClass =
   | 'stock'
   | 'fii'
   | 'etf'
+  | 'fund'
   | 'bdr'
   | 'index'
   | 'future'
@@ -26,6 +27,8 @@ export interface Asset {
   base: number;
   /** Volatilidade anual aproximada (demo). */
   vol: number;
+  /** Retorno anual esperado (demo); sem ele, a tendência é sorteada. */
+  drift?: number;
   /** Market cap de referência em bilhões (moeda do ativo) — demo. */
   mcapB?: number;
   /** Volume médio diário em unidades — demo. */
@@ -98,6 +101,47 @@ export interface NewsItem {
   tickers?: string[];
   demo?: boolean;
 }
+
+/** Assunto de uma notícia da carteira. */
+export type NewsKind = 'fato' | 'gestao' | 'captacao' | 'resultado' | 'dividendos' | 'comunicado' | 'mercado';
+
+/** Notícia ligada a um ou mais ativos da carteira. */
+export interface PortfolioNewsItem extends NewsItem {
+  /** Ativos da carteira que a notícia cita. */
+  matched: string[];
+  kind: NewsKind;
+  relevance: 'alta' | 'media' | 'baixa';
+  /** Ordena "Mais relevantes": peso do tipo menos o envelhecimento. */
+  score: number;
+}
+
+export type FundCategory = 'renda-fixa' | 'multimercado' | 'acoes' | 'cambial';
+
+export interface FundInfo {
+  symbol: string;
+  name: string;
+  legalName: string;
+  cnpj: string;
+  manager: string;
+  category: FundCategory;
+  /** Classificação ANBIMA e classe CVM. */
+  anbima: string;
+  cvm: string;
+  risk: 1 | 2 | 3 | 4 | 5;
+  /** % ao ano sobre o patrimônio. */
+  adminFee: number;
+  /** % sobre o que exceder o benchmark; 0 = não cobra. */
+  perfFee: number;
+  benchmark?: string;
+  minInvestment: number;
+  /** Dias entre o pedido e o pagamento do resgate (0 = D+0). */
+  redemptionDays: number;
+  netWorth: number;
+  holders: number;
+}
+
+/** Rentabilidade acumulada em %; vazio quando o fundo não tem histórico suficiente. */
+export interface FundReturns { month?: number; year?: number; m12?: number; m24?: number }
 
 export interface ProviderStatus {
   id: string;

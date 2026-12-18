@@ -13,6 +13,8 @@ import { supportResistance, technicalSummary } from '../lib/indicators';
 import type { Bar, Fundamentals, History } from '../types';
 import { usePageMeta } from '../lib/pageMeta';
 import NotFound from './NotFound';
+import { getFund } from '../data/funds';
+import { FundDetail } from '../components/funds/FundDetail';
 
 const sigClass = (s: string) => (s === 'Compra' ? 'up' : s === 'Venda' ? 'down' : 'muted');
 
@@ -45,6 +47,9 @@ export default function AssetPage() {
   const related = useMemo(() => (a && news ? relatedTo(news.items, a.symbol, a.name).slice(0, 6) : []), [news, a]);
 
   if (!a) return <NotFound message={`O ativo “${symbol.toUpperCase()}” não está na lista acompanhada pelo MarketBrasil.`} />;
+
+  const fundInfo = getFund(a.symbol);
+  if (fundInfo) return <FundDetail key={a.symbol} a={a} f={fundInfo} />;
 
   const hist = chartHist?.bars.slice(-15).reverse() ?? [];
   const isRate = a.unit === 'PCT';

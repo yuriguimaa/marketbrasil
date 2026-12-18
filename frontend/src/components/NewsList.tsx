@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { NewsItem } from '../types';
 import { relTime } from '../lib/format';
 import { fetchNews } from '../services/news';
@@ -24,7 +24,7 @@ export function useNews() {
   return data;
 }
 
-export function NewsRow({ n, compact = false }: { n: NewsItem; compact?: boolean }) {
+export function NewsRow({ n, compact = false, badges }: { n: NewsItem; compact?: boolean; badges?: ReactNode }) {
   const inner = (
     <>
       <div className="meta">
@@ -35,6 +35,7 @@ export function NewsRow({ n, compact = false }: { n: NewsItem; compact?: boolean
       </div>
       <div className="title">{n.title}</div>
       {!compact && n.summary && <div className="sum">{n.summary}</div>}
+      {badges}
     </>
   );
   return n.url

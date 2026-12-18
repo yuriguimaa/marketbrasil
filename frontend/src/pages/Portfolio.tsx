@@ -1,6 +1,6 @@
 import { usePageMeta } from '../lib/pageMeta';
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CLASS_LABEL, getAsset, MARKET_LABEL } from '../data/universe';
 import { AssetPicker } from '../components/AssetPicker';
 import { Change, DemoNotice, Logo, MarketTag, Modal, Panel, Seg, UpdatedAt } from '../components/ui';
@@ -50,6 +50,9 @@ function Donut({ data, size = 150 }: { data: { label: string; value: number }[];
 
 // data local (não UTC), para não bloquear operações à noite no Brasil
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+/** Preço sugerido no formulário, com as casas decimais do ativo (a cota de um fundo tem seis). */
+const pxInput = (a: Asset, v?: number) => (v == null ? '' : String(+v.toFixed(a.decimals ?? (a.unit === 'USD' && v < 1 ? 4 : 2))));
 
 /** Aceita "1.234,56", "1234,56" e "1234.56". */
 const parseBR = (s: string) => {
@@ -132,7 +135,17 @@ export default function Portfolio() {
     setTxs((x) => [...x, t]);
     setForm(null);
   };
-  const openForm = (a?: Asset, side: 'buy' | 'sell' = 'buy') => setForm({ a, side, qty: '', price: a && quotes[a.symbol] ? String(+quotes[a.symbol].price.toFixed(a.unit === 'USD' && quotes[a.symbol].price < 1 ? 4 : 2)) : '', date: today(), fees: '' });
+  const openForm = (a?: Asset, side: 'buy' | 'sell' = 'buy') => setForm({ a, side, qty: '', price: a ? pxInput(a, quotes[a.symbol]?.price) : '', date: today(), fees: '' });
+
+  // /carteira?add=FI-LIQDI abre o formulário já com o ativo (usado pela página do fundo)
+  const [sp, setSp] = useSearchParams();
+  const add = getAsset(sp.get('add') ?? '');
+  const addReady = !!add && !pf.loading && !!quotes[add.symbol];
+  useEffect(() => {
+    if (!addReady) return;
+    openForm(add);
+    setSp({}, { replace: true });
+  }, [addReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -215,7 +228,7 @@ export default function Portfolio() {
                         <td className="num muted">{pct((p.valueBRL / total) * 100, 1, false)}</td>
                         <td className="nowrap">
                           <button className="btn ghost sm" onClick={() => openForm(p.a, 'buy')}>Comprar</button>
-                          <button className="btn ghost sm" onClick={() => setForm({ a: p.a, side: 'sell', qty: String(p.qty), price: String(+p.price.toFixed(2)), date: today(), fees: '' })}>Vender</button>
+                          <button className="btn ghost sm" onClick={() => setForm({ a: p.a, side: 'sell', qty: String(p.qty), price: pxInput(p.a, p.price), date: today(), fees: '' })}>Vender</button>
                         </td>
                       </tr>
                     ))}
@@ -240,7 +253,7 @@ export default function Portfolio() {
                           <td className="l"><span className={'tag ' + (t.side === 'buy' ? 'live' : '')} style={t.side === 'sell' ? { color: 'var(--down)', borderColor: 'rgba(239,69,82,.3)' } : undefined}>{t.side === 'buy' ? 'COMPRA' : 'VENDA'}</span></td>
                           <td className="l"><b>{t.symbol}</b></td>
                           <td className="num">{num(t.qty, t.qty % 1 ? 4 : 0)}</td>
-                          <td className="num">{money(t.price, cur)}</td>
+                          <td className="num">{money(t.price, cur, a?.cls === 'fund' ? 6 : 2)}</td>
                           <td className="num muted">{money(t.fees ?? 0, cur)}</td>
                           <td className="num">{money(t.qty * t.price, cur)}</td>
                           <td><button className="icon-btn" onClick={() => confirm('Excluir esta operação?') && setTxs((x) => x.filter((y) => y.id !== t.id))} aria-label="Excluir operação"><Icon name="trash" size={13} /></button></td>
@@ -274,11 +287,11 @@ export default function Portfolio() {
                 <b style={{ color: 'var(--text)' }}>{form.a.symbol}</b><span>{form.a.name}</span><MarketTag a={form.a} />
                 <button className="btn ghost sm" onClick={() => setForm({ ...form, a: undefined })}>Trocar</button>
               </div>
-            ) : <AssetPicker autoFocus placeholder="Buscar ativo…" filter={(a) => a.cls !== 'index' && a.cls !== 'rate'} onPick={(a) => setForm({ ...form, a, price: quotes[a.symbol] ? String(+quotes[a.symbol].price.toFixed(2)) : '' })} />}
+            ) : <AssetPicker autoFocus placeholder="Buscar ativo…" filter={(a) => a.cls !== 'index' && a.cls !== 'rate'} onPick={(a) => setForm({ ...form, a, price: pxInput(a, quotes[a.symbol]?.price) })} />}
           </label>
           <div className="grid g-2" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            <label className="field">Quantidade<input className="input" inputMode="decimal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} placeholder="100" /></label>
-            <label className="field">Preço unitário ({form.a?.unit === 'USD' ? 'US$' : 'R$'})<input className="input" inputMode="decimal" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} /></label>
+            <label className="field">{form.a?.cls === 'fund' ? 'Quantidade de cotas' : 'Quantidade'}<input className="input" inputMode="decimal" value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} placeholder="100" /></label>
+            <label className="field">{form.a?.cls === 'fund' ? 'Valor da cota' : 'Preço unitário'} ({form.a?.unit === 'USD' ? 'US$' : 'R$'})<input className="input" inputMode="decimal" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} /></label>
             <label className="field">Data<input className="input" type="date" value={form.date} max={today()} onChange={(e) => setForm({ ...form, date: e.target.value })} /></label>
             <label className="field">Taxas / corretagem<input className="input" inputMode="decimal" value={form.fees} onChange={(e) => setForm({ ...form, fees: e.target.value })} placeholder="0,00" /></label>
           </div>

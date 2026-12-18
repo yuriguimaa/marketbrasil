@@ -17,6 +17,7 @@ const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
     ['/eua', 'Mercado Americano', 'us', 'US'],
     ['/cripto', 'Criptomoedas', 'crypto'],
     ['/etfs', 'ETFs', 'etf'],
+    ['/fundos', 'Fundos de Investimento', 'fund'],
   ] },
   { group: 'Ferramentas', items: [
     ['/rankings', 'Rankings', 'ranking'],

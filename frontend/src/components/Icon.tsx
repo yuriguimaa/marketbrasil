@@ -4,6 +4,7 @@ const P: Record<string, string> = {
   us: 'M4 19V5M4 19h16M8 15l3-4 3 2 5-6',
   crypto: 'M9 7h5a3 3 0 010 6H9zM9 13h6a3 3 0 010 6H9zM9 5v16M12 5v2M12 19v2',
   etf: 'M4 6h16M4 12h16M4 18h10',
+  fund: 'M12 3a9 9 0 109 9h-9zM16 3.5A9 9 0 0120.5 8H16z',
   ranking: 'M6 20V10M12 20V4M18 20v-7',
   analysis: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',
   star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',

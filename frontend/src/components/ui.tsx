@@ -133,7 +133,7 @@ export const Logo = memo(function Logo({ a, size }: { a: Asset; size?: number })
       </span>
     );
   }
-  return <span className={'tk-logo ' + cls} style={style}>{a.symbol.replace(/\d+$/, '').slice(0, 3)}</span>;
+  return <span className={'tk-logo ' + cls} style={style}>{a.cls === 'fund' ? 'FI' : a.symbol.replace(/\d+$/, '').slice(0, 3)}</span>;
 });
 
 export const TickerCell = ({ a, q }: { a: Asset; q?: Quote }) => (
@@ -264,8 +264,8 @@ export function DemoNotice() {
   // ainda verificando a API ou esperando as primeiras cotações: nada de aviso piscando (e empurrando o layout)
   if (backend === 'checking' || (backend === 'online' && live === 0)) return null;
   if (backend === 'online' && live > 0) {
-    // futuros da B3 não têm fonte gratuita: o aviso deles fica só na aba Futuros
-    const demo = ALL_ASSETS.filter((a) => a.cls !== 'future' && quotes[a.symbol]?.source === 'demo');
+    // futuros da B3 e fundos não têm fonte conectada: o aviso deles fica nas próprias telas
+    const demo = ALL_ASSETS.filter((a) => a.cls !== 'future' && a.cls !== 'fund' && quotes[a.symbol]?.source === 'demo');
     if (!demo.length) return null;
     return (
       <div className="notice">

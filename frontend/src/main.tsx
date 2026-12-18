@@ -33,6 +33,7 @@ const BrazilMarket = lazy(() => import('./pages/BrazilMarket'));
 const USMarket = lazy(() => import('./pages/USMarket'));
 const Crypto = lazy(() => import('./pages/Crypto'));
 const ETFs = lazy(() => import('./pages/ETFs'));
+const Funds = lazy(() => import('./pages/Funds'));
 const Rankings = lazy(() => import('./pages/Rankings'));
 const Comparator = lazy(() => import('./pages/Comparator'));
 const Cards = lazy(() => import('./pages/Cards'));
@@ -69,6 +70,7 @@ function App() {
         <Route path="/eua" element={page(<USMarket />)} />
         <Route path="/cripto" element={page(<Crypto />)} />
         <Route path="/etfs" element={page(<ETFs />)} />
+        <Route path="/fundos" element={page(<Funds />)} />
         <Route path="/rankings" element={page(<Rankings />)} />
         <Route path="/comparador" element={page(<Comparator />)} />
         <Route path="/investimentos" element={page(<Investments />)} />

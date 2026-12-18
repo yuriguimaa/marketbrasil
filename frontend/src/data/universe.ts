@@ -1,4 +1,5 @@
 import type { Asset } from '../types';
+import { BR_FUNDS } from './funds';
 
 /**
  * Catálogo de ativos acompanhados pela plataforma.
@@ -154,7 +155,7 @@ export const CRYPTO = mk('CRYPTO', 'crypto', 'USD', 'Cripto', [
 ]);
 
 export const ALL_ASSETS: Asset[] = [
-  ...BR_INDICES, ...BR_MACRO, ...BR_STOCKS, ...BR_FIIS, ...BR_ETFS, ...BR_BDRS, ...BR_FUTURES,
+  ...BR_INDICES, ...BR_MACRO, ...BR_STOCKS, ...BR_FIIS, ...BR_ETFS, ...BR_BDRS, ...BR_FUNDS, ...BR_FUTURES,
   ...US_INDICES, ...US_STOCKS, ...US_ETFS, ...US_REITS,
   ...CRYPTO,
 ];
@@ -164,7 +165,7 @@ export const ASSET_MAP: Record<string, Asset> = Object.fromEntries(ALL_ASSETS.ma
 export const getAsset = (symbol: string): Asset | undefined => ASSET_MAP[symbol.toUpperCase()];
 
 export const CLASS_LABEL: Record<Asset['cls'], string> = {
-  stock: 'Ação', fii: 'FII', etf: 'ETF', bdr: 'BDR', index: 'Índice', future: 'Futuro',
+  stock: 'Ação', fii: 'FII', etf: 'ETF', fund: 'Fundo', bdr: 'BDR', index: 'Índice', future: 'Futuro',
   reit: 'REIT', crypto: 'Cripto', fx: 'Câmbio', rate: 'Taxa',
 };
 

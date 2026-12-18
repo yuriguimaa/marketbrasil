@@ -6,6 +6,7 @@
  */
 import type { Asset, Bar, Fundamentals, History, Period, Quote } from '../types';
 import { marketSession } from '../lib/marketHours';
+import { getFund } from './funds';
 
 // ---------- PRNG ----------
 const hash = (s: string) => {
@@ -79,7 +80,8 @@ function genDaily(a: Asset, endDay: number, endClose: number | null): Bar[] {
   if (a.cls === 'rate') return genRateDaily(a, endDay, n);
   const r = rngFor(a.symbol + ':daily');
   const sd = a.vol / Math.sqrt(is24h(a) ? 365 : 252);
-  const drift = (r() - 0.35) * sd * 0.12;
+  const trend = (r() - 0.35) * sd * 0.12;
+  const drift = a.drift != null ? Math.log(1 + a.drift) / 252 : trend;
   const times: number[] = [];
   let t = endDay;
   while (times.length < n) { if (is24h(a) || isWeekday(t)) times.push(t); t -= DAY; }
@@ -173,6 +175,12 @@ function series(a: Asset): Series {
   let prevDay = sDay - DAY;
   while (!is24h(a) && !isWeekday(prevDay)) prevDay -= DAY;
   const past = genDaily(a, prevDay, null);
+  // fundo tem uma cota por dia, divulgada no dia útil seguinte: não há pregão nem intradiário
+  if (a.cls === 'fund') {
+    const s: Series = { daily: past.map((b) => ({ ...b, open: b.close, high: b.close, low: b.close, volume: 0 })), today: [], sessionDay: prevDay };
+    cache.set(key, s);
+    return s;
+  }
   const prevClose = past[past.length - 1].close;
   const today = genIntraday(a, sDay, prevClose, now, 5, undefined, is24h(a));
   const s: Series = { daily: [...past, aggregate(today, sDay)], today, sessionDay: sDay };
@@ -185,7 +193,7 @@ const live = new Map<string, { price: number; high: number; low: number; vol: nu
 
 export function demoTick(assets: Asset[]) {
   for (const a of assets) {
-    if (a.cls === 'rate') continue;
+    if (a.cls === 'rate' || a.cls === 'fund') continue;
     if (!is24h(a) && !marketSession(a.market === 'US' ? 'US' : 'BR', a.cls).isOpen) continue;
     const s = series(a);
     const last = s.today[s.today.length - 1];
@@ -225,6 +233,9 @@ export function demoQuote(a: Asset): Quote {
     provider: 'Demonstração',
   };
 }
+
+/** Série diária de demonstração (usada pela rentabilidade dos fundos). */
+export const demoDaily = (a: Asset): Bar[] => series(a).daily;
 
 /** Sparkline intradiária (fechamentos). */
 export function demoSpark(a: Asset): number[] {
@@ -270,6 +281,7 @@ export function demoHistory(a: Asset, period: Period): History {
   const cal = is24h(a) ? 365 : 252;
   let bars: Bar[];
   let intraday = false;
+  if (a.cls === 'fund' && (period === '1D' || period === '1S')) return { symbol: a.symbol, period, intraday, bars: daily.slice(-6), source: 'demo' };
   switch (period) {
     case '1D': bars = s.today; intraday = true; break;
     case '1S': {
@@ -304,6 +316,8 @@ export function demoFundamentals(a: Asset): Fundamentals {
       return { pvp: rng(0.78, 1.08), dy: rng(8, 13.5), source: 'demo' };
     case 'etf':
       return { dy: rng(0, 6), taxaAdm: rng(0.03, 0.8), source: 'demo' };
+    case 'fund':
+      return { taxaAdm: getFund(a.symbol)?.adminFee, source: 'demo' };
     case 'reit':
       return { pl: rng(14, 38), pvp: rng(1, 3.5), roe: rng(3, 14), dy: rng(3, 7.2), margemLiq: rng(10, 45), divLiqEbitda: rng(4, 7), source: 'demo' };
     case 'stock':

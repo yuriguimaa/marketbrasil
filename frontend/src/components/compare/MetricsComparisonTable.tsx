@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Fundamentals, Quote } from '../../types';
 import { compact, num, pct, price } from '../../lib/format';
 import type { Metrics } from '../../lib/compareMetrics';
+import { getFund } from '../../data/funds';
 import type { ComputedItem } from './model';
 
 type Better = 'max' | 'min';
@@ -23,6 +24,8 @@ const m = (k: keyof Metrics) => (it: ComputedItem) => it.metrics[k];
 const pp = (v: number) => pct(v, 2);
 const p1 = (v: number) => pct(v, 1, false);
 
+const hasFund = (xs: ComputedItem[]) => xs.some((x) => x.asset.cls === 'fund');
+
 const ROWS = (step: Step): MetricRow[] => [
   { label: 'Rentabilidade no período', value: m('total'), format: pp, better: 'max', colored: true },
   { label: 'Rentabilidade anualizada', value: m('annual'), format: pp, better: 'max', colored: true, hint: 'Taxa equivalente ao ano, pelo período escolhido' },
@@ -38,7 +41,11 @@ const ROWS = (step: Step): MetricRow[] => [
   { label: 'Dividend yield (12m)', value: (_it, f) => f?.dy, format: (v) => pct(v, 2, false), better: 'max' },
   { label: 'P/L', value: (_it, f) => (f?.pl != null && f.pl > 0 ? f.pl : undefined), format: (v) => num(v, 1), better: 'min', hint: 'Preço sobre lucro; menor = mais barato (só lucros positivos)' },
   { label: 'P/VP', value: (_it, f) => f?.pvp, format: (v) => num(v, 2), better: 'min' },
-  { label: 'Taxa de administração', value: (_it, f) => f?.taxaAdm, format: (v) => pct(v, 2, false), better: 'min', only: (xs) => xs.some((x) => x.asset.cls === 'etf' || x.asset.cls === 'fii') },
+  { label: 'Taxa de administração', value: (_it, f) => f?.taxaAdm, format: (v) => pct(v, 2, false), better: 'min', only: (xs) => xs.some((x) => x.asset.cls === 'etf' || x.asset.cls === 'fii' || x.asset.cls === 'fund') },
+  { label: 'Taxa de performance', value: (it) => getFund(it.symbol)?.perfFee, format: (v) => (v ? pct(v, 0, false) : 'não cobra'), better: 'min', only: hasFund, hint: 'Cobrada sobre o que o fundo render acima do benchmark' },
+  { label: 'Prazo de resgate', value: (it) => getFund(it.symbol)?.redemptionDays, format: (v) => `D+${v}`, better: 'min', only: hasFund },
+  { label: 'Aplicação mínima', value: (it) => getFund(it.symbol)?.minInvestment, format: (v) => 'R$ ' + num(v, 0), better: 'min', only: hasFund },
+  { label: 'Patrimônio líquido', value: (it) => getFund(it.symbol)?.netWorth, format: (v) => compact(v, 'BRL'), only: hasFund },
 ];
 
 /**

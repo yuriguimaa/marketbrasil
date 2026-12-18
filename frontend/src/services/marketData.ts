@@ -68,7 +68,7 @@ async function refreshBackend() {
   }
 
   if (backend === 'online') {
-    const res = await api.quotes(ALL_ASSETS.map((a) => a.symbol));
+    const res = await api.quotes(ALL_ASSETS.filter((a) => a.cls !== 'fund').map((a) => a.symbol));
     if (res?.quotes) {
       for (const [sym, q] of Object.entries(res.quotes)) {
         const a = ALL_ASSETS.find((x) => x.symbol === sym);

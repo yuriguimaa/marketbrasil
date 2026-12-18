@@ -20,11 +20,11 @@ const strip = (s: string) => decode(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, 
 const tag = (xml: string, t: string) => { const m = xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`, 'i')); return m ? m[1] : ''; };
 
 const NAMES: Record<string, RegExp> = {
-  PETR4: /petrobras/i, VALE3: /\bvale\b/i, ITUB4: /ita[uú]/i, BBAS3: /banco do brasil/i, WEGE3: /\bweg\b/i,
+  PETR4: /petrobras/i, VALE3: /\bVale\b(?!-|\s+(a pena|mais|menos|tudo|lembrar|d[aeo]s?)\b)/, ITUB4: /ita[uú]/i, BBAS3: /banco do brasil/i, WEGE3: /\bweg\b/i,
   BBDC4: /bradesco/i, PRIO3: /\bprio\b/i, MGLU3: /magazine luiza|magalu/i, ABEV3: /ambev/i, B3SA3: /\bB3\b/,
   ELET3: /eletrobras/i, EMBR3: /embraer/i, SUZB3: /suzano/i, JBSS3: /\bjbs\b/i, RENT3: /localiza/i,
   IBOV: /ibovespa/i, USDBRL: /d[oó]lar/i, SELIC: /selic|copom/i, BTC: /bitcoin/i, ETH: /ethereum/i,
-  AAPL: /apple/i, NVDA: /nvidia/i, MSFT: /microsoft/i, TSLA: /tesla/i, AMZN: /amazon/i, META: /\bmeta\b/i, GOOGL: /google|alphabet/i,
+  AAPL: /apple/i, NVDA: /nvidia/i, MSFT: /microsoft/i, TSLA: /tesla/i, AMZN: /amazon/i, META: /\bMeta\b(?!\s+(d[aeo]s?|fiscal|para)\b)/, GOOGL: /google|alphabet/i,
 };
 
 const CATS: [string, RegExp][] = [
