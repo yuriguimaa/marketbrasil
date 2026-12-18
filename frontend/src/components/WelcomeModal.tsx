@@ -6,18 +6,16 @@ const EXIT_MS = 180;
 
 interface Props {
   name: string;
-  /** Chamado uma vez, assim que a pessoa escolhe qualquer opção (botões, X ou Esc). */
-  onSeen: () => void;
   /** Chamados depois da animação de saída. */
   onConnect: () => void;
   onClose: () => void;
 }
 
 /**
- * Boas-vindas depois do cadastro. Usa <dialog> nativo: o navegador prende o foco, trata o Esc e
+ * Boas-vindas ao entrar na conta. Usa <dialog> nativo: o navegador prende o foco, trata o Esc e
  * bloqueia o que está atrás. Clicar no fundo não fecha, para a pessoa não perder a mensagem sem querer.
  */
-export function WelcomeModal({ name, onSeen, onConnect, onClose }: Props) {
+export function WelcomeModal({ name, onConnect, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const primary = useRef<HTMLButtonElement>(null);
   const leaving = useRef(false);
@@ -33,7 +31,6 @@ export function WelcomeModal({ name, onSeen, onConnect, onClose }: Props) {
   const leave = (then: () => void) => {
     if (leaving.current) return;
     leaving.current = true;
-    onSeen();
     setClosing(true);
     window.setTimeout(() => { ref.current?.close(); then(); }, EXIT_MS);
   };

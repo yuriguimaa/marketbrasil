@@ -4,7 +4,7 @@
  * quando a pessoa já tem sessão, volta de um link de e-mail ou abre a tela de login.
  */
 import { useSyncExternalStore } from 'react';
-import type { SupabaseClient, User } from '@supabase/supabase-js';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_KEY as string | undefined;
@@ -14,8 +14,8 @@ export interface AuthUser {
   id: string;
   email?: string;
   name?: string;
-  /** Cadastro feito e modal de boas-vindas ainda não visto. Contas antigas não têm a flag. */
-  onboardingPending: boolean;
+  /** Identifica o login: muda a cada vez que a pessoa entra, não quando o token é renovado. */
+  sessionId: string;
 }
 interface AuthState { ready: boolean; user: AuthUser | null; recovery: boolean }
 
@@ -28,12 +28,20 @@ export function useAuth(): AuthState { return useSyncExternalStore(subscribe, ()
 export const getAuth = () => state;
 export const onAuth = subscribe;
 
-const toUser = (u: User): AuthUser => ({
+/** `session_id` do token de acesso; `fallback` se o token não puder ser lido. */
+export function sessionIdOf(token: string, fallback: string): string {
+  try {
+    const p = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as { session_id?: unknown };
+    return typeof p.session_id === 'string' ? p.session_id : fallback;
+  } catch { return fallback; }
+}
+
+const toUser = ({ user: u, access_token }: Session): AuthUser => ({
   id: u.id, email: u.email,
   name: typeof u.user_metadata?.name === 'string' ? u.user_metadata.name : undefined,
-  onboardingPending: u.user_metadata?.onboarding_completed === false,
+  sessionId: sessionIdOf(access_token, u.last_sign_in_at ?? u.id),
 });
-const sameUser = (a: AuthUser, b: AuthUser) => a.id === b.id && a.email === b.email && a.name === b.name && a.onboardingPending === b.onboardingPending;
+const sameUser = (a: AuthUser, b: AuthUser) => a.id === b.id && a.email === b.email && a.name === b.name && a.sessionId === b.sessionId;
 
 let clientP: Promise<SupabaseClient> | null = null;
 
@@ -42,7 +50,7 @@ export function getClient(): Promise<SupabaseClient> {
   return (clientP ??= import('@supabase/supabase-js').then(({ createClient }) => {
     const c = createClient(URL_!, KEY!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     c.auth.onAuthStateChange((ev, session) => {
-      const u = session?.user ? toUser(session.user) : null;
+      const u = session?.user ? toUser(session) : null;
       emit({
         ready: true,
         user: u && state.user && sameUser(state.user, u) ? state.user : u, // mesmo objeto enquanto nada muda
@@ -91,7 +99,7 @@ export async function signIn(email: string, password: string) {
 /** Retorna true quando a conta precisa de confirmação por e-mail. */
 export async function signUp(email: string, password: string, name = ''): Promise<boolean> {
   const c = await getClient();
-  const r = check(await c.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/carteira', data: { name: name.trim(), onboarding_completed: false } } }));
+  const r = check(await c.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/carteira', data: { name: name.trim() } } }));
   // conta já existente com e-mail confirmado: o Supabase devolve usuário sem identidades
   if (r.data.user && !r.data.user.identities?.length) throw new Error('already registered');
   return !r.data.session;
@@ -106,18 +114,6 @@ export async function updatePassword(password: string) {
   const c = await getClient();
   check(await c.auth.updateUser({ password }));
   emit({ recovery: false });
-}
-
-/** Lê a flag direto do servidor, porque a sessão guardada no navegador pode estar desatualizada. */
-export async function fetchOnboardingPending(): Promise<boolean> {
-  const c = await getClient();
-  const u = check(await c.auth.getUser()).data.user;
-  return !!u && toUser(u).onboardingPending;
-}
-
-export async function completeOnboarding() {
-  const c = await getClient();
-  check(await c.auth.updateUser({ data: { onboarding_completed: true } }));
 }
 
 export async function signOut() {

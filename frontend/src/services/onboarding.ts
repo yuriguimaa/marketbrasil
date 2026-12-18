@@ -1,51 +1,44 @@
 /**
- * Boas-vindas: aparecem uma única vez, no primeiro acesso depois do cadastro.
+ * Boas-vindas: aparecem a cada login, até a pessoa importar a carteira da B3.
  *
- * A flag `onboarding_completed` fica nos metadados da conta (Supabase Auth): nasce `false` no
- * cadastro e vira `true` quando a pessoa fecha o modal. Contas antigas não têm a flag e nunca veem
- * o modal. Uma cópia por usuário no navegador garante que ele não volte se a gravação falhar.
+ * "Login" é a sessão do Supabase: recarregar a página ou renovar o token mantém a mesma sessão, então
+ * o modal fechado só volta quando a pessoa entrar de novo. A última sessão em que ele foi fechado fica
+ * no navegador, por usuário.
  */
-import { useCallback, useEffect, useState } from 'react';
-import { completeOnboarding, fetchOnboardingPending, useAuth } from './auth';
+import { useCallback, useState } from 'react';
+import { useAuth } from './auth';
+import { portfolioRepo, usePortfolioStatus } from './portfolio';
+import { localPortfolioRepo, useRepo, type Transaction } from './storage';
 
-const seenKey = (userId: string) => `mb:onboarding:${userId}`;
-const isSeen = (userId: string) => { try { return localStorage.getItem(seenKey(userId)) === '1'; } catch { return false; } };
-const markSeen = (userId: string) => { try { localStorage.setItem(seenKey(userId), '1'); } catch { /* sem storage */ } };
+const seenKey = (userId: string) => `mb:boasvindas:${userId}`;
+export const wasSeen = (userId: string, sessionId: string) => { try { return localStorage.getItem(seenKey(userId)) === sessionId; } catch { return false; } };
+export const markSeen = (userId: string, sessionId: string) => { try { localStorage.setItem(seenKey(userId), sessionId); } catch { /* sem storage */ } };
 
 /** "maria clara souza" → "maria"; sem nome, "Investidor". */
 export const firstName = (name?: string) => name?.trim().split(/\s+/)[0] || 'Investidor';
 
-/** Decide se o modal aparece. Se já foi visto aqui mas a conta não sabe, tenta gravar de novo. */
-export async function shouldWelcome(userId: string): Promise<boolean> {
-  if (isSeen(userId)) { await completeOnboarding().catch(() => {}); return false; }
-  // a sessão guardada pode estar velha (modal fechado em outro aparelho): confirma no servidor
-  return fetchOnboardingPending().catch(() => false);
-}
-
-export async function finishWelcome(userId: string): Promise<void> {
-  markSeen(userId);
-  await completeOnboarding().catch(() => {}); // sem rede: shouldWelcome tenta de novo no próximo acesso
-}
+/** Operações levadas do navegador para a conta perdem a origem, mas o id da importação continua. */
+export const hasB3Import = (txs: Transaction[]) => txs.some((t) => t.source === 'b3' || /^b3(pos)?-/.test(t.id));
 
 /** Só em desenvolvimento: ?boasvindas=Maria abre o modal sem precisar de conta. */
 const previewName = () => (import.meta.env.DEV ? new URLSearchParams(location.search).get('boasvindas') : null);
 
 export function useWelcome() {
   const { user, recovery } = useAuth();
-  const pendingId = user?.onboardingPending && !recovery ? user.id : null;
-  const [openFor, setOpenFor] = useState<string | null>(null);
+  const pf = usePortfolioStatus();
+  const [txs] = useRepo(portfolioRepo);
+  const [localTxs] = useRepo(localPortfolioRepo);
   const [preview, setPreview] = useState(previewName);
+  const [closed, setClosed] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!pendingId) return;
-    let alive = true;
-    void shouldWelcome(pendingId).then((show) => { if (alive && show) setOpenFor(pendingId); });
-    return () => { alive = false; };
-  }, [pendingId]);
+  // só decide com a carteira da conta carregada: antes disso não dá para saber se a B3 foi importada
+  const ready = !!user && !recovery && pf.mode === 'cloud' && !pf.loading && !pf.error;
+  const due = ready && closed !== user.sessionId && !wasSeen(user.id, user.sessionId) && !hasB3Import(txs) && !hasB3Import(localTxs);
 
-  /** A escolha já conta como "visto", antes da animação de saída terminar. */
-  const seen = useCallback(() => { if (openFor) void finishWelcome(openFor); }, [openFor]);
-  const close = useCallback(() => { setOpenFor(null); setPreview(null); }, []);
+  const close = useCallback(() => {
+    setPreview(null);
+    if (user) { markSeen(user.id, user.sessionId); setClosed(user.sessionId); }
+  }, [user]);
 
-  return { open: preview != null || (!!openFor && openFor === user?.id), name: firstName(preview ?? user?.name), seen, close };
+  return { open: preview != null || due, name: firstName(preview ?? user?.name), close };
 }

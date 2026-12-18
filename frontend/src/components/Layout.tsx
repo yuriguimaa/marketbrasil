@@ -167,12 +167,12 @@ function Clock() {
   );
 }
 
-/** Boas-vindas depois do cadastro. Fica no layout para valer em qualquer página de chegada. */
+/** Boas-vindas ao entrar na conta, até importar a B3. Fica no layout para valer em qualquer página de chegada. */
 function Welcome() {
-  const { open, name, seen, close } = useWelcome();
+  const { open, name, close } = useWelcome();
   const navigate = useNavigate();
   if (!open) return null;
-  return <WelcomeModal name={name} onSeen={seen} onClose={close} onConnect={() => { close(); navigate('/carteira?importar=b3'); }} />;
+  return <WelcomeModal name={name} onClose={close} onConnect={() => { close(); navigate('/carteira?importar=b3'); }} />;
 }
 
 export function Layout() {
