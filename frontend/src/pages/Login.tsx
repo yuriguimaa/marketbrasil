@@ -12,6 +12,7 @@ export default function Login() {
   const auth = useAuth();
   const nav = useNavigate();
   const [mode, setMode] = useState<Mode>('entrar');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,7 +52,7 @@ export default function Login() {
     if (!pw) return setError('Informe sua senha.');
     void run(async () => {
       if (mode === 'entrar') await signIn(em, pw);
-      else if (await signUp(em, pw)) { setDone(`Conta criada. Enviamos um link de confirmação para ${em}. Abra o e-mail e clique no link para entrar.`); setPw(''); }
+      else if (await signUp(em, pw, name)) { setDone(`Conta criada. Enviamos um link de confirmação para ${em}. Abra o e-mail e clique no link para entrar.`); setPw(''); }
     });
   };
 
@@ -61,6 +62,11 @@ export default function Login() {
         <h1>{mode === 'criar' ? 'Criar conta' : mode === 'esqueci' ? 'Recuperar senha' : 'Entrar'}</h1>
         <p className="muted">O MarketBrasil é gratuito e aberto. A conta serve só para guardar sua carteira e acessar de qualquer dispositivo.</p>
         {mode !== 'esqueci' && <Seg value={mode} options={[['entrar', 'Entrar'], ['criar', 'Criar conta']]} onChange={(m) => { setMode(m); setError(undefined); setDone(undefined); }} />}
+        {mode === 'criar' && (
+          <label className="field"><span>Nome <span className="dim">(opcional, para chamarmos você pelo nome)</span></span>
+            <input className="input" autoComplete="name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+        )}
         <label className="field">E-mail<input className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus /></label>
         {mode !== 'esqueci' && (
           <label className="field">Senha{mode === 'criar' && <span className="dim"> (mínimo 8 caracteres)</span>}

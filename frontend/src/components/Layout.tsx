@@ -9,6 +9,8 @@ import { BullLogo, Icon } from './Icon';
 import { Change, MarketTag } from './ui';
 import { price } from '../lib/format';
 import { authEnabled, signOut, useAuth } from '../services/auth';
+import { useWelcome } from '../services/onboarding';
+import { WelcomeModal } from './WelcomeModal';
 
 const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
   { items: [['/', 'Visão Geral', 'overview']] },
@@ -165,6 +167,14 @@ function Clock() {
   );
 }
 
+/** Boas-vindas depois do cadastro. Fica no layout para valer em qualquer página de chegada. */
+function Welcome() {
+  const { open, name, seen, close } = useWelcome();
+  const navigate = useNavigate();
+  if (!open) return null;
+  return <WelcomeModal name={name} onSeen={seen} onClose={close} onConnect={() => { close(); navigate('/carteira?importar=b3'); }} />;
+}
+
 export function Layout() {
   const [navOpen, setNavOpen] = useState(false);
   const loc = useLocation();
@@ -187,6 +197,7 @@ export function Layout() {
           <ErrorBoundary resetKey={loc.pathname}><Outlet /></ErrorBoundary>
         </main>
       </div>
+      <Welcome />
     </div>
   );
 }

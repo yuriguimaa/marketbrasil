@@ -147,6 +147,14 @@ export default function Portfolio() {
     setSp({}, { replace: true });
   }, [addReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // /carteira?importar=b3 abre a importação (botão "Conectar" das boas-vindas)
+  const importReady = sp.get('importar') === 'b3' && !pf.loading;
+  useEffect(() => {
+    if (!importReady) return;
+    setImporting(true);
+    setSp({}, { replace: true });
+  }, [importReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <>
       <div className="page-head">

@@ -1192,3 +1192,38 @@ a.ov-card:hover { border-color: var(--hover-border); background: var(--hover-bg)
   .pn-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
   .pn-chips .chip { height: 32px; flex: none; }
 }
+
+/* ===== Boas-vindas ===== */
+html:has(.welcome[open]) { overflow: hidden; }
+.welcome {
+  width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 26px 24px 20px; overflow-y: auto; overscroll-behavior: contain;
+  color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.welcome[open] { animation: welcome-in .26s var(--ease-out) both; }
+.welcome::backdrop { background: rgba(5, 7, 11, .62); backdrop-filter: blur(6px); animation: fade .26s ease both; }
+.welcome.closing { animation: welcome-out .18s ease-in both; }
+.welcome.closing::backdrop { animation: welcome-fade-out .18s ease-in both; }
+@keyframes welcome-in { from { opacity: 0; transform: scale(.96); } }
+@keyframes welcome-out { to { opacity: 0; transform: scale(.98); } }
+@keyframes welcome-fade-out { to { opacity: 0; } }
+.welcome-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; }
+.welcome-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--up-bg); }
+.welcome h2 { margin: 14px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.welcome > p { margin: 6px 0 0; color: var(--text-2); line-height: 1.5; text-wrap: pretty; }
+.welcome-b3 { display: flex; gap: 12px; margin: 18px 0; padding: 14px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; }
+.welcome-ico { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: var(--accent-bg); color: var(--accent); }
+.welcome-b3 p { margin: 7px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
+.welcome-b3 b { color: var(--text); font-weight: 600; }
+.welcome-actions { display: grid; gap: 6px; }
+.welcome-actions .btn { height: 40px; justify-content: center; font-size: 13px; }
+/* cabeçalho com seletor e link: quebra a linha em vez de alargar a página */
+@media (max-width: 480px) { .panel-head:has(> .seg) { flex-wrap: wrap; } }
+@media (max-width: 480px) {
+  .welcome { padding: 22px 16px 14px; }
+  .welcome-actions .btn { height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* sem escala: só o esmaecer, que não desloca nada na tela */
+  .welcome[open] { animation: fade .2s ease both !important; }
+  .welcome.closing { animation: welcome-fade-out .18s ease both !important; }
+}
