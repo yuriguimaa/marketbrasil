@@ -1,0 +1,58 @@
+name: Fundos da CVM
+
+# Importa todo dia os fundos de investimento dos dados abertos da CVM para o banco do site.
+# Precisa do segredo DATABASE_URL (Supabase → Connect → Session pooler). Sem ele, não faz nada.
+# Primeira vez: rode manualmente com "Carga completa" marcada, para trazer as cotas desde 2021.
+
+on:
+  schedule:
+    - cron: '30 10 * * *' # 7h30 em Brasília; a CVM publica o informe diário de madrugada
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Carga completa (cotas desde jan/2021, uns 20 minutos)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: funds-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Verifica o banco
+        id: db
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::Segredo DATABASE_URL não configurado: importação dos fundos ignorada."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.db.outputs.skip != '1'
+      - uses: actions/setup-node@v4
+        if: steps.db.outputs.skip != '1'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.db.outputs.skip != '1'
+      # meses já fechados não mudam: ficam guardados entre execuções e não são baixados de novo da CVM
+      - uses: actions/cache@v4
+        if: steps.db.outputs.skip != '1'
+        with:
+          path: backend/.cache/cvm
+          key: cvm-${{ github.run_id }}
+          restore-keys: cvm-
+      - name: Importa
+        if: steps.db.outputs.skip != '1'
+        run: npm run funds:import -w backend -- ${{ inputs.full && '--full' || '' }}
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144

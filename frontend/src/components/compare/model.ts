@@ -1,6 +1,7 @@
 /** Tipos e constantes compartilhados pelos componentes do comparador. */
 import type { Asset, DataSource } from '../../types';
 import type { Metrics, Point } from '../../lib/compareMetrics';
+import { isFundId } from '../../data/funds';
 
 export const MAX_ASSETS = 5;
 
@@ -30,4 +31,11 @@ export interface ComputedItem extends CompareItem {
   source?: DataSource;
   cumulative: Point[];
   metrics: Metrics;
+}
+
+/** Nome mostrado no comparador: o código do ativo ou, nos fundos da CVM (código = CNPJ), o nome curto. */
+export function itemLabel(it: { symbol: string; asset: Asset }, max = 30): string {
+  if (!isFundId(it.symbol)) return it.symbol;
+  const n = it.asset.name;
+  return n.length > max ? n.slice(0, max - 1).trimEnd() + '…' : n;
 }

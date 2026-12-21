@@ -12,6 +12,16 @@ export interface CalEvent {
 }
 export interface EconCalendar { from: number; to: number; events: CalEvent[]; updatedAt: number; partial: string[] }
 
+/** Fundo como o backend devolve (dados da CVM). */
+export interface FundDTO {
+  id: string; cnpj: string; name: string; legalName: string; kind: string; category: string; cvmClass: string | null; anbima: string | null;
+  benchmark: string | null; manager: string | null; administrator: string | null; audience: string | null; open: boolean | null;
+  adminFee: number | null; perfFee: number | null; minInvestment: number | null; redemptionDays: number | null; netWorth: number | null; holders: number | null;
+  firstDate: string | null; lastDate: string; quota: number; prevQuota: number | null;
+  returns: { month?: number; year?: number; m12?: number; m24?: number }; vol12m: number | null;
+}
+export interface FundList { total: number; rows: FundDTO[]; counts: Record<string, number>; updatedAt: string | null }
+
 const BASE: string = (import.meta as any).env?.VITE_API_URL ?? '/api';
 
 async function get<T>(path: string, timeoutMs = 6000): Promise<T | null> {
@@ -36,7 +46,7 @@ export const setAuthToken = (t: string | null) => { token = t; };
 const authHeaders = (): Record<string, string> => (token ? { Authorization: `Bearer ${token}` } : {});
 
 export const api = {
-  status: () => get<{ ok: boolean; time: number; providers: ProviderStatus[]; history?: string[]; fundamentals?: string[] }>('/status', 3000),
+  status: () => get<{ ok: boolean; time: number; providers: ProviderStatus[]; history?: string[]; fundamentals?: string[]; funds?: boolean }>('/status', 3000),
   quotes: (symbols: string[]) =>
     get<{ quotes: Record<string, Quote & { spark?: number[] }> }>('/quotes?symbols=' + encodeURIComponent(symbols.join(',')), 20000),
   history: (symbol: string, period: Period) =>
@@ -45,6 +55,9 @@ export const api = {
     get<{ refs: Record<string, Record<number, number>> }>('/perf?symbols=' + encodeURIComponent(symbols.join(',')), 30000),
   fundamentals: (symbol: string) => get<Fundamentals>(`/fundamentals?symbol=${encodeURIComponent(symbol)}`),
   calendar: () => get<EconCalendar>('/calendar', 30000),
+  funds: (params: URLSearchParams) => get<FundList>('/funds?' + params.toString(), 15000),
+  fundsLookup: (ids: string[]) => get<{ rows: FundDTO[] }>('/funds/lookup?ids=' + ids.join(','), 10000),
+  fundHistory: (id: string, from?: string) => get<{ id: string; points: [number, number][] }>(`/funds/${id}/history${from ? '?from=' + from : ''}`, 15000),
   news: (q?: string, limit = 40) =>
     get<{ items: NewsItem[]; updatedAt: number }>(`/news?limit=${limit}${q ? '&q=' + encodeURIComponent(q) : ''}`, 9000),
 };

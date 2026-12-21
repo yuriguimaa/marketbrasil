@@ -25,6 +25,8 @@ import { yahoo, YAHOO_SYMBOLS } from './providers/yahoo.js';
 import { B3_INDEX, B3_SYMBOLS, BCB_SERIES, COINGECKO_IDS, US_SYMBOLS } from './symbols.js';
 import { PERIODS, type Bar, type History, type Period, type Provider, type Quotes } from './types.js';
 import { cached } from './cache.js';
+import { fundsConfigured } from './funds/db.js';
+import { fundRoutes } from './funds/routes.js';
 
 // Fontes oficiais primeiro; o Yahoo (não oficial) só completa o que faltar.
 // No histórico vale o primeiro provedor que retornar dados.
@@ -188,8 +190,12 @@ export async function buildApp(): Promise<FastifyInstance> {
       time: Date.now(),
       history: ALL_SYMBOLS.filter((s) => QUOTE_PROVIDERS.some((p) => p.history && p.supports(s))),
       fundamentals: ALL_SYMBOLS.filter((s) => brapi.supports(s) && !(s in B3_INDEX)),
+      // fundos reais da CVM (sem banco configurado, o site mostra os fundos de exemplo)
+      funds: fundsConfigured(),
       providers: [...QUOTE_PROVIDERS, news].map((p) => ({ id: p.id, name: p.name, scope: p.scope, enabled: p.enabled(), note: p.note })),
     }));
+
+    await fundRoutes(api, limited);
 
     api.get<{ Querystring: { symbols: string } }>('/quotes', {
       config: limited,

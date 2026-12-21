@@ -3,7 +3,7 @@ import type { Fundamentals, Quote } from '../../types';
 import { compact, num, pct, price } from '../../lib/format';
 import type { Metrics } from '../../lib/compareMetrics';
 import { getFund } from '../../data/funds';
-import type { ComputedItem } from './model';
+import { itemLabel, type ComputedItem } from './model';
 
 type Better = 'max' | 'min';
 type Step = 'dia' | 'semana' | 'mês';
@@ -66,7 +66,7 @@ export function MetricsComparisonTable({ items, fundamentals, quotes, step = 'di
               <th scope="col" className="l">Indicador</th>
               {items.map((it) => (
                 <th key={it.symbol} scope="col">
-                  <span className="cmp-th"><i className={it.benchmark ? 'cmp-dash' : 'cmp-dot'} style={it.benchmark ? { color: it.color } : { background: it.color }} />{it.symbol}</span>
+                  <span className="cmp-th"><i className={it.benchmark ? 'cmp-dash' : 'cmp-dot'} style={it.benchmark ? { color: it.color } : { background: it.color }} /><span title={it.asset.name}>{itemLabel(it, 24)}</span></span>
                   {it.benchmark && <span className="cmp-th-sub">referência</span>}
                 </th>
               ))}

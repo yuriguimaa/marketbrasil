@@ -115,29 +115,48 @@ export interface PortfolioNewsItem extends NewsItem {
   score: number;
 }
 
-export type FundCategory = 'renda-fixa' | 'multimercado' | 'acoes' | 'cambial';
+/** Demonstração: as quatro primeiras. Fundos da CVM trazem também FIDC, FII, FIP, Fiagro e outros. */
+export type FundCategory = 'renda-fixa' | 'multimercado' | 'acoes' | 'cambial' | 'fidc' | 'fii' | 'fip' | 'fiagro' | 'outros';
+export type FundAudience = 'geral' | 'qualificado' | 'profissional';
 
+/**
+ * Um fundo. Os de exemplo têm todos os campos; os da CVM (`live`) podem vir sem taxas, aplicação
+ * mínima e prazo de resgate (só quem entrega o extrato anual informa) e nunca têm nota de risco.
+ */
 export interface FundInfo {
   symbol: string;
   name: string;
   legalName: string;
   cnpj: string;
-  manager: string;
+  manager?: string;
   category: FundCategory;
   /** Classificação ANBIMA e classe CVM. */
-  anbima: string;
+  anbima?: string;
   cvm: string;
-  risk: 1 | 2 | 3 | 4 | 5;
+  risk?: 1 | 2 | 3 | 4 | 5;
   /** % ao ano sobre o patrimônio. */
-  adminFee: number;
+  adminFee?: number;
   /** % sobre o que exceder o benchmark; 0 = não cobra. */
-  perfFee: number;
+  perfFee?: number;
   benchmark?: string;
-  minInvestment: number;
+  minInvestment?: number;
   /** Dias entre o pedido e o pagamento do resgate (0 = D+0). */
-  redemptionDays: number;
-  netWorth: number;
-  holders: number;
+  redemptionDays?: number;
+  netWorth?: number;
+  holders?: number;
+  /** Só nos fundos da CVM. */
+  live?: boolean;
+  administrator?: string;
+  audience?: FundAudience;
+  /** Condomínio aberto: aceita aplicações e resgates a qualquer tempo. */
+  open?: boolean;
+  quota?: number;
+  prevQuota?: number;
+  /** Data da última cota (AAAA-MM-DD). */
+  quotaDate?: string;
+  firstDate?: string;
+  returns?: FundReturns;
+  vol12m?: number;
 }
 
 /** Rentabilidade acumulada em %; vazio quando o fundo não tem histórico suficiente. */

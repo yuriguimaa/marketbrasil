@@ -12,3 +12,6 @@ backend/.env
 backend/dist/
 *.tsbuildinfo
 !frontend/.env.example
+
+# importação da CVM (cache de downloads e banco local)
+backend/.cache/

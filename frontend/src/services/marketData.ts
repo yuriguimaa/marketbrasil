@@ -6,6 +6,8 @@
 import { useSyncExternalStore } from 'react';
 import type { Asset, Fundamentals, History, Period, ProviderStatus, Quote } from '../types';
 import { ALL_ASSETS, getAsset } from '../data/universe';
+import { getFund, isFundId, onFundsRegistered, registeredFunds } from '../data/funds';
+import type { FundInfo } from '../types';
 import { demoFundamentals, demoHistory, demoPerf, demoQuote, demoSpark, demoTick } from '../data/demo';
 import { api } from './api';
 
@@ -16,10 +18,12 @@ export interface MarketState {
   backend: 'checking' | 'online' | 'offline';
   providers: ProviderStatus[];
   liveCount: number;
+  /** Fundos reais da CVM disponíveis no backend (senão, só os de exemplo). */
+  funds: boolean;
 }
 
 let state: MarketState = {
-  quotes: {}, sparks: {}, lastUpdate: 0, backend: 'checking', providers: [], liveCount: 0,
+  quotes: {}, sparks: {}, lastUpdate: 0, backend: 'checking', providers: [], liveCount: 0, funds: false,
 };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
@@ -42,8 +46,27 @@ function compose(): { quotes: Record<string, Quote>; sparks: Record<string, numb
     quotes[a.symbol] = demoQuote(a);
     sparks[a.symbol] = demoSpark(a);
   }
+  for (const f of registeredFunds()) {
+    const q = fundQuote(f);
+    if (q) { quotes[f.symbol] = q; sparks[f.symbol] = [q.prevClose, q.price]; }
+  }
   return { quotes, sparks };
 }
+
+/** Cota oficial do último dia informado à CVM, como cotação do fundo. */
+function fundQuote(f: FundInfo): Quote | undefined {
+  if (f.quota == null) return undefined;
+  const prev = f.prevQuota ?? f.quota;
+  const p = f.quota;
+  return {
+    symbol: f.symbol, price: p, prevClose: prev, change: p - prev, changePct: prev ? (p / prev - 1) * 100 : 0,
+    open: p, high: p, low: p, volume: 0, volumeFin: 0, marketCap: f.netWorth,
+    updatedAt: f.quotaDate ? Date.parse(f.quotaDate + 'T21:00:00Z') : Date.now(), source: 'live', provider: 'CVM',
+  };
+}
+
+// fundos chegam aos poucos do backend: entram nas cotações assim que são registrados
+onFundsRegistered(() => { state = { ...state, ...compose() }; emit(); });
 
 async function refresh() {
   demoTick(ALL_ASSETS);
@@ -65,6 +88,7 @@ async function refreshBackend() {
     providers = st?.providers ?? [];
     historySet = new Set(st?.history ?? []);
     fundamentalsSet = new Set(st?.fundamentals ?? []);
+    fundsLive = !!st?.funds;
   }
 
   if (backend === 'online') {
@@ -92,7 +116,7 @@ async function refreshBackend() {
     for (const k of Object.keys(lastLive)) delete lastLive[k];
   }
 
-  state = { ...state, ...compose(), lastUpdate: Date.now(), backend, providers, liveCount: Object.keys(lastLive).length };
+  state = { ...state, ...compose(), lastUpdate: Date.now(), backend, providers, liveCount: Object.keys(lastLive).length, funds: backend === 'online' && fundsLive };
   emit();
   markReady();
   if (backend === 'online' && Object.keys(lastLive).length) void warmPerf();
@@ -101,6 +125,11 @@ async function refreshBackend() {
 /** Resolvido após a primeira consulta ao backend (sucesso ou falha). */
 let markReady: () => void = () => {};
 const backendReady = new Promise<void>((r) => { markReady = r; });
+/** Espera a primeira resposta do backend (no máximo 8 s) e diz se há fundos da CVM. */
+export async function fundsAvailable(): Promise<boolean> {
+  if (state.backend === 'checking') await Promise.race([backendReady, new Promise((r) => setTimeout(r, 8000))]);
+  return state.funds;
+}
 
 export function startMarketData(intervalSec: number) {
   if (timer) clearInterval(timer);
@@ -133,6 +162,7 @@ export const perf = (a: Asset, days: number): number | undefined => {
 /** Ativos com histórico/fundamentos reais no backend (informados por /api/status). */
 let historySet = new Set<string>();
 let fundamentalsSet = new Set<string>();
+let fundsLive = false;
 
 /** Fechamentos de referência (N pregões atrás) do histórico real, preenchidos por warmPerf. */
 const perfRefs = new Map<string, Record<number, number>>();
@@ -171,6 +201,15 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
   if (!a) throw new Error('Ativo não encontrado: ' + symbol);
   const key = symbol + ':' + period;
   if (state.backend === 'checking') await Promise.race([backendReady, new Promise((r) => setTimeout(r, 8000))]);
+  // fundo da CVM: só cotas oficiais. Sem elas, erro (um histórico inventado passaria por real).
+  if (isFundId(symbol)) {
+    const r = await api.fundHistory(symbol, fundHistoryFrom(period));
+    if (!r?.points?.length) throw new Error('Histórico do fundo indisponível');
+    const bars = r.points.map(([time, q]) => ({ time, open: q, high: q, low: q, close: q, volume: 0 }));
+    const h: History = { symbol, period, intraday: false, bars, source: 'live' };
+    histCache.set(key, { at: Date.now(), h });
+    return h;
+  }
   let h: History | null = null;
   // falha temporária (429, 5xx, rede): mostra o fictício agora, mas não o guarda, para tentar o real de novo
   let failed = false;
@@ -193,7 +232,16 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
   return h;
 }
 
+/** Primeiro dia pedido ao backend para cada período (com folga para achar a cota de referência). */
+function fundHistoryFrom(period: Period): string | undefined {
+  const days: Partial<Record<Period, number>> = { '1D': 40, '1S': 40, '1M': 40, '3M': 100, '6M': 195, '1A': 380, '5A': 1840 };
+  const d = days[period];
+  return d ? new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10) : undefined;
+}
+
 export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
+  // fundo da CVM: a taxa de administração vem do extrato anual (quando o fundo entrega)
+  if (isFundId(a.symbol)) return { taxaAdm: getFund(a.symbol)?.adminFee, source: 'live' };
   if (state.backend === 'online' && fundamentalsSet.has(a.symbol)) {
     const f = await api.fundamentals(a.symbol);
     if (f && f.source) return f;

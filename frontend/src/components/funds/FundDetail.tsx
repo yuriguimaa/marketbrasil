@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { alignStart, cumulative, curveFrom, periodSource, type Point } from '../../lib/compareMetrics';
 import { compact, dirClass, money, num, pct, price } from '../../lib/format';
 import { getAsset } from '../../data/universe';
-import { fundReturns, fundSource } from '../../services/funds';
+import { fundReturns } from '../../services/funds';
+import { AUDIENCE_LABEL } from '../../data/funds';
 import { loadHistory, useMarket } from '../../services/marketData';
 import { loadPortfolioNews, selectNews } from '../../services/portfolioNews';
 import type { Asset, FundInfo, PortfolioNewsItem } from '../../types';
@@ -11,9 +12,9 @@ import { Icon } from '../Icon';
 import { LineChart } from '../InvestCharts';
 import { PortfolioNewsRow } from '../PortfolioNews';
 import { Logo, Panel, Seg, StarButton } from '../ui';
-import { perfFeeText, RiskMeter } from './FundTable';
+import { perfFeeText, redemptionText, RiskMeter } from './FundTable';
 
-type P = '6M' | '1A' | '2A';
+type P = '6M' | '1A' | '2A' | '5A';
 
 /** Valor da curva em cada data pedida (o último conhecido até o dia). */
 function valuesAt(c: Point[], times: number[]): number[] {
@@ -63,14 +64,14 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
         </div>
         <div className="fund-quote">
           <div className="px num">{q ? `R$ ${price(q.price, a)}` : '—'}</div>
-          <div className={'chgline num ' + dirClass(q?.change)}>{pct(q?.changePct)} <span className="dim" style={{ fontWeight: 400 }}>na última cota</span></div>
+          <div className={'chgline num ' + dirClass(q?.change)}>{pct(q?.changePct)} <span className="dim" style={{ fontWeight: 400 }}>{f.quotaDate ? 'na cota de ' + f.quotaDate.split('-').reverse().join('/') : 'na última cota'}</span></div>
         </div>
       </div>
       <div className="fund-actions">
         <Link className="btn primary" to={'/carteira?add=' + a.symbol}><Icon name="plus" size={14} />Adicionar à carteira</Link>
         <Link className="btn" to={'/comparador?ativos=' + a.symbol}><Icon name="compare" size={14} />Comparar</Link>
       </div>
-      {fundSource.source === 'demo' && <div className="notice"><b>Fundo de exemplo</b><span>Fundo, CNPJ e números fictícios, até uma fonte oficial ser conectada.</span></div>}
+      {!f.live && <div className="notice"><b>Fundo de exemplo</b><span>Fundo, CNPJ e números fictícios, até uma fonte oficial ser conectada.</span></div>}
 
       <div className="stat-strip">
         {([['No mês', r.month], ['No ano', r.year], ['12 meses', r.m12], ['24 meses', r.m24]] as const).map(([k, v]) => <div key={k}><div className="k">{k}</div><div className={'v num ' + dirClass(v)}>{pct(v)}</div></div>)}
@@ -79,7 +80,7 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
       </div>
 
       <div className="grid g-main">
-        <Panel title="Rentabilidade contra o CDI" right={<Seg<P> value={period} options={['6M', '1A', '2A']} onChange={setPeriod} />}>
+        <Panel title="Rentabilidade contra o CDI" right={<Seg<P> value={period} options={f.live ? ['6M', '1A', '2A', '5A'] : ['6M', '1A', '2A']} onChange={setPeriod} />}>
           {!curves ? <div className="empty" role="status">Carregando…</div> : curves.fund.length > 1 ? (
             <LineChart height={280} ticks={4} xLabel={day} yFmt={(v) => pct(v, 1, false)}
               series={[
@@ -88,16 +89,20 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
               ]} />
           ) : <div className="empty">Histórico indisponível.</div>}
         </Panel>
-        <Panel title="Características">
+        <Panel title="Características" foot={f.live ? 'Fonte: dados abertos da CVM (cadastro, extrato e informe diário). Campos com — não foram informados pelo fundo.' : undefined}>
           <dl className="fund-facts one">
-            <div><dt>Classificação ANBIMA</dt><dd>{f.anbima}</dd></div>
+            <div><dt>Classificação ANBIMA</dt><dd>{f.anbima ?? '—'}</dd></div>
             <div><dt>Classe CVM</dt><dd>{f.cvm}</dd></div>
-            <div><dt>Risco</dt><dd><RiskMeter risk={f.risk} /></dd></div>
-            <div><dt>Gestora</dt><dd>{f.manager}</dd></div>
-            <div><dt>Taxa de administração</dt><dd className="num">{pct(f.adminFee, 2, false)} a.a.</dd></div>
+            {f.risk ? <div><dt>Risco</dt><dd><RiskMeter risk={f.risk} /></dd></div> : <div><dt>Público-alvo</dt><dd>{f.audience ? AUDIENCE_LABEL[f.audience] : '—'}</dd></div>}
+            <div><dt>Gestora</dt><dd>{f.manager ?? '—'}</dd></div>
+            {f.live && <div><dt>Administrador</dt><dd>{f.administrator ?? '—'}</dd></div>}
+            {f.live && <div><dt>Benchmark</dt><dd>{f.benchmark ?? '—'}</dd></div>}
+            {f.live && f.open != null && <div><dt>Condomínio</dt><dd>{f.open ? 'Aberto (aplicação e resgate a qualquer tempo)' : 'Fechado'}</dd></div>}
+            <div><dt>Taxa de administração</dt><dd className="num">{f.adminFee == null ? '—' : pct(f.adminFee, 2, false) + ' a.a.'}</dd></div>
             <div><dt>Taxa de performance</dt><dd className="num">{perfFeeText(f)}</dd></div>
             <div><dt>Aplicação mínima</dt><dd className="num">{money(f.minInvestment)}</dd></div>
-            <div><dt>Prazo de resgate</dt><dd className="num">D+{f.redemptionDays}</dd></div>
+            <div><dt>Prazo de resgate</dt><dd className="num">{redemptionText(f)}</dd></div>
+            {f.live && <div><dt>Volatilidade (12 meses)</dt><dd className="num">{pct(f.vol12m, 2, false)}</dd></div>}
           </dl>
         </Panel>
       </div>

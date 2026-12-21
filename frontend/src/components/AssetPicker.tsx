@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
-import { ALL_ASSETS, CLASS_LABEL } from '../data/universe';
+import { useEffect, useMemo, useState } from 'react';
+import { ALL_ASSETS, CLASS_LABEL, getAsset } from '../data/universe';
+import { isFundId } from '../data/funds';
+import { findFunds } from '../services/funds';
 import type { Asset } from '../types';
 import { MarketTag } from './ui';
 
@@ -10,12 +12,24 @@ export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ati
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState(0);
-  const res = useMemo(() => {
+  // fundos da CVM são milhares: vêm do backend enquanto a pessoa digita
+  const [funds, setFunds] = useState<Asset[]>([]);
+  useEffect(() => {
+    setFunds([]);
+    if (q.trim().length < 3) return;
+    let alive = true;
+    const t = setTimeout(() => {
+      findFunds(q).then((xs) => { if (alive) setFunds(xs.map((f) => getAsset(f.symbol)!).filter((a) => a && !exclude.includes(a.symbol) && (!filter || filter(a)))); }, () => {});
+    }, 300);
+    return () => { alive = false; clearTimeout(t); };
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
+  const local = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return [];
     return ALL_ASSETS.filter((a) => !exclude.includes(a.symbol) && (!filter || filter(a)) && (a.symbol.toLowerCase().includes(t) || a.name.toLowerCase().includes(t)))
       .sort((a, b) => Number(!a.symbol.toLowerCase().startsWith(t)) - Number(!b.symbol.toLowerCase().startsWith(t))).slice(0, 8);
   }, [q, exclude, filter]);
+  const res = useMemo(() => [...local, ...funds].slice(0, 12), [local, funds]);
   const pick = (a: Asset) => { onPick(a); setQ(''); setOpen(false); };
   return (
     <div className="search" style={{ maxWidth: 300, flex: 'none', width: '100%' }}>
@@ -32,7 +46,7 @@ export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ati
         <div className="search-results" style={{ top: 34, zIndex: 70 }}>
           {res.map((a, i) => (
             <button key={a.symbol} type="button" className={i === sel ? 'sel' : ''} style={{ gridTemplateColumns: '64px 1fr auto' }} onMouseDown={() => pick(a)}>
-              <b>{a.symbol}</b>
+              <b>{isFundId(a.symbol) ? 'Fundo' : a.symbol}</b>
               <span className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name} <span className="dim">· {CLASS_LABEL[a.cls]}</span></span>
               <MarketTag a={a} />
             </button>

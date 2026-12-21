@@ -1,4 +1,5 @@
-import type { Asset, FundCategory, FundInfo } from '../types';
+import { useSyncExternalStore } from 'react';
+import type { Asset, FundAudience, FundCategory, FundInfo } from '../types';
 
 /**
  * Catálogo de fundos de investimento. São fundos FICTÍCIOS: nomes com "Exemplo" e CNPJs inválidos
@@ -26,9 +27,12 @@ export const FUNDS: FundInfo[] = [
 
 export const FUND_CATEGORY_LABEL: Record<FundCategory, string> = {
   'renda-fixa': 'Renda Fixa', multimercado: 'Multimercado', acoes: 'Ações', cambial: 'Cambial',
+  fidc: 'FIDC', fii: 'Imobiliário', fip: 'Participações', fiagro: 'Fiagro', outros: 'Outros',
 };
 
-export const RISK_LABEL: Record<FundInfo['risk'], string> = { 1: 'Muito baixo', 2: 'Baixo', 3: 'Médio', 4: 'Alto', 5: 'Muito alto' };
+export const AUDIENCE_LABEL: Record<FundAudience, string> = { geral: 'Público geral', qualificado: 'Investidor qualificado', profissional: 'Investidor profissional' };
+
+export const RISK_LABEL: Record<NonNullable<FundInfo['risk']>, string> = { 1: 'Muito baixo', 2: 'Baixo', 3: 'Médio', 4: 'Alto', 5: 'Muito alto' };
 
 /** Parâmetros do gerador de demonstração: [cota, volatilidade anual, retorno anual esperado]. */
 const DEMO: Record<string, [base: number, vol: number, drift: number]> = {
@@ -41,9 +45,58 @@ export const BR_FUNDS: Asset[] = FUNDS.map((f) => {
   const [base, vol, drift] = DEMO[f.symbol];
   return {
     symbol: f.symbol, name: f.name, market: 'BR', cls: 'fund', unit: 'BRL', exchange: 'Fundo de investimento',
-    sector: FUND_CATEGORY_LABEL[f.category], base, vol, drift, mcapB: f.netWorth / 1e9, avgVol: 0, decimals: 6,
+    sector: FUND_CATEGORY_LABEL[f.category], base, vol, drift, mcapB: (f.netWorth ?? 0) / 1e9, avgVol: 0, decimals: 6,
   };
 });
 
 const BY_SYMBOL = new Map(FUNDS.map((f) => [f.symbol, f]));
-export const getFund = (symbol: string): FundInfo | undefined => BY_SYMBOL.get(symbol);
+
+// ---------- fundos da CVM ----------
+// São milhares: não ficam numa lista fixa. Chegam do backend aos poucos (página de fundos, busca,
+// comparador) e ficam registrados aqui; o código do ativo é o CNPJ da classe, só com os dígitos.
+
+const REAL = new Map<string, FundInfo>();
+const REAL_ASSETS = new Map<string, Asset>();
+const PLACEHOLDERS = new Map<string, Asset>();
+let version = 0;
+const listeners = new Set<() => void>();
+
+/** Código de um fundo da CVM: CNPJ com 14 dígitos. */
+export const isFundId = (symbol: string) => /^\d{14}$/.test(symbol);
+export const formatCnpj = (id: string) => id.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+
+const asset = (symbol: string, name: string, sector: string | undefined, base: number, vol: number, netWorth = 0): Asset => ({
+  symbol, name, market: 'BR', cls: 'fund', unit: 'BRL', exchange: 'Fundo de investimento', sector, base, vol, mcapB: netWorth / 1e9, avgVol: 0, decimals: 6,
+});
+
+export function registerFunds(xs: FundInfo[]) {
+  if (!xs.length) return;
+  for (const f of xs) {
+    REAL.set(f.symbol, f);
+    REAL_ASSETS.set(f.symbol, asset(f.symbol, f.name, FUND_CATEGORY_LABEL[f.category], f.quota ?? 1, (f.vol12m ?? 5) / 100, f.netWorth));
+  }
+  version++;
+  listeners.forEach((l) => l());
+}
+
+export const registeredFunds = () => [...REAL.values()];
+/** Avisa quem assina o registro sem registrar nada (ex.: um fundo pedido não existe). */
+export const touchFunds = () => { version++; listeners.forEach((l) => l()); };
+export const onFundsRegistered = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+/** Muda sempre que um fundo novo é registrado: componentes que mostram nomes de fundos assinam isto. */
+export const useFundRegistry = () => useSyncExternalStore(onFundsRegistered, () => version);
+
+/**
+ * Ativo de um fundo da CVM. Antes de os dados chegarem, devolve um provisório com o CNPJ no nome,
+ * para que links e comparações salvas continuem válidos enquanto carregam.
+ */
+export function fundAssetOf(symbol: string): Asset | undefined {
+  if (!isFundId(symbol)) return undefined;
+  const real = REAL_ASSETS.get(symbol);
+  if (real) return real;
+  let p = PLACEHOLDERS.get(symbol);
+  if (!p) PLACEHOLDERS.set(symbol, (p = asset(symbol, 'Fundo ' + formatCnpj(symbol), undefined, 1, 0.05)));
+  return p;
+}
+
+export const getFund = (symbol: string): FundInfo | undefined => REAL.get(symbol) ?? BY_SYMBOL.get(symbol);

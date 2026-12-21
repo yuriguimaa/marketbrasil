@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { FUNDS, getFund } from '../data/funds';
+import { FUNDS, getFund, registerFunds } from '../data/funds';
 import { getAsset } from '../data/universe';
 import { demoHistory } from '../data/demo';
 import type { Bar } from '../types';
-import { fundReturns, queryFunds, returnsOf } from './funds';
+import { fromDTO, fundReturns, queryFunds, returnsOf } from './funds';
 
 const bar = (d: string, close: number): Bar => ({ time: Date.parse(d) / 1000, open: close, high: close, low: close, close, volume: 0 });
 const none = { q: '', category: '' as const, risk: '', liquidity: '' };
@@ -64,7 +64,27 @@ describe('queryFunds', () => {
     expect(symbols({ q: getFund('FI-MACRO')!.cnpj })).toEqual(['FI-MACRO']);
   });
   it('ordena pela coluna pedida', () => {
-    const pl = queryFunds(none, { key: 'netWorth', dir: -1 }).map((x) => x.f.netWorth);
+    const pl = queryFunds(none, { key: 'netWorth', dir: -1 }).map((x) => x.f.netWorth!);
     expect(pl).toEqual([...pl].sort((a, b) => b - a));
+  });
+});
+
+describe('fundos da CVM', () => {
+  const dto = {
+    id: '57070106000189', cnpj: '57.070.106/0001-89', name: 'Quarter Precatórios FIC FIF', legalName: 'QUARTER…', kind: 'FIF', category: 'multimercado',
+    cvmClass: 'Multimercado', anbima: null, benchmark: null, manager: 'QUARTER', administrator: null, audience: 'profissional', open: true,
+    adminFee: null, perfFee: 0, minInvestment: null, redemptionDays: null, netWorth: 1.3e8, holders: 864,
+    firstDate: '2024-10-10', lastDate: '2026-12-16', quota: 1.4613, prevQuota: 1.4604, returns: { year: 18.4 }, vol12m: 0.05,
+  };
+  it('converte a resposta da API e registra o fundo como ativo pelo CNPJ', () => {
+    const f = fromDTO(dto);
+    expect(f).toMatchObject({ symbol: '57070106000189', live: true, category: 'multimercado', audience: 'profissional', cvm: 'Multimercado', perfFee: 0, quotaDate: '2026-12-16' });
+    expect(f.adminFee).toBeUndefined();
+    expect(f.anbima).toBeUndefined();
+    expect(getAsset('57070106000189')?.name).toBe('Fundo 57.070.106/0001-89'); // provisório até chegar
+    registerFunds([f]);
+    expect(getAsset('57070106000189')).toMatchObject({ name: 'Quarter Precatórios FIC FIF', cls: 'fund', unit: 'BRL' });
+    expect(fundReturns('57070106000189')).toEqual({ year: 18.4 });
+    expect(getAsset('123')).toBeUndefined();
   });
 });

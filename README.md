@@ -52,6 +52,7 @@ O backend (Fastify) serve o `frontend/dist` com gzip, cache, cabeçalhos de segu
 | Notícias do mercado brasileiro | RSS (InfoMoney, Money Times, E-Investidor, Exame, Seu Dinheiro) | não precisa |
 | B3 (ações, FIIs, ETFs, BDRs, Ibovespa) | brapi.dev | `BRAPI_TOKEN` (sem token: só PETR4, VALE3, MGLU3, ITUB4) |
 | EUA (ações, ETFs, REITs) | Finnhub | `FINNHUB_TOKEN` |
+| Fundos de investimento (cadastro, taxas, cotas diárias) | Dados abertos da CVM, importados para o Supabase | `DATABASE_URL` (veja abaixo) |
 
 Copie `backend/.env.example` para `backend/.env` e preencha as chaves. Elas ficam só no servidor.
 
@@ -66,6 +67,23 @@ Em `/comparador` (o antigo `/analise` redireciona para lá), até 5 ativos lado 
 - **Frequência comum**: históricos longos chegam semanais, então todas as séries são levadas à mesma frequência antes de calcular volatilidade e Sharpe.
 - **Link**: o estado fica na URL (`?ativos=PETR4,VALE3&bench=CDI,IBOV&periodo=1A`), e "Copiar link" compartilha a comparação.
 - **Salvos**: as comparações salvas ficam no navegador e, com login, na tabela `saved_comparisons` (migração `002`).
+- **Fundos**: fundos da CVM entram pelo CNPJ (`?ativos=57070106000189`), pela página de fundos ("Comparar") ou pela busca de ativos.
+
+## Fundos de investimento (CVM)
+
+A página `/fundos` mostra os fundos em funcionamento e não exclusivos dos [dados abertos da CVM](https://dados.cvm.gov.br/group/fundos-de-investimento) (uns 13 mil): cadastro (gestora, administrador, classificação, público-alvo), extrato anual (taxas, aplicação mínima, prazo de resgate) e informe diário (cota, patrimônio, cotistas). Sem banco configurado, ela mostra os oito fundos de exemplo.
+
+- **Importação**: `backend/jobs/cvm-funds.ts`, rodada todo dia pelo GitHub Actions (`.github/workflows/funds.yml`, 7h30 de Brasília). Ela cria as tabelas na primeira vez (migração `003_funds.sql`), grava os fundos e as cotas em blocos anuais e remove os fundos encerrados.
+- **Leitura**: o site consulta `/api/funds`, `/api/funds/lookup` e `/api/funds/:id/history`; a CDN guarda as respostas por uma hora. As tabelas ficam fora da API pública do Supabase.
+- **Limites da fonte**: taxas, aplicação mínima e prazo de resgate só existem para quem entrega o extrato anual (cerca de metade dos fundos); FIDCs, FIIs e FIPs informam por outros relatórios e quase não aparecem; a CVM não dá nota de risco.
+
+Para ligar:
+
+1. No Supabase, em **Connect**, copie a conexão do **Session pooler** e crie o segredo `DATABASE_URL` no GitHub (Settings → Secrets and variables → Actions).
+2. Em **Actions → Fundos da CVM → Run workflow**, marque **Carga completa** e rode uma vez (cotas desde 2021, uns 20 minutos). Depois ela roda sozinha todo dia.
+3. Na Vercel, crie a variável `DATABASE_URL` com a conexão do **Transaction pooler** (porta 6543) e publique de novo.
+
+Para testar sem Supabase: `PGLITE_DIR=.cache/pglite npm run funds:import -w backend` e depois `PGLITE_DIR=.cache/pglite npm run dev:api` (dentro de `backend`), que usam um Postgres local em arquivo.
 
 ## Animações
 

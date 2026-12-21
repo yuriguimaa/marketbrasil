@@ -13,6 +13,6 @@
     "build": "npm run build -w backend && npm run build -w frontend",
     "start": "npm start -w backend",
     "test": "npm test -w backend && npm test -w frontend",
-    "typecheck": "tsc -b frontend && tsc --noEmit -p backend"
+    "typecheck": "tsc -b frontend && tsc -p backend/tsconfig.jobs.json"
   }
 }

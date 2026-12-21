@@ -2,7 +2,7 @@ import { AssetPicker } from '../AssetPicker';
 import { Icon } from '../Icon';
 import { Seg } from '../ui';
 import { COMPARE_PERIODS, type ComparePeriod } from '../../lib/compareMetrics';
-import { BENCHMARKS, MAX_ASSETS, type CompareItem } from './model';
+import { BENCHMARKS, itemLabel, MAX_ASSETS, type CompareItem } from './model';
 
 interface Props {
   assets: CompareItem[];
@@ -25,7 +25,7 @@ export function AssetSelectorBar({ assets, benchmarks, period, onAdd, onRemove, 
         <div className="cmp-chips">
           {assets.map((it) => (
             <span key={it.symbol} className="chip on cmp-chip">
-              <i className="cmp-dot" style={{ background: it.color }} />{it.symbol}
+              <i className="cmp-dot" style={{ background: it.color }} /><span title={it.asset.name}>{itemLabel(it)}</span>
               <button type="button" className="icon-btn" onClick={() => onRemove(it.symbol)} aria-label={'Remover ' + it.symbol}><Icon name="x" size={11} /></button>
             </span>
           ))}

@@ -13,13 +13,16 @@ import { supportResistance, technicalSummary } from '../lib/indicators';
 import type { Bar, Fundamentals, History } from '../types';
 import { usePageMeta } from '../lib/pageMeta';
 import NotFound from './NotFound';
-import { getFund } from '../data/funds';
+import { getFund, isFundId } from '../data/funds';
+import { fundMissing, useEnsureFunds } from '../services/funds';
 import { FundDetail } from '../components/funds/FundDetail';
 
 const sigClass = (s: string) => (s === 'Compra' ? 'up' : s === 'Venda' ? 'down' : 'muted');
 
 export default function AssetPage() {
   const { symbol = '' } = useParams();
+  // fundo da CVM (link pelo CNPJ): os dados chegam do backend e a página re-renderiza
+  useEnsureFunds([symbol]);
   const a = getAsset(symbol);
   const q = useMarket((s) => (a ? s.quotes[a.symbol] : undefined));
   const [daily, setDaily] = useState<Bar[]>([]);
@@ -30,13 +33,13 @@ export default function AssetPage() {
   const [fund, setFund] = useState<Fundamentals | null>(null);
   const news = useNews();
   usePageMeta(
-    a ? `${a.symbol} · ${a.name}` : 'Ativo não encontrado',
+    a ? (isFundId(a.symbol) ? a.name : `${a.symbol} · ${a.name}`) : 'Ativo não encontrado',
     a ? `Cotação de ${a.symbol} (${a.name}): gráfico, histórico de preços, indicadores técnicos e fundamentalistas e notícias relacionadas.` : undefined,
     { noindex: !a },
   );
 
   useEffect(() => {
-    if (!a) return;
+    if (!a || isFundId(a.symbol)) return;
     setFund(null);
     loadHistory(a.symbol, '1A').then((h) => setDaily(h.bars));
     if (hasFundamentals(a)) loadFundamentals(a).then(setFund);
@@ -46,6 +49,11 @@ export default function AssetPage() {
   const sr = useMemo(() => (daily.length > 30 ? supportResistance(daily.slice(-120)) : null), [daily]);
   const related = useMemo(() => (a && news ? relatedTo(news.items, a.symbol, a.name).slice(0, 6) : []), [news, a]);
 
+  if (isFundId(symbol) && !getFund(symbol)) {
+    return fundMissing(symbol)
+      ? <NotFound message={`Não encontramos um fundo em funcionamento com o CNPJ ${a?.name.replace('Fundo ', '') ?? symbol}.`} />
+      : <div className="empty" role="status">Carregando fundo…</div>;
+  }
   if (!a) return <NotFound message={`O ativo “${symbol.toUpperCase()}” não está na lista acompanhada pelo MarketBrasil.`} />;
 
   const fundInfo = getFund(a.symbol);

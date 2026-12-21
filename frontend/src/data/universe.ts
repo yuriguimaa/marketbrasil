@@ -1,5 +1,5 @@
 import type { Asset } from '../types';
-import { BR_FUNDS } from './funds';
+import { BR_FUNDS, fundAssetOf } from './funds';
 
 /**
  * Catálogo de ativos acompanhados pela plataforma.
@@ -162,7 +162,8 @@ export const ALL_ASSETS: Asset[] = [
 
 export const ASSET_MAP: Record<string, Asset> = Object.fromEntries(ALL_ASSETS.map((a) => [a.symbol, a]));
 
-export const getAsset = (symbol: string): Asset | undefined => ASSET_MAP[symbol.toUpperCase()];
+/** Ativos da lista fixa ou, pelo CNPJ, um fundo da CVM. */
+export const getAsset = (symbol: string): Asset | undefined => ASSET_MAP[symbol.toUpperCase()] ?? fundAssetOf(symbol);
 
 export const CLASS_LABEL: Record<Asset['cls'], string> = {
   stock: 'Ação', fii: 'FII', etf: 'ETF', fund: 'Fundo', bdr: 'BDR', index: 'Índice', future: 'Futuro',

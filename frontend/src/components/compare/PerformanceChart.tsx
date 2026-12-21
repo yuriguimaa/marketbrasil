@@ -3,7 +3,7 @@ import { createChart, LineStyle, type IChartApi, type ISeriesApi, type Time } fr
 import { chartTheme } from '../PriceChart';
 import { pct } from '../../lib/format';
 import type { Point } from '../../lib/compareMetrics';
-import type { ComputedItem } from './model';
+import { itemLabel, type ComputedItem } from './model';
 
 /** Último valor da curva em `t` ou antes dele (curvas mensais, como o IPCA, ficam em degraus). */
 function valueAt(pts: Point[], t: number): number | undefined {
@@ -182,14 +182,14 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
           <button type="button" className="btn sm" disabled={!range} onClick={() => chartRef.current?.timeScale().fitContent()}>Ver tudo</button>
         </div>
       </div>
-      <div ref={box} style={{ height, touchAction: 'pan-y' }} role="img" aria-label={'Rentabilidade acumulada: ' + items.map((it) => `${it.symbol} ${pct(it.metrics.total)}`).join(', ')} />
+      <div ref={box} style={{ height, touchAction: 'pan-y' }} role="img" aria-label={'Rentabilidade acumulada: ' + items.map((it) => `${itemLabel(it, 80)} ${pct(it.metrics.total)}`).join(', ')} />
       {tip && rows.length > 0 && (
         <div ref={tipRef} className="cmp-tip" style={{ left: Math.max(4, left), top: 8 }}>
           <div className="cmp-tip-date">{dateLabel(tip.t)}</div>
           {rows.map(({ it, v }) => (
             <div key={it.symbol} className="cmp-tip-row">
               <i className={it.benchmark ? 'cmp-dash' : 'cmp-dot'} style={it.benchmark ? { color: it.color } : { background: it.color }} />
-              <span>{it.symbol}</span>
+              <span>{itemLabel(it)}</span>
               <b className={'num ' + (v! > 0 ? 'up' : v! < 0 ? 'down' : 'flat')}>{pct(v)}</b>
             </div>
           ))}
@@ -226,9 +226,9 @@ export function ChartLegend({ items, hidden, onToggle, values }: {
         const off = hidden.has(it.symbol);
         return (
           <button key={it.symbol} type="button" className={'cmp-leg' + (off ? ' off' : '')} aria-pressed={!off} onClick={() => onToggle(it.symbol)}
-            title={(off ? 'Mostrar ' : 'Ocultar ') + it.symbol}>
+            title={(off ? 'Mostrar ' : 'Ocultar ') + itemLabel(it, 80)}>
             <i className={it.benchmark ? 'cmp-dash' : 'cmp-line'} style={{ color: it.color }} />
-            <span>{it.symbol}</span>
+            <span title={it.asset.name}>{itemLabel(it)}</span>
             {(() => {
               const v = values ? values[it.symbol] : it.metrics.total;
               return <span className={'num ' + ((v ?? 0) >= 0 ? 'up' : 'down')}>{it.state === 'ready' && v != null ? pct(v) : '—'}</span>;

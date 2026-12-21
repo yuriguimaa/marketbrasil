@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p .",
-    "typecheck": "tsc -p . --noEmit",
+    "typecheck": "tsc -p tsconfig.jobs.json",
+    "funds:import": "tsx jobs/cvm-funds.ts",
     "start": "node dist/server.js",
     "test": "node --import tsx --test test/*.test.ts"
   },
@@ -16,10 +17,14 @@
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.2.2",
     "@fastify/static": "^10.1.11",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.8",
+    "fflate": "^0.7.5",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "typescript": "^5.6.3"
   },

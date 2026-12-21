@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '../lib/pageMeta';
 import { getAsset } from '../data/universe';
+import { useEnsureFunds } from '../services/funds';
 import { loadFundamentals, loadHistory, useMarket } from '../services/marketData';
 import { alignStart, commonStep, COMPARE_PERIODS, cumulative, curveFrom, metrics, periodSource, resample, type ComparePeriod } from '../lib/compareMetrics';
 import { deleteComparison, saveComparison, sameComparison, useSavedComparisons } from '../services/comparisons';
@@ -41,6 +42,8 @@ export default function Comparator() {
   usePageMeta('Comparador de Ativos', 'Compare rentabilidade, volatilidade, drawdown e indicadores de até cinco ativos do Brasil, dos EUA e de criptomoedas, contra CDI, Ibovespa e IPCA.');
   const [sp, setSp] = useSearchParams();
   const { symbols, benchmarks, period } = useMemo(() => parseParams(sp), [sp]);
+  // fundos da CVM no link (pelo CNPJ): nome, taxas e cota chegam do backend
+  const fundsVersion = useEnsureFunds(symbols);
   const quotes = useMarket((s) => s.quotes);
 
   const update = useCallback((next: Partial<{ symbols: string[]; benchmarks: string[]; period: ComparePeriod }>) => {
@@ -55,7 +58,7 @@ export default function Comparator() {
   const items: CompareItem[] = useMemo(() => [
     ...symbols.map((s, i) => ({ symbol: s, asset: getAsset(s)!, color: ASSET_COLORS[i % ASSET_COLORS.length], benchmark: false })),
     ...BENCHMARKS.filter((b) => benchmarks.includes(b.symbol)).map((b) => ({ symbol: b.symbol, asset: getAsset(b.symbol)!, color: b.color, benchmark: true })),
-  ].filter((it) => it.asset), [symbols, benchmarks]);
+  ].filter((it) => it.asset), [symbols, benchmarks, fundsVersion]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- históricos (o CDI é sempre carregado: é a base do Sharpe e do "% do CDI") ----------
   const src = periodSource(period);
@@ -92,7 +95,7 @@ export default function Comparator() {
       loadFundamentals(a).then((f) => { if (alive) setFunds((p) => ({ ...p, [s]: f })); }, () => {});
     }
     return () => { alive = false; };
-  }, [symbols]);
+  }, [symbols, fundsVersion]);
 
   // ---------- curvas alinhadas + indicadores ----------
   const { computed, step, startedLate } = useMemo(() => {
