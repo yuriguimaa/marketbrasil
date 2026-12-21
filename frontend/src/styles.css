@@ -1132,6 +1132,13 @@ a.ov-card:hover { border-color: var(--hover-border); background: var(--hover-bg)
 .risk { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-2); white-space: nowrap; }
 .risk-bars { display: inline-flex; gap: 2px; }
 .risk-bars i { width: 4px; height: 10px; border-radius: 1px; background: var(--border); }
+/* fundos da XP: selo ao lado do nome e nota de risco nas faixas da XP (baixo 0–5, médio 6–25, alto 26–100) */
+.xp-tag { display: inline-flex; align-items: center; height: 15px; margin-left: 6px; padding: 0 4px; border-radius: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; color: #111; background: #f5c400; }
+.xp-risk { display: inline-flex; align-items: baseline; gap: 4px; font-size: 11.5px; color: var(--text-2); white-space: nowrap; }
+.xp-risk b { font-weight: 600; }
+.xp-risk.baixo b { color: var(--up); }
+.xp-risk.medio b { color: var(--warn); }
+.xp-risk.alto b { color: var(--down); }
 .risk-bars i.on { background: var(--text-2); }
 .fund-check { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
 .fund-check:disabled { cursor: not-allowed; opacity: .4; }

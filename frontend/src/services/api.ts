@@ -17,10 +17,11 @@ export interface FundDTO {
   id: string; cnpj: string; name: string; legalName: string; kind: string; category: string; cvmClass: string | null; anbima: string | null;
   benchmark: string | null; manager: string | null; administrator: string | null; audience: string | null; open: boolean | null;
   adminFee: number | null; perfFee: number | null; minInvestment: number | null; redemptionDays: number | null; netWorth: number | null; holders: number | null;
-  firstDate: string | null; lastDate: string; quota: number; prevQuota: number | null;
+  firstDate: string | null; lastDate: string | null; quota: number | null; prevQuota: number | null;
   returns: { month?: number; year?: number; m12?: number; m24?: number }; vol12m: number | null;
+  xp?: { name: string; risk: number | null; minInvestment: number | null; quotation: string | null; settlement: string | null } | null;
 }
-export interface FundList { total: number; rows: FundDTO[]; counts: Record<string, number>; updatedAt: string | null }
+export interface FundList { total: number; rows: FundDTO[]; counts: Record<string, number>; updatedAt: string | null; xpTotal?: number }
 
 const BASE: string = (import.meta as any).env?.VITE_API_URL ?? '/api';
 

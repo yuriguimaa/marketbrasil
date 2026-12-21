@@ -1,0 +1,6750 @@
+{
+ "exportedFrom": "Hub da XP",
+ "generatedAt": "2026-12-21",
+ "funds": [
+  {
+   "id": "09599346000122",
+   "name": "4UM Marlim Dividendos FIF CIA RL",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "63446494000152",
+   "name": "A1 CP D30 RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "59591550000175",
+   "name": "A1 CP Debêntures Incentivadas RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+22 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57832914000136",
+   "name": "A1 CP High Grade FIF CIC RF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38452175000102",
+   "name": "A1 Hedge Advisory FIC FIM",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "29813769000100",
+   "name": "Absolute Alpha Global Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35617938000130",
+   "name": "Absolute Alpha Marb Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+17 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "48096589000108",
+   "name": "Absolute Atenas Advisory FIC FIF RF CP RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "48122126000165",
+   "name": "Absolute Creta Advisory FIF FIRF",
+   "risk": 3,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52324414000170",
+   "name": "Absolute Delfos FIC FIRF LP CP",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "18860059000115",
+   "name": "Absolute Hedge FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "68636013000195",
+   "name": "Absolute Hidra CDI Faseado Advisory FI FIN FIC INV Infra RF",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57027498000101",
+   "name": "Absolute Hidra CDI Plus Advisory FIC FI Infra RF CP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "51112363000150",
+   "name": "Absolute Hidra IPCA FIC de FIF RF Investimento em Infra CP",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32892827000143",
+   "name": "Absolute Pace LB Advisory FIF em Cotas de FIA - RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28947266000165",
+   "name": "Absolute Vertex Advisory FIC de FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+44 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34258751000124",
+   "name": "Absoluto Partners Advisory FIF em Cotas FIA RL",
+   "risk": 37,
+   "minInvestment": 50000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "24454718000116",
+   "name": "Access JPMorgan Dolar Global Macro Opportunities FIF Multimercado IE RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "29587389000103",
+   "name": "Access JPMorgan Global Bond FIC de FIF Multimercado IE Classe A RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "26112046000196",
+   "name": "Access JPMorgan Global Income FIC de FIF Multimercado IE Classe A RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "19821469000110",
+   "name": "Access JPMorgan Global Macro Opportunities FIC de FIF Multimercado IE Classe A RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "39992830000188",
+   "name": "Ace Capital Absoluto FIC FIF FIA RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "07124064000143",
+   "name": "Ace Capital Absoluto Institucional FIC de FIF em Ações RL",
+   "risk": 35,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "34774642000160",
+   "name": "ACE Capital Advisory FIF CIC Multi RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47612105000165",
+   "name": "ACE Capital Multicenários FC FIF MULT - RL",
+   "risk": 16,
+   "minInvestment": 100,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "24078037000109",
+   "name": "Adam Macro Advisory FIC FIF Multimercado RL",
+   "risk": 14,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52297687000172",
+   "name": "Adam Renda Fixa Ativa Advisory FIC FIF RF LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+5 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35828705000186",
+   "name": "AF Global Bonds CI RF CP RL",
+   "risk": 16,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "44025131000107",
+   "name": "AF Horizonte FIF Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "29044189000104",
+   "name": "AF Invest Geraes 30 FIRF CP",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09720734000110",
+   "name": "AF Invest Geraes FIF RF CP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "12987743000186",
+   "name": "Alaska Black FIC de FIA - BDR NÍVEL I",
+   "risk": 38,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26673556000132",
+   "name": "Alaska Institucional Long Only FIF em Ações RL",
+   "risk": 28,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "33422090000168",
+   "name": "Alfa Gemini FIF Investimento em Infraestrutura RF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34839385000105",
+   "name": "AlphaKey Ações FIF em Cotas de FIA RL",
+   "risk": 37,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36352721000108",
+   "name": "AlphaKey Institucional FIF em Cotas de FIA RL",
+   "risk": 43,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "52304477000164",
+   "name": "AlphaKey LS FIF em Cotas FIM RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "15862830000103",
+   "name": "Apex Ações 30 FIC FIF Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "40634864000180",
+   "name": "Apex Equity Hedge Advisory FIC FIF Multi RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "33345956000184",
+   "name": "Apex Long Biased Advisory FIC FIF Multimercado RL",
+   "risk": 20,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "44544223000195",
+   "name": "Aqua Capital PE Agro FIP Multi - Classe B",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Fundo com prazo de duração de 10 anos, podendo ser prorrogado por dois anos a critério do Gestor e/ou mediante deliberação da Assembleia Geral de Cotistas.",
+   "settlement": "Fundo com prazo de duração de 10 anos, podendo ser prorrogado por dois anos a critério do Gestor e/ou mediante deliberação da Assembleia Geral de Cotistas."
+  },
+  {
+   "id": "21689246000192",
+   "name": "Arbor FIC FIA RL",
+   "risk": 34,
+   "minInvestment": 1000,
+   "quotation": "D+10 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "47756349000111",
+   "name": "Arbor II FIC FIA RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+10 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34172497000147",
+   "name": "Armor Axe FIC FIM RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+20 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "41888219000156",
+   "name": "Arx Denali Advisory FIC de FIF RF CP RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32319627000104",
+   "name": "ARX Elbrus Advisory FIC Incentivado FIF em Infra RF RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "39959156000130",
+   "name": "ARX Elbrus Pro Advisory I FIC Incentivado FIF Infra RF RL",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35789436000196",
+   "name": "ARX Everest Advisory FIC de FIF RF CP RL",
+   "risk": 5,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "06041290000106",
+   "name": "ARX Extra FIC de FIF Multimercado RL",
+   "risk": 16,
+   "minInvestment": 1000,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52286231000107",
+   "name": "ARX Fuji FIC de FIF RF CP RL",
+   "risk": 4,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32225663000109",
+   "name": "ARX Hedge FIC Incentivado Financeiro em Infra RF RL",
+   "risk": 11,
+   "minInvestment": 3000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "03168062000103",
+   "name": "ARX Income FIC de FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "57134507000155",
+   "name": "ARX Infra Renda CDI Incent. FIF RF Invest. em Infra CP - RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "10237480000162",
+   "name": "Arx Long Term FIC de FIF em Ações RL",
+   "risk": 31,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17414721000140",
+   "name": "ARX Macro FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "58198613000165",
+   "name": "ARX Portfólio Renda CDI+ FII RL",
+   "risk": 15,
+   "minInvestment": 100,
+   "quotation": "Prazo de duração de 7 anos, prorrogável por até mais 2 anos.",
+   "settlement": "Prazo de duração de 7 anos, prorrogável por até mais 2 anos."
+  },
+  {
+   "id": "41888492000180",
+   "name": "Arx Vinson Advisory FIC de FIF RF CP RL",
+   "risk": 3,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "61184038000156",
+   "name": "ARZ Alpine Bain Capital Private Credit II FIC FIM CP RL",
+   "risk": 50,
+   "minInvestment": 1000,
+   "quotation": "Prazo de duração até julho/2029, prorrogável por até 8 meses.",
+   "settlement": "Prazo de duração até julho/2029, prorrogável por até 8 meses."
+  },
+  {
+   "id": "69377882000105",
+   "name": "Asa D90 FIC FIDC RL",
+   "risk": 40,
+   "minInvestment": 3000,
+   "quotation": "D+89 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "25307278000137",
+   "name": "ASA Gauss",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "31608422000178",
+   "name": "ASA Hedge CIC CI Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "20458815000126",
+   "name": "ASA Hedge FIC FIM RL",
+   "risk": 13,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26434293000109",
+   "name": "Asa Income CIC de CIRF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35602471000154",
+   "name": "Ashmore Emerging Markets Equity Advisory CIC de Classes de Ações IE RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "17627210000107",
+   "name": "Atena Tapyr FIF em Cotas FIRF CP RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "31340838000158",
+   "name": "Atena Yield D30 FIC de FIF RF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "17249227000178",
+   "name": "Athena Total Return FIF em Cotas de FIA RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "23186344000132",
+   "name": "Athena Total Return II FIF FIA",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "69162738000151",
+   "name": "ATLANTA 95 FIF - CLASSE DE INVESTIMENTO MULTIMERCADO CRÉDITO",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "13083227000190",
+   "name": "Atlas One FIC FIA",
+   "risk": 48,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36182298000145",
+   "name": "Atlas One Long Bias FIF CIC em Ações RL",
+   "risk": 31,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36326771000110",
+   "name": "ATMR II FIC de FIA",
+   "risk": 33,
+   "minInvestment": 200000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "55296764000168",
+   "name": "AUGM11 - Augme Crédito Estruturado FII RL",
+   "risk": 50,
+   "minInvestment": 10,
+   "quotation": "Prazo determinado, duração de 5 anos.",
+   "settlement": "Prazo determinado, duração de 5 anos."
+  },
+  {
+   "id": "34218678000167",
+   "name": "Augme 180 FIC FIM CP",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "30568495000110",
+   "name": "Augme 30 Advisory CIC RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52285852000176",
+   "name": "Augme 30 II FIF RF - CP RL LP",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "49598896000141",
+   "name": "Augme CI RF Incentivado Infraestrutura RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "40107402000104",
+   "name": "Auster Fitness I FIP Multiestratégia RL",
+   "risk": 50,
+   "minInvestment": 1103.49,
+   "quotation": "Duração de 5 anos, podendo ser prorrogado por até 2 anos.",
+   "settlement": "Duração de 5 anos, podendo ser prorrogado por até 2 anos."
+  },
+  {
+   "id": "45338646000111",
+   "name": "AVBI11 - VBI Crédito",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2027. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2027. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "35002482000101",
+   "name": "AXA WF Framlington Digital Economy Advisory CIC CIA IE RL",
+   "risk": 32,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "35002463000177",
+   "name": "AXA WF Framlington Robotech Adv Classe de FIC CIA IE RL",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "54886474000101",
+   "name": "Axa WF US Dynamic High Yield Bonds Classe FIC Classes FIM CP RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "07279657000189",
+   "name": "AZ Quest Ações FIF CIC Ações RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "32240069000189",
+   "name": "AZ Quest Advisory Total Return FIC FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34370777000160",
+   "name": "AZ Quest Altro Advisory FIC de FIF Multimercado CP",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+44 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36499625000197",
+   "name": "AZ Quest Bayes LB Sistemático FIF Multimercado",
+   "risk": 16,
+   "minInvestment": 500,
+   "quotation": "D+14 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "46929688000190",
+   "name": "AZ Quest Bayes LS Sistemático FIF em Cotas de FIM",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+14 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "37569846000157",
+   "name": "AZ Quest Bayes Sistemático FIF CIA RL",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+14 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "64169533000184",
+   "name": "AZ Quest Debêntures Incentivadas 01/2032 FIC FI-Infra RL",
+   "risk": 40,
+   "minInvestment": 1000,
+   "quotation": "Prazo até Fev/32",
+   "settlement": "Prazo até Fev/32"
+  },
+  {
+   "id": "25213405000139",
+   "name": "AZ Quest Debêntures Incentivadas CP FIC de FIF Incentivado de Investimento em Infra RF",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "10320188000109",
+   "name": "AZ Quest Low Vol FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52280036000170",
+   "name": "AZ Quest Luce Advisory II FIC FIF RF CP LP",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04455632000109",
+   "name": "AZ Quest Multi FIC de FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26323079000185",
+   "name": "AZ Quest Multi Max FIC FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "59482549000102",
+   "name": "AZ Quest Renda Mais Infra-Yield VI FIP-IE",
+   "risk": 60,
+   "minInvestment": 100,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "11392165000172",
+   "name": "AZ Quest Small Mid Caps FIF CIC em Ações RL",
+   "risk": 27,
+   "minInvestment": 1000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36352498000107",
+   "name": "AZ Quest Supra FIC FIF Multimercado CP",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "22681798000117",
+   "name": "AZ Quest Termo FIF RF LP",
+   "risk": 6,
+   "minInvestment": 500,
+   "quotation": "D+6 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "13974750000106",
+   "name": "AZ Quest Top Long Biased FIC FIF Ações",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "19782311000188",
+   "name": "AZ Quest Valore FIRF CP",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "16599968000116",
+   "name": "AZ Quest Yield RF Ativo FIF CIC RF LP RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "61258419000132",
+   "name": "AZ-AXS Energia FIP-IE RL - Subclasse Sênior A1",
+   "risk": 40,
+   "minInvestment": 100,
+   "quotation": "Subclasse com prazo de duração de 6 anos.",
+   "settlement": "Subclasse com prazo de duração de 6 anos."
+  },
+  {
+   "id": "49998473000119",
+   "name": "Azimut Allocation Balanced FIF CIC Multimercado RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "48038196000130",
+   "name": "Azimut Equity Allocation Trend FIF CIC Ações RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "49998656000134",
+   "name": "Azimut Equity Borletti Global Lifestyle FIC FIA IE",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "51665327000113",
+   "name": "AZPR11 - AZ Quest Panorama Crédito Imob.",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "49863204000145",
+   "name": "AZQA11 - AZ Quest Luna - FIAgro",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "49252656000190",
+   "name": "AZQI11 - AZ Quest Infra Yield FIP IE",
+   "risk": 40,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "32862354000131",
+   "name": "Bahia AM Advisory FIF CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+20 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "23732231000195",
+   "name": "Bahia AM Long Biased FIF CIC Multimercado RL",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28747733000103",
+   "name": "Bahia AM Maraú Advisory FIF CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41333093000153",
+   "name": "Bahia AM Mutá Advisory FIF CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09635172000106",
+   "name": "Bahia AM Valuation FIF CIC em Ações RL",
+   "risk": 28,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "57376810000164",
+   "name": "Basílica Partners UNI FII - RL - Subclasse C",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Prazo de duração até 2029, prorrogável por mais dois anos.",
+   "settlement": "Prazo de duração até 2029, prorrogável por mais dois anos."
+  },
+  {
+   "id": "64439750000147",
+   "name": "BB Asset Ações Games FIC de FIF RL",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+4 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "39293641000117",
+   "name": "BB Asset Ações Nordea Global Climate and Environmnet IS IE FIC FIF RL",
+   "risk": 27,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "64440455000100",
+   "name": "BB Asset Multimercado Arbitragem FIC de FIF LP RL",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+4 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "44315932000107",
+   "name": "BB Asset RF Ativa Plus LP FIC FIF RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "45081757000195",
+   "name": "BB Asset RF CP LP FIC FIF RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "64442539000183",
+   "name": "BB Asset RF Debêntures Incentivadas CDI FIC de FIF em Infra",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+20 (Dias Corridos)",
+   "settlement": "D+1 (Dias Corridos)"
+  },
+  {
+   "id": "58341429000122",
+   "name": "BB Asset RF LP High FIC FIF RL",
+   "risk": 6,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "33361831000148",
+   "name": "BlackRock Dynamic High Income FIF RL",
+   "risk": 27,
+   "minInvestment": 10000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "33361657000133",
+   "name": "BlackRock Global Event Driven Máster FIF RL",
+   "risk": 27,
+   "minInvestment": 10000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "55219936000108",
+   "name": "Blueoak SS I Feeder FIC FIP - Subclasse A - Multiestratégia RL",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Prazo de duração de 6 anos, prorrogáveis por mais 2 anos.",
+   "settlement": "Prazo de duração de 6 anos, prorrogáveis por mais 2 anos."
+  },
+  {
+   "id": "12239939000192",
+   "name": "BNP Paribas Action FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "05104498000156",
+   "name": "BNP Paribas Inflação FIF RF RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38443033000189",
+   "name": "BNP Paribas Infra CDI FIF RF Sustentável RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09636393000107",
+   "name": "BNP Paribas Match FIF RF CP RL",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "50098505000109",
+   "name": "BNP Paribas Match Plus 30 Advisory FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "02539921000152",
+   "name": "BNP Paribas RF FIF RF RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "21185984000100",
+   "name": "BNP Paribas Rubi FIF RF CP RL",
+   "risk": 4,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11108013000103",
+   "name": "BNP Paribas Small Caps FIF em Ações RL",
+   "risk": 35,
+   "minInvestment": 500,
+   "quotation": "D+5 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "55169240000106",
+   "name": "Bocaina Infra 60 CDI FIC FI-Infra RF",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "60449267000192",
+   "name": "Bocaina Infra DI Renda",
+   "risk": 36,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "50109627000153",
+   "name": "BOCOM BBM Cash Enhanced FIF CIC RF CP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50094963000170",
+   "name": "BOCOM BBM Cash FIF CIC RF CP Ref DI RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+0 (Dias Corridos)"
+  },
+  {
+   "id": "49996302000150",
+   "name": "Bocom BBM Corporate Credit II FIF RF CP RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34799129000123",
+   "name": "BOCOM BBM Corporate Credit Plus FIF CIC MULT CP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+120 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "59904332000143",
+   "name": "BOCOM BBM Infra CDI FIF - CI RF Incentivado Infra RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "42870763000133",
+   "name": "Bogari Value Advisory FIC de FIF em Ações RL",
+   "risk": 33,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "51293148000100",
+   "name": "Bradesco Bancos II FIF CIC RF CP RL",
+   "risk": 2,
+   "minInvestment": 50000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "63437000000173",
+   "name": "Bradesco Debêntures Incentivadas CDI III FIF - CIC RF De Inv",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04831907000153",
+   "name": "Bradesco SKY FIC FIRF Referenciada DI RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "55315627000123",
+   "name": "Bradesco Ultra II FIF - CIC RF CP LP - RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34109809000178",
+   "name": "Bradesco Zupo FIF CIC RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34430477000129",
+   "name": "Brasil Capital 30 Advisory FIF FIA RL",
+   "risk": 30,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "09577036000107",
+   "name": "Brasil Capital FIC FIF Ações RL",
+   "risk": 30,
+   "minInvestment": 100000,
+   "quotation": "D+14 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63762704000111",
+   "name": "Brave 180 FIC de FIDC",
+   "risk": 40,
+   "minInvestment": 1003.8,
+   "quotation": "D+179 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41196241000135",
+   "name": "Brave 30 FIDC",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35726300000137",
+   "name": "Brave 90 FIC FIDC",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54485055000168",
+   "name": "Brave Iron FIRF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "06070574000112",
+   "name": "Bresser Ações FIC de FIF em Ações – RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "64137795000167",
+   "name": "Brio Renda Mais FII RL",
+   "risk": 40,
+   "minInvestment": 1000,
+   "quotation": "Prazo até fev/2031 prorrogável por até 2 anos",
+   "settlement": "Prazo até fev/2031 prorrogável por até 2 anos"
+  },
+  {
+   "id": "59658166000142",
+   "name": "BTG Log AAA Cajamar FII RL - Subclasse Sênior",
+   "risk": 27,
+   "minInvestment": 1000,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "14799785000119",
+   "name": "BTG Pactual Absoluto LS FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58460637000140",
+   "name": "BTG Pactual Crédito Corporativo Dinâmico Advisory FIF FIC FI",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+10 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "14171644000157",
+   "name": "BTG Pactual Crédito Corporativo I FIF em Cotas de FIRF",
+   "risk": 11,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "01430938000104",
+   "name": "BTG Pactual Dólar FI Cambial",
+   "risk": 16,
+   "minInvestment": 5000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11952873000110",
+   "name": "BTG Pactual Hedge Sigma FIF RF - Subclasse A",
+   "risk": 10,
+   "minInvestment": 5000,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "60018029000122",
+   "name": "BTG Pactual Synergy Equity Hedge FIF Multimercado - Subclasse I",
+   "risk": 19,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "07539298000151",
+   "name": "BTG Pactual Tesouro IPCA Curto FIRF REF",
+   "risk": 11,
+   "minInvestment": 3000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "65888766000108",
+   "name": "Capitânia Infra 30 CDI FI Financeiro RF em Infra - Subclasse I",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26605199000175",
+   "name": "Capitânia Infra 30 IPCA Incentivado Invest Financeiro em RF",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "65028081000183",
+   "name": "Capitânia Infra Advisory Geral Feeder FI-Infra RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "61333973000137",
+   "name": "Capitânia Infra Advisory Sênior I RF FI-Infra",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+44 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52248139000152",
+   "name": "Capitânia Infra Renda 90 Incentivado Infraestrutura RF CP",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+89 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "20146294000171",
+   "name": "Capitânia Premium 45 FIC de FIF RF CP LP RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+44 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "23272391000107",
+   "name": "Capitânia Radar 90 FIC de FIF Multimercado CP LP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+89 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "21732670000172",
+   "name": "Capitânia Reit Institucional FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+89 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63435661000160",
+   "name": "Capitânia Reit Institucional II FIFM CP - RL",
+   "risk": 30,
+   "minInvestment": 500,
+   "quotation": "D+89 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "13615411000133",
+   "name": "Capitânia TOP CP FIC de FIF RF RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50367933000190",
+   "name": "Capitania Yield 120 FIC FIDC",
+   "risk": 14,
+   "minInvestment": 10038,
+   "quotation": "D+119 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54497340000107",
+   "name": "Capsigma I FIC FI Financeiro Ações",
+   "risk": 26,
+   "minInvestment": 50000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "41955511000144",
+   "name": "Clave Alpha Macro Advisory II FIF CIC Multi RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35408329000170",
+   "name": "Compass Credit Selection FIC de FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47936719000100",
+   "name": "Compass High Yield 180 Advisory FIF em Cotas de FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+180 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36318479000156",
+   "name": "Compass Yield 30 FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "46157305000102",
+   "name": "Concept Tech FIP Multiestratégia RL",
+   "risk": 50,
+   "minInvestment": 20000,
+   "quotation": "Prazo de duração de 6 anos, prorrogável por 2 anos mediante aprovação em AGC.",
+   "settlement": "Prazo de duração de 6 anos, prorrogável por 2 anos mediante aprovação em AGC."
+  },
+  {
+   "id": "36352596000136",
+   "name": "Constellation Global FIF em Cotas de FIA",
+   "risk": 46,
+   "minInvestment": 5000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34462109000162",
+   "name": "Constellation Institucional Advisory FIC de Ações RL",
+   "risk": 38,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "49844718000153",
+   "name": "CPAC11 - Capitânia Agro Crédito",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "50143549000103",
+   "name": "CPHF11 - Capitânia Hedge Fund FII RL",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "39774487000103",
+   "name": "Crescera Growth Capital V FIP Multi - Classe A",
+   "risk": 50,
+   "minInvestment": 20000,
+   "quotation": "Duração de 10 anos, podendo ser prorrogado por até 2 anos.",
+   "settlement": "Duração de 10 anos, podendo ser prorrogado por até 2 anos."
+  },
+  {
+   "id": "51601636000120",
+   "name": "CYHF11 - Cyrela Hedge Fund FII RL",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2029. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2029. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "33755672000166",
+   "name": "Dahlia Ações Advisory FIF em FIC de FIA",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35432385000140",
+   "name": "Dahlia Macro Global FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34309551000153",
+   "name": "Dahlia Total Return Advisory FIC FIF Multi RL",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "14780356000108",
+   "name": "Davos Estruturado FIM CP",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "29250121000173",
+   "name": "Daycoval Classic 30 FIRF CP",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "53799009000170",
+   "name": "Daycoval Classic Advisory FIC FI Financeiro Renda",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50235197000116",
+   "name": "Daycoval Classic Titulos Bancários FI RF CP",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26142614000100",
+   "name": "Daycoval Debêntures Incentivadas CP FIM",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52282978000197",
+   "name": "Drys Shelter FIC FIF RF CP LP RL",
+   "risk": 4,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "31392355000105",
+   "name": "EB Fibra FIP Multiestratégia RL",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Duração de 10 anos, podendo ser prorrogado por 2 anos.",
+   "settlement": "Duração de 10 anos, podendo ser prorrogado por 2 anos."
+  },
+  {
+   "id": "41593656000142",
+   "name": "EB Futuro Sustentável FIP Multiestratégia RL Classe 1",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Fundo de investimento constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo de investimento constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "37487547000173",
+   "name": "Encore Ações Advisory FIC Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "50493115000133",
+   "name": "Encore Fundo Mútuo de Privatização - FGTS Carteira Livre RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo",
+   "settlement": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo"
+  },
+  {
+   "id": "37487500000100",
+   "name": "Encore LB Advisory FIC Multimercado RL",
+   "risk": 25,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "60306622000174",
+   "name": "Encore Long & Short FIF em Ações - Subclasse B",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "62808774000109",
+   "name": "Encore Valor Dividendos FIF em Ações RL - Subclasse Encore",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34626199000180",
+   "name": "EnterCapital Turing FIF CIC Mult RL - Subclasse III",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36318544000143",
+   "name": "Equitas Selection Advisory FIC FIF Ações - Resp Limitada",
+   "risk": 46,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "12004203000135",
+   "name": "Equitas Selection FIC FIF FIA RL",
+   "risk": 46,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "46391343000125",
+   "name": "Equitas Vision FIC FIF em Ações - RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "57998318000120",
+   "name": "EXA Cash I FIRF DI RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "61232706000173",
+   "name": "Exa Renda High Grade FII",
+   "risk": 33,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "19628666000117",
+   "name": "Exploritas America Latina FIF em Cotas de FIM",
+   "risk": 30,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "36243944000137",
+   "name": "FIC FIM XP Special Situations II Capital CP LP RL",
+   "risk": 50,
+   "minInvestment": 1000000,
+   "quotation": "Fundo de investimento constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo de investimento constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "60489595000112",
+   "name": "First Trust Megatrend FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "21917184000129",
+   "name": "Forpus Ações FIC FIF em Ações RL",
+   "risk": 45,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "37887638000104",
+   "name": "Forpus Multiestratégia FIF Multimercado LP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28320600000156",
+   "name": "Franklin Clearbridge Ações EUA Growth FIF em Ações IE - RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "02895694000106",
+   "name": "Franklin Valor e Liquidez FVL FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "55577828000107",
+   "name": "Fundo 24 Horas FIRF RL",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "70113793000130",
+   "name": "Fundo Promo Novos Clientes - Infra V 2026",
+   "risk": 1,
+   "minInvestment": 50000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "70113843000180",
+   "name": "Fundo Promo Novos Clientes Turbo - Infra II 2026",
+   "risk": 1,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "70019246000190",
+   "name": "Gama Blue Owl Credit Income Corp. BRL Advisory FIC FIF MM IE",
+   "risk": 50,
+   "minInvestment": 5000,
+   "quotation": "Fundo com resgates em janelas trimestrais. Janelas para solicitação nas primeiras quinzenas de março, junho, setembro e dezembro.",
+   "settlement": "Fundo com resgates em janelas trimestrais. Janelas para solicitação nas primeiras quinzenas de março, junho, setembro e dezembro."
+  },
+  {
+   "id": "36327569000103",
+   "name": "Gama BW All Weather@12% USD FIC FIM IE RL",
+   "risk": 33,
+   "minInvestment": 50000,
+   "quotation": "D+36 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "51835937000118",
+   "name": "Gama Pearl Diver Global Floating Income BRL FIC FIM IE RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "A partir da solicitação de resgate, conta-se um prazo de 31 dias corridos. Após esse período (D+31), a cotização ocorrerá no último dia útil do mês.",
+   "settlement": "A partir da solicitação de resgate, conta-se um prazo de 31 dias corridos. Após esse período (D+31), a cotização ocorrerá no último dia útil do mês."
+  },
+  {
+   "id": "35744790000102",
+   "name": "Gama Schroder Gaia Contour Tech Equity LS BRL FIF CIC Multimercado IE RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "37405108000174",
+   "name": "Gama Wellington Schroder Gaia BRL FIF CIC Multimercado IE RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+7 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "39317019000100",
+   "name": "Genoa Capital Arpa Advisory CIC CIA RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36017731000197",
+   "name": "Genoa Capital Radar Advisory CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "48997077000104",
+   "name": "Genoa Capital Sagres I FIF CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "28075532000107",
+   "name": "Geo Empresas Globais em Dolares FIC FIF Ações IE - Resp Limitada",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "32102192000133",
+   "name": "Geo Empresas Globais em Reais FIC FIF Ações IE RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "58943835000165",
+   "name": "Giant Cash FIRF LP",
+   "risk": 6,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "40920066000114",
+   "name": "Giant DAO Multifactor LB FIF em Cotas de FIM",
+   "risk": 15,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "41075713000100",
+   "name": "Giant Darius Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "67226336000148",
+   "name": "Giant Markov Crédito Bancário FIF RF CP LP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34186116000189",
+   "name": "Giant Sigma Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35940266000107",
+   "name": "Giant Zarathustra Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "09143435000160",
+   "name": "GTI Dimona Brasil FIF em Ações RL - Subclasse I",
+   "risk": 30,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35717650000137",
+   "name": "GTI Nimrod FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "08830947000131",
+   "name": "Guepardo Institucional FIF em Cotas FIA RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "33736845000107",
+   "name": "Hashdex 100 Nasdaq Crypto Index FIM RL - Subclasse Hashdex 100",
+   "risk": 50,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Corridos)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "33736873000116",
+   "name": "Hashdex 20 Nasdaq Crypto Index FIF em Cotas de FIM",
+   "risk": 15,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "35088108000162",
+   "name": "Hashdex 40 Nasdaq Crypto Index FIF em Cotas de FIM",
+   "risk": 32,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "36986672000165",
+   "name": "Hashdex Bitcoin FIM RL",
+   "risk": 70,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "40212940000169",
+   "name": "Hashdex Crypto Top Perfomers FIC de FIF Multimercado RL",
+   "risk": 59,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "44417355000156",
+   "name": "Hashdex Defi FIM",
+   "risk": 66,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "44417431000123",
+   "name": "Hashdex Ethereum FIM",
+   "risk": 64,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+6 (Dias Úteis)"
+  },
+  {
+   "id": "44466443000148",
+   "name": "Headline XP Venture Capital 3 FIP Multi - Classe A",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Fundo com prazo de duração de 10 anos, podendo ser prorrogado por dois anos a critério do Gestor e/ou mediante deliberação da Assembleia Geral de Cotistas.",
+   "settlement": "Fundo com prazo de duração de 10 anos, podendo ser prorrogado por dois anos a critério do Gestor e/ou mediante deliberação da Assembleia Geral de Cotistas."
+  },
+  {
+   "id": "60958603000122",
+   "name": "HIRS11 - Hire Residencial II FII RL",
+   "risk": 50,
+   "minInvestment": 5000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "32890800000111",
+   "name": "HIX Capital Advisory FIC FIA",
+   "risk": 32,
+   "minInvestment": 500,
+   "quotation": "D+85 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "22662135000155",
+   "name": "HIX Capital Institucional FIF em Cotas de FIA",
+   "risk": 31,
+   "minInvestment": 1000,
+   "quotation": "D+60 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "54518925000158",
+   "name": "Ibiuna Credit Debêntures Incentivadas Máster FI-Infra RF RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "37310657000165",
+   "name": "Ibiuna Credit FIF CIC Multimercado CP RL",
+   "risk": 12,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63611704000110",
+   "name": "Ibiuna Credit IPCA+ FIF CI RF Incentivado Infra RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "13401715000106",
+   "name": "Ibiuna Equities FIF CIC Ações RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "12154412000165",
+   "name": "Ibiuna Hedge FIF FIM RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "30493349000173",
+   "name": "Ibiuna Hedge ST Advisory FIF CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "17554200000199",
+   "name": "Ibiuna Long Biased FIF CIC Multi RL",
+   "risk": 19,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "29732926000153",
+   "name": "Ibiuna Long Short Advisory FIF CIC Multimercado RL",
+   "risk": 12,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "64626717000126",
+   "name": "Ibiuna RF Ativo Infra FIF CI RF Incentivado RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57829025000110",
+   "name": "Ibiuna RF Ativo Inst RF RL - Subclasse de Investimento",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+3 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41545043000130",
+   "name": "Ibiúna Total Credit FIF CIM CP RL - Subclasse Ibiuna Total Credit",
+   "risk": 12,
+   "minInvestment": 5000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "66284394000165",
+   "name": "Icatu Vanguarda Absoluto FIF - CI RF CP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Corridos)"
+  },
+  {
+   "id": "32760042000117",
+   "name": "Icatu Vanguarda Credit Plus FIC FIRF CP",
+   "risk": 11,
+   "minInvestment": 20000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "58327943000103",
+   "name": "Icatu Vanguarda Dinâmico CDI FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "08279304000141",
+   "name": "Icatu Vanguarda Dividendos FIF CIA RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34793170000192",
+   "name": "Icatu Vanguarda FIF CI de Investimento em Infra RF RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35637151000130",
+   "name": "Icatu Vanguarda Igaraté Long Biased FIF Mult - Resp Limitada",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "12682783000110",
+   "name": "Icatu Vanguarda Inflação Curta FIF CIC RF LP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "07400556000114",
+   "name": "Icatu Vanguarda Inflação Longa FIF CIC RF LP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "44917374000141",
+   "name": "Icatu Vanguarda Liquidez FIF CI RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "19418031000195",
+   "name": "Icatu Vanguarda Pré-Fixado FIF CI RF LP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "37262531000162",
+   "name": "IDZA11 - XP IdeaZarvos",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Prazo de duração até 2029, prorrogável por mais um ano.",
+   "settlement": "Prazo de duração até 2029, prorrogável por mais um ano."
+  },
+  {
+   "id": "46437903000135",
+   "name": "IMOV11 - Navi Hedge Fund",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem em até 5 anos.",
+   "settlement": "Prazo de listagem em até 5 anos."
+  },
+  {
+   "id": "17335646000122",
+   "name": "Indie FIF em Cotas de FIA",
+   "risk": 41,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "15174629000125",
+   "name": "Integral FIRF CP",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09720710000160",
+   "name": "Inter Conservador Plus FIF RF LP RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35939779000190",
+   "name": "IP Atlas BRL FIC FIA RL",
+   "risk": 27,
+   "minInvestment": 1000,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "35939847000110",
+   "name": "IP Atlas USD FIC FIF FIF Ações RL",
+   "risk": 35,
+   "minInvestment": 1000,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "12082452000149",
+   "name": "IP Participações IPG FIC FIF Ações RL",
+   "risk": 27,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "40796008000120",
+   "name": "IP Value Hedge Advisory FIC de FIF Multimercado RL",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26978438000132",
+   "name": "Iridium Apollo FIF RF CP LP RL",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "28259415000101",
+   "name": "Iridium Pioneer Debêntures Incentivadas FI Infra RF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32756812000158",
+   "name": "Iridium Titan Advisory FIC em FIF RF CP RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "61885788000155",
+   "name": "Itaú Crédito Estruturado Advisory Alpes III FIDC RL",
+   "risk": 40,
+   "minInvestment": 1000,
+   "quotation": "Prazo de duração de 66 meses, prorrogáveis por até mais 18.",
+   "settlement": "Prazo de duração de 66 meses, prorrogáveis por até mais 18."
+  },
+  {
+   "id": "45512169000169",
+   "name": "Itaú Debêntures Incentivadas FIF CIC em Infra RF CP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+21 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41055241000115",
+   "name": "Itaú Hedge Plus Advisory Multimercado FIF CIC RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52285727000166",
+   "name": "Itaú Janeiro Distribuidores FIF CIC Mult - Resp Limitada",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+21 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52342951000142",
+   "name": "Itaú Janeiro Distribuidores FIF CIC RF LP - Resp Limitada",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32892819000105",
+   "name": "Itaú Optimus Distribuidores FIF CIC RF LP - Resp Limitada",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35727276000150",
+   "name": "Itaú Optimus Titan Distribuidores FIF CIC Mult - Resp Limitada",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+21 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "55347224000166",
+   "name": "Itaú Sinfonia All Distribuidores FIF CIC Mult CP Resp Limita",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "18772290000157",
+   "name": "Itaú Solana Long and Short FIF da CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 10000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50316699000171",
+   "name": "Itaú Solana Long Bias FIF CIC em Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58356902000145",
+   "name": "JGFA11 - JGP Ecossistema Infra CDI CP RL",
+   "risk": 25,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2030. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2030. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "45683300000150",
+   "name": "JGP Crédito Ecossistema 360 Advisory FIC de FIF Multimercado CP RL",
+   "risk": 15,
+   "minInvestment": 10000,
+   "quotation": "D+365 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63179605000101",
+   "name": "JGP Debêntures CDI Advisory FIC FIF RF FI INFRA RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+31 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54237051000160",
+   "name": "JGP Debêntures Incentivadas Juros Reais 60 FI Infra CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09143318000104",
+   "name": "JGP Equity FIC FIF Multimercado RL",
+   "risk": 23,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "11228311000129",
+   "name": "JGP Long Only FIC FIF Ações RL",
+   "risk": 29,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28648924000118",
+   "name": "JGP MAX Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "30190210000150",
+   "name": "JGP Strategy Advisory FIC FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "52915104000120",
+   "name": "JGPI11 - JGP Infra",
+   "risk": 11,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2029. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2029. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "65485058000118",
+   "name": "Jive BossaNova 360 Longevidade Advisory FIC FIDC",
+   "risk": 13,
+   "minInvestment": 10089,
+   "quotation": "D+360 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58893662000118",
+   "name": "Jive BossaNova 90 FIDC",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "68490297000154",
+   "name": "Jive BossaNova 90 Groove FIDC RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43121036000136",
+   "name": "Jive BossaNova High Yield Advisory FIC FIDC",
+   "risk": 13,
+   "minInvestment": 10038,
+   "quotation": "D+360 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "44951924000149",
+   "name": "Jive Dist & Spec Sits IV Adv Qual FicFim CP - Modelo A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "48658548000150",
+   "name": "Jive Dist & Spec Sits IV Adv Qual II FicFim CP - Modelo A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "52204330000100",
+   "name": "Jive Dist & Spec Sits IV Adv Qual III FicFim CP - Modelo A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "44951896000160",
+   "name": "Jive Dist Spec Sits IV ADV Profissional 1ª emissão",
+   "risk": 50,
+   "minInvestment": 250635,
+   "quotation": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 6 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "60261869000111",
+   "name": "JiveMauá Bossanova Crédito Securitizado (Varejo) FIDC RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "Fundo com prazo até agosto/2028",
+   "settlement": "Fundo com prazo até agosto/2028"
+  },
+  {
+   "id": "60103810000103",
+   "name": "JiveMauá BossaNova Crédito Securitizado FIDC - Cota Sênior",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "Fundo com prazo até maio/2032.",
+   "settlement": "Fundo com prazo até maio/2032."
+  },
+  {
+   "id": "63912733000112",
+   "name": "Jivemaua Bossanova Credito Securitizado II (Varejo) FIDC RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "Prazo até Jan/2029",
+   "settlement": "Prazo até Jan/2029"
+  },
+  {
+   "id": "64118207000148",
+   "name": "Jivemauá Bossanova Crédito Securitizado II FIDC RL - Subclasse Sênior",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "08545330000174",
+   "name": "Joule Value FIF em Cotas FIA",
+   "risk": 66,
+   "minInvestment": 1000,
+   "quotation": "D+28 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34580935000106",
+   "name": "Journey Capital Endurance Debêntures Incentivadas Juros Reais Advisory FIF em Cotas de FI Infra RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "31120420000135",
+   "name": "Journey Capital Endurance Incentivado FIF em Infra RF",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "33150386000177",
+   "name": "Journey Capital Endurance Plus Advisory FIF em Cotas de Fundos Incentivados em Infra RF",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38428156000140",
+   "name": "JPM China Equity Advisory CIA IE RL",
+   "risk": 33,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "38421502000169",
+   "name": "JPM China Equity Dólar Advisory CIA IE RL",
+   "risk": 45,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "53643941000100",
+   "name": "Jubarte Migration II FIC FIM RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "43774619000166",
+   "name": "Kad Imab Master FIF em RF LP RL - Subclasse IMAB",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+5 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "12845796000162",
+   "name": "Kadima Equities FIF em Ações",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+5 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43761843000113",
+   "name": "Kadima High Vol Master FIF Mult RL - Subclasse Kadima High V",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "33378392000186",
+   "name": "Kadima Long Bias FIF Multi RL",
+   "risk": 20,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43761784000183",
+   "name": "Kadima LS Plus FIF Ações RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "09412694000149",
+   "name": "Kadima Master FIF Multimercado RL - Subclasse II",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "28849694000155",
+   "name": "Kapitalo Alpha Global Advisory FIF em Cotas de FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "64932133000189",
+   "name": "Kapitalo Infra LD FIF em cotas de Fundos Incent. de Invest. em Infra RF - RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "33520968000106",
+   "name": "Kapitalo K10 Advisory FIF em Cotas de FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26978199000110",
+   "name": "Kapitalo Kappa Advisory FIF em Cotas de FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26396708000105",
+   "name": "Kapitalo NW3 Plus FIF em Cotas de FIM RL - Subclasse Geral",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63104903000132",
+   "name": "Kapitalo Strata Low Vol FIF em Cotas FIM RL - Subclasse Geral",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "39573883000164",
+   "name": "Kapitalo Tarkus Advisory FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "30521581000178",
+   "name": "Kapitalo Zeta Advisory FIF em Cotas de FIM",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "42831231000197",
+   "name": "Kapitalo Zeta Merídia FIC de FIM",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "41993797000152",
+   "name": "Kinea Andes FIF CIC RF CP LP RL - Subclasse I",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34687633000131",
+   "name": "Kinea Apolo FIF MM RL - Subclasse I",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "29762315000158",
+   "name": "Kinea Atlas II FIM RL - Subclasse I",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "21624757000126",
+   "name": "Kinea Chronos FIM RL - Subclasse I",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47212331000159",
+   "name": "Kinea Dakar FIF CIC RF LP RL - Subclasse I",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35372771000194",
+   "name": "Kinea Gama FIF CIC em Ações RL - Subclasse I",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "53075427000115",
+   "name": "Kinea Incentivado RF CP LP FIF RL FI Deb Infra RL - Subclasse I",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+22 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "39586858000115",
+   "name": "Kinea IPCA Dinâmico II FIF RF RL - Subclasse II",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32990051000102",
+   "name": "Kinea Oportunidade FIF RF CP RL - Subclasse I",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41219331000102",
+   "name": "Kinea PE V Feeder Advisory FIP Multi RL - Classe A",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Duração de 10 anos, podendo ser prorrogado pela Gestora",
+   "settlement": "Duração de 10 anos, podendo ser prorrogado pela Gestora"
+  },
+  {
+   "id": "27945264000174",
+   "name": "Kinea RF Absoluto FIF RF LP RL - Subclasse I",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "25213366000170",
+   "name": "Kiron FIC de FIF em Ações RL",
+   "risk": 28,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "29054793000103",
+   "name": "Kiron Institucional FIA RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "40265671000107",
+   "name": "KJNT11 - Kijani Asatala FIAgro",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem em até 5 anos. Caso contrário mais 2 anos para liquidar.",
+   "settlement": "Prazo de listagem em até 5 anos. Caso contrário mais 2 anos para liquidar."
+  },
+  {
+   "id": "61922643000187",
+   "name": "LCP Prefixado Feeder FII",
+   "risk": 16,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+0 (Dias Corridos)"
+  },
+  {
+   "id": "63918369000106",
+   "name": "LCP Prefixado II Feeder FII RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "Fundo com prazo até dez/2030, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo até dez/2030, prorrogável por até 2 anos."
+  },
+  {
+   "id": "63954054000106",
+   "name": "LCP Prefixado II Master FII - Subclasse Subordinada",
+   "risk": 16,
+   "minInvestment": 1000,
+   "quotation": "Fundo com prazo até jan/2031, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo até jan/2031, prorrogável por até 2 anos."
+  },
+  {
+   "id": "59196234000107",
+   "name": "LCP Renda Imobiliária Feeder FII",
+   "risk": 16,
+   "minInvestment": 100,
+   "quotation": null,
+   "settlement": null
+  },
+  {
+   "id": "59158574000135",
+   "name": "LCP Renda Imobiliária Master FII",
+   "risk": 16,
+   "minInvestment": 1000,
+   "quotation": "Fundo constituído sob condomínio fechado.",
+   "settlement": "Fundo constituído sob condomínio fechado."
+  },
+  {
+   "id": "10320151000180",
+   "name": "Leblon Ações FIC de FIF",
+   "risk": 41,
+   "minInvestment": 1000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "26768800000140",
+   "name": "Leblon Ações II Institucional FIC FIA",
+   "risk": 39,
+   "minInvestment": 1000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "30566221000192",
+   "name": "Legacy Capital Advisory FIC FIM RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50891130000130",
+   "name": "Legacy Capital Compound FIF DEB Infra CDI Ativo RF CP RL - Subclasse Distr",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54699979000167",
+   "name": "Legacy Capital Compound IPCA Advisory FIF CIC Deb Infra CP RF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "60762973000190",
+   "name": "Legacy Capital Credit Horizon Senior Incentivado FIF CIC RF RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "39487617000119",
+   "name": "Legacy Capital Credit Master CIM CP RL - Subclasse Legacy Credit Advisory",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57021822000176",
+   "name": "Legacy Capital Portfolio Renda Mais FI-INFRA RF LP RL",
+   "risk": 25,
+   "minInvestment": 100,
+   "quotation": "Prazo de duração até 2031.",
+   "settlement": "Prazo de duração até 2031."
+  },
+  {
+   "id": "54044934000154",
+   "name": "Legacy Capital V10 Master FIF CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54022134000132",
+   "name": "Legato Liquidez Classe Investimento RF Referenciada DI RL",
+   "risk": 1,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "23956069000199",
+   "name": "Leto Corporate FIC de FIF RF CP LP - Feeder III - RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "28767162000179",
+   "name": "Leto Crédito Advisory FIF Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41594333000173",
+   "name": "Leto Debêntures Incentivadas Juros Reais FIF Incentivado em Infra RF RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57630008000159",
+   "name": "LIS Dividendos FIF de Ações - RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+13 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "11182072000113",
+   "name": "Logos Total Return FIF em Cotas de FIM",
+   "risk": 40,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43741205000130",
+   "name": "LTOT11 - JGP Crédito Agro",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem em até 5 anos",
+   "settlement": "Prazo de listagem em até 5 anos"
+  },
+  {
+   "id": "39466946000183",
+   "name": "M Emerging Leaders Advisory CIA IE RL",
+   "risk": 35,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "39958460000162",
+   "name": "M8 Capital Plus FI RF CP RL LP",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+31 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50716952000184",
+   "name": "M8 Credit Advanced FIC FIDC",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26841302000186",
+   "name": "M8 Credit Opportunities FIC de FI em FIDC",
+   "risk": 13,
+   "minInvestment": 10038,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47046855000117",
+   "name": "MAG Cash 10 FIRF",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+9 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "17899612000160",
+   "name": "Mag Cash FIRF LP",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "48899234000149",
+   "name": "MAG FIRF Ativo LP",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "44211851000159",
+   "name": "MAG FIRF Referenciado DI Premium CP",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "42084992000122",
+   "name": "MAG Global Bonds FIC FIM IE",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "51994269000171",
+   "name": "MAG Global Equity BRL FIF CIC em Cotas de Ações RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "50223269000105",
+   "name": "MAG High Grade FIF CI RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50697486000137",
+   "name": "Mag High Grade Plus 30 FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "14115118000170",
+   "name": "Mag Inflação Referenciado IMA-B FIRF FIF CIRF LP RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11435287000107",
+   "name": "Mag Renda Fixa FIF CI RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "59604698000105",
+   "name": "Manatí Renda CDI FII RL",
+   "risk": 33,
+   "minInvestment": 100,
+   "quotation": "Fundo constituído sob condomínio fechado.",
+   "settlement": "Fundo constituído sob condomínio fechado."
+  },
+  {
+   "id": "14083797000142",
+   "name": "Mantaro Ações FIF em Cotas de FIA",
+   "risk": 28,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "45653398000101",
+   "name": "Mantaro Equity Hedge FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17002861000101",
+   "name": "Mantaro LB FIF em Cotas de FIM",
+   "risk": 23,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "51253495000100",
+   "name": "Mapfre Confianza FIF RF Referenciado DI CP RL",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "08610270000126",
+   "name": "Mapfre FIF RF RL",
+   "risk": 6,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "32397723000162",
+   "name": "Mar Absoluto FIF em Cotas de FIM",
+   "risk": 15,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "49916958000116",
+   "name": "MARE11 - Manatí Recebíveis Estruturados",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "57979459000104",
+   "name": "Mauá Capital Logística Feeder FII - RL",
+   "risk": 50,
+   "minInvestment": 10,
+   "quotation": "Fundo com prazo de duração até jan/2030, prorrogável por mais 2 anos.",
+   "settlement": "Fundo com prazo de duração até jan/2030, prorrogável por mais 2 anos."
+  },
+  {
+   "id": "54698848000165",
+   "name": "MCFA11 - Mauá Capital High Grade FII RL",
+   "risk": 16,
+   "minInvestment": 5000,
+   "quotation": "Prazo de duração até 2029.",
+   "settlement": "Prazo de duração até 2029."
+  },
+  {
+   "id": "46300572000197",
+   "name": "Meraki Brabus FIF FIA",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Corridos)"
+  },
+  {
+   "id": "38049108000141",
+   "name": "Meraki Equity Hedge FIF em Cotas de FIM",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "38049303000171",
+   "name": "Meraki LB FIC em Cotas de FIM",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35354967000156",
+   "name": "Moat Capital Advisory FIC FIA",
+   "risk": 40,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "41326095000115",
+   "name": "Moat Capital Equity Hedge Advisory FIC FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "24140256000162",
+   "name": "Moat Capital Equity Hedge FIF CIC Multimercado RL CI RF - Subclasse I",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "31392336000170",
+   "name": "Moat Capital Total Return Advisory FIF CIC Multimercado RL",
+   "risk": 20,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "19186860000190",
+   "name": "Módulo I FIC de FIF em Ações RL",
+   "risk": 29,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "39774403000123",
+   "name": "Monashees Expansion Venture Capital Advisory FIM CP IE",
+   "risk": 50,
+   "minInvestment": 500000,
+   "quotation": "Duração de 10 anos, podendo ser por 3 anos.",
+   "settlement": "Duração de 10 anos, podendo ser por 3 anos."
+  },
+  {
+   "id": "57922672000171",
+   "name": "Morada FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "08869576000100",
+   "name": "MOS FIF CIA RL",
+   "risk": 29,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58643797000125",
+   "name": "MRFA11 - XP Multi Renda FII RL",
+   "risk": 50,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem em até 5 anos.",
+   "settlement": "Prazo de listagem em até 5 anos."
+  },
+  {
+   "id": "57976053000160",
+   "name": "MS Emerging Markets Debt Opportunities CI Mult CP IE RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "42280143000144",
+   "name": "MS Global BDR Advisory Dólar FIC FIA BDR Nível I",
+   "risk": 29,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "37489109000144",
+   "name": "MS Global Brands Advisory FIC FIA IE",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "37331214000150",
+   "name": "MS Global Brands Dólar Advisory FIC FIA IE",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "33913562000185",
+   "name": "MS Global Opportunities Dólar Advisory CIC FIC FIA IE RL",
+   "risk": 44,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "40755318000105",
+   "name": "MS GLOBAL OPPORTUNITY ADVISORY FIC FIA IE",
+   "risk": 37,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "32386581000138",
+   "name": "MS Risco Dinâmico Advisory CIC Multi IE RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "34793078000122",
+   "name": "Navi Cruise Advisory FIC FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34633411000136",
+   "name": "Navi Fender FIC FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "14113340000133",
+   "name": "Navi Institucional FIC FIA",
+   "risk": 26,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26680221000141",
+   "name": "Navi Long Biased FIC FIM",
+   "risk": 14,
+   "minInvestment": 5000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "12430199000177",
+   "name": "Navi LS FIC FIM",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "53251006000106",
+   "name": "Navi Residencial Prime Opportunities - Classe B - FII Resp L",
+   "risk": 50,
+   "minInvestment": 1000000,
+   "quotation": "Prazo de duração de 5 anos, prorrogáveis por até mais 4 anos.",
+   "settlement": "Prazo de duração de 5 anos, prorrogáveis por até mais 4 anos."
+  },
+  {
+   "id": "08771538000101",
+   "name": "Neo Multi Estratégia 30 Feeder FIC FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26218614000138",
+   "name": "Neo Navitas B FIC FIA",
+   "risk": 32,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26324209000102",
+   "name": "Neo Provectus I FIC FIM",
+   "risk": 13,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "20485402000130",
+   "name": "Neuberger Berman US MultiCap Opportunities Dolar Advisory FIC FIA IE RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Corridos)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "46153220000156",
+   "name": "Newave Energia I Advisory – Classe A - FIP Multiestratégia",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 9 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 9 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "57341740000109",
+   "name": "Newave Energia I Advisory Classe D Trend PE XXVII FIC RF Simples",
+   "risk": 50,
+   "minInvestment": 500,
+   "quotation": "O resgate é feito de forma gradual, conforme as chamadas de capital realizadas pelo gestor, e os recursos são automaticamente redirecionados para o fundo FIP.",
+   "settlement": "O resgate é feito de forma gradual, conforme as chamadas de capital realizadas pelo gestor, e os recursos são automaticamente redirecionados para o fundo FIP."
+  },
+  {
+   "id": "56958829000156",
+   "name": "NFIP11 - Navi Infra FIP-IE (RL)",
+   "risk": 50,
+   "minInvestment": 10,
+   "quotation": "Fundo de condomínio fechado.",
+   "settlement": "Fundo de condomínio fechado."
+  },
+  {
+   "id": "39602877000198",
+   "name": "Nordea Alfa 10 Dolar Advisory FIC FIM IE",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "57660583000102",
+   "name": "Norte Equity Hedge FIF em Cotas de FIM RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "37467515000106",
+   "name": "Norte LB CIC de CIM RL",
+   "risk": 19,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "45443993000104",
+   "name": "Novus Credito High Grade FIM LP",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54484843000130",
+   "name": "Novus RF Isento FIC FI Infraestrutura CP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36017965000134",
+   "name": "NU Performance FIF RF Referenciado DI RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "29853005000149",
+   "name": "Oaktree Global Credit BRL FIC FIM",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "38281467000120",
+   "name": "Oaktree Global Credit USD Advisory FIC FIM",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "43104966000181",
+   "name": "Oby Ágil FIRF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "66592089000130",
+   "name": "Oby Terras 1 Fiagro RL - Subclasse A",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "Prazo até 06/2032 prorrogável por até 1 ano",
+   "settlement": "Prazo até 06/2032 prorrogável por até 1 ano"
+  },
+  {
+   "id": "60594084000160",
+   "name": "Occam Baixa Volatilidade FIC FIF RF CP RL",
+   "risk": 12,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47586648000155",
+   "name": "Occam Crédito Corporativo 30 FIC FIF RF CP LP RL",
+   "risk": 12,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38267707000131",
+   "name": "Occam Equity Hedge Advisory FIC FIF Multi RL",
+   "risk": 14,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11628883000103",
+   "name": "Occam FIC FIA",
+   "risk": 27,
+   "minInvestment": 5000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "54344616000109",
+   "name": "Occam Infra Ativo 30 FIC FIF RF Investimento Infra CP RL",
+   "risk": 12,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "62298816000109",
+   "name": "Occam Infra Sênior I RF FIC FI-Infra",
+   "risk": 12,
+   "minInvestment": 500,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "15578417000103",
+   "name": "Occam Institucional FIC FIF Multi II RL",
+   "risk": 14,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "46098897000139",
+   "name": "Occam Liquidez FIC FIF RF CP RL",
+   "risk": 12,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "17164789000119",
+   "name": "Occam Long & Short Plus FIC FIF Multi RL",
+   "risk": 14,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35714550000157",
+   "name": "Occam Long Biased Advisory FIC FIF Multi RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "59560195000177",
+   "name": "Occam Portfolio Crédito FIDC RL",
+   "risk": 40,
+   "minInvestment": 100,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "34475592000110",
+   "name": "Occam Retorno Absoluto Advisory FIC FIF Multi - RL",
+   "risk": 14,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "15656344000120",
+   "name": "Oceana Equity Hedge FIC FIM RL",
+   "risk": 12,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "33401080000146",
+   "name": "Oceana Long Biased Advisory FIC FIM RL",
+   "risk": 14,
+   "minInvestment": 5000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26956042000194",
+   "name": "Oceana Valor 30 FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "46352768000125",
+   "name": "Opportunity Global Equity em Dólar Institucional FIC de FIF Ações IE RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "46351969000108",
+   "name": "Opportunity Global Equity em Real Institucional FIC de FIF de Açoes IE RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "54307808000145",
+   "name": "Opportunity Income FIC FIF RF LP RL",
+   "risk": 12,
+   "minInvestment": 5000,
+   "quotation": "D+4 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "00947958000194",
+   "name": "Opportunity Market FIC de FIF Multimercado RL",
+   "risk": 14,
+   "minInvestment": 5000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "13106983000197",
+   "name": "Opportunity Selection FIC FIF Ações - Resp Limitada",
+   "risk": 34,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "05448587000110",
+   "name": "Opportunity Total FIC de FIF Multimercado",
+   "risk": 14,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "52242659000158",
+   "name": "Organon 60 FIF em Cotas de FIA RL",
+   "risk": 26,
+   "minInvestment": 10000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "14171578000115",
+   "name": "Ouro Preto FIC de FIDC",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+70 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "27749572000124",
+   "name": "OWN Participações FIF em Ações - Sub A",
+   "risk": 34,
+   "minInvestment": 1000,
+   "quotation": "D+8 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "51575078000175",
+   "name": "PAAG11 - Pátria Crédito Agrícola FiAgro",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "49983891000132",
+   "name": "Pátria Crédito Estruturado 365 FIDC",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+365 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57286949000117",
+   "name": "Pátria Igah Blend Advisory FIP RL - Subclasse A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Prazo de duração até 2032, prorrogável por mais 2 anos.",
+   "settlement": "Prazo de duração até 2032, prorrogável por mais 2 anos."
+  },
+  {
+   "id": "38954217000103",
+   "name": "Pátria Long Biased FIF em Cotas de FIM",
+   "risk": 23,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36046327000141",
+   "name": "Pátria Moneda Latam Corporate Credit FIC FIM CP Resp Limitada",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "43120902000174",
+   "name": "Pátria PE VII Advisory FIP Multi - Classe B",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 10 anos, prorrogável por até 2 períodos de 2 anos cada.",
+   "settlement": "Fundo com prazo de duração de 10 anos, prorrogável por até 2 períodos de 2 anos cada."
+  },
+  {
+   "id": "37567365000102",
+   "name": "Pátria Pioneiro Long Only I Advisory II FIF em Cotas de FIA",
+   "risk": 52,
+   "minInvestment": 1000,
+   "quotation": "D+28 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "61516572000112",
+   "name": "PDIVER - Gama Pearl Diver Crédito Estruturado Global FIM RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "Carência de 4 anos, podendo ser prorrogada por mais 1 ano.",
+   "settlement": "Carência de 4 anos, podendo ser prorrogada por mais 1 ano."
+  },
+  {
+   "id": "61794417000168",
+   "name": "PDIVER II - Gama Pearl Diver Crédito Estruturado Global II F",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "Carência de 4 anos, podendo ser prorrogada por mais 1 ano.",
+   "settlement": "Carência de 4 anos, podendo ser prorrogada por mais 1 ano."
+  },
+  {
+   "id": "10608762000129",
+   "name": "Perfin Foresight Institucional FIC FIA",
+   "risk": 34,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "44417598000194",
+   "name": "Persevera Nemesis Total Return FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "47562149000128",
+   "name": "Persevera Trinity FIRF REF DI RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "51693641000100",
+   "name": "Persevera Yield FIRF LP",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "45829737000150",
+   "name": "PIER11 - Pátria Infra Energia Core Renda FIP INFRA",
+   "risk": 40,
+   "minInvestment": 100,
+   "quotation": "Prazo de listagem em até 5 anos, caso contrário mais 2 anos para liquidar",
+   "settlement": "Prazo de listagem em até 5 anos, caso contrário mais 2 anos para liquidar"
+  },
+  {
+   "id": "29066331000106",
+   "name": "Pimco Global Financials Credit FIC de FIF Multimercado IE LP RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "32225478000106",
+   "name": "Pimco Income Dólar FIC de FIF Multimercado IE RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "23729512000199",
+   "name": "Pimco Income FIC de FIF Multimercado IE RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "18316558000146",
+   "name": "Plural Crédito Corporativo II FIC de FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 3000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "24623412000146",
+   "name": "Plural Debêntures Incentivadas 30 CP FIC FIF FIRF RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "30178843000143",
+   "name": "Plural Debentures Incentivadas Hedge 30 FIC FIF RF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "15350679000116",
+   "name": "Plural High Grade FIF RF CP RL",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "11616354000181",
+   "name": "Plural Yield FIF RF Referenciado DI RL",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "31455879000190",
+   "name": "Polo Crédito Corporativo Advisory FIC FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "43164438000118",
+   "name": "Polo Crédito Corporativo Plus FIF RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63953556000112",
+   "name": "Polo FIF RL Investimento em Infra - RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "27347332000101",
+   "name": "Polo Long Bias I FIC de FIF Multimercado RL",
+   "risk": 31,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "07013315000112",
+   "name": "Polo Norte I LS FIC FIF Multimercado RL",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "23601467000192",
+   "name": "Polo Total Credit FIF Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "02603461000184",
+   "name": "Porto Seguro Clássico RF FIC FI LP",
+   "risk": 10,
+   "minInvestment": 3000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "18719154000101",
+   "name": "Porto Seguro FIRF Referenciado DI CP",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "24011864000177",
+   "name": "Porto Seguro IMA-B5 FIC FIRF LP",
+   "risk": 10,
+   "minInvestment": 20000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35378376000119",
+   "name": "Porto Seguro Ipê RF FIC FI CP LP",
+   "risk": 2,
+   "minInvestment": 3000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11447136000160",
+   "name": "Principal Claritas FIF RF",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "43761750000199",
+   "name": "Principal Claritas Institucional Feeder II FIF em Cotas de FIM RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "39959828000107",
+   "name": "Principal Claritas Liquidez Advisory FIF em Cotas de FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "05109839000186",
+   "name": "Principal Claritas Long Short FIC FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "27944406000189",
+   "name": "Principal Claritas LS Advisory FIF em Cotas de FI Multimercado",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31416575000113",
+   "name": "Principal Claritas Quant FIC FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "11357735000193",
+   "name": "Principal Claritas Valor FIF em Ações - Subclasse B",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+31 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17302010000184",
+   "name": "Principal Global High Yield FIF Multimercado",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "59376795000180",
+   "name": "Prinz Liquidez FIRF CP",
+   "risk": 4,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "69245741000139",
+   "name": "PROMO NOVOS CLIENTES - Experience Infra III",
+   "risk": 1,
+   "minInvestment": 20000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "69540434000180",
+   "name": "PZO Wealth FIC de FIDC",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+86 (Dias Corridos)",
+   "settlement": "D+2 (Dias Corridos)"
+  },
+  {
+   "id": "34508815000106",
+   "name": "QR Blockchain Assets I FIC FIM IE",
+   "risk": 67,
+   "minInvestment": 500,
+   "quotation": "D+7 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "11451917000129",
+   "name": "Quantitas FIA Montecristo BDR Nível I",
+   "risk": 37,
+   "minInvestment": 1000,
+   "quotation": "D+13 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "22918359000185",
+   "name": "Quantitas FIC FIM Mallorca",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "27928186000108",
+   "name": "Quantitas FIM Galápagos",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "44951827000156",
+   "name": "RBR Club III Advisory FIM CP IE RL",
+   "risk": 50,
+   "minInvestment": 300000,
+   "quotation": "Prazo de duração de 6 anos, prorrogável por mais 2 anos.",
+   "settlement": "Prazo de duração de 6 anos, prorrogável por mais 2 anos."
+  },
+  {
+   "id": "58429506000109",
+   "name": "RBR Club IV FIP RL",
+   "risk": 50,
+   "minInvestment": 300000,
+   "quotation": "Fundo com duração até 2033, prorrogável por até 2 anos.",
+   "settlement": "Fundo com duração até 2033, prorrogável por até 2 anos."
+  },
+  {
+   "id": "60022798000102",
+   "name": "RBR Infra DI Renda Mais FI Infra RF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "Fundo com prazo até maio/2032.",
+   "settlement": "Fundo com prazo até maio/2032."
+  },
+  {
+   "id": "44982118000138",
+   "name": "RBRJ11 - RBR Infra Crédito FIC INFRA RF",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "Prazo de listagem em até 5 anos. Caso contrário mais 2 anos para liquidar",
+   "settlement": "Prazo de listagem em até 5 anos. Caso contrário mais 2 anos para liquidar"
+  },
+  {
+   "id": "20468028000165",
+   "name": "Reach FIA",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26362460000153",
+   "name": "Reach Total Return FIC FIA",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "10500884000105",
+   "name": "Real Investor FIC de FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28911549000157",
+   "name": "Real Investor FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "60345013000124",
+   "name": "Régia Equities ESG Institucional FIC DE FIF em Ações IS RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "60260680000104",
+   "name": "Rio Bravo CP Essencial Qualificado FIF - CIRF RL",
+   "risk": 12,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09543255000175",
+   "name": "Rio Bravo CP FIRF",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36436794000188",
+   "name": "Riza Daikon Advisory FIF em Cotas de FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "48969198000142",
+   "name": "Riza Évora Debêntures Incentivadas Juros Ativos FIF em Cotas de FIRF",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "62280626000156",
+   "name": "Riza Évora Hedge Deb Incentivadas FIF-Infra RF RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36498670000127",
+   "name": "Riza Lotus FIF RF - Referenciada DI CP RL",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "43917493000131",
+   "name": "Riza Lotus Plus Advisory FIF RF",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36498149000190",
+   "name": "Riza Meyenii 180 Advisory FIF de Cotas de FIM",
+   "risk": 20,
+   "minInvestment": 5000,
+   "quotation": "D+180 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "43508091000183",
+   "name": "Riza Meyenii 360 Advisory FIF de Cotas de FIM",
+   "risk": 20,
+   "minInvestment": 10000,
+   "quotation": "D+360 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "42260903000151",
+   "name": "Riza Statheros FIC de FIDC",
+   "risk": 14,
+   "minInvestment": 501.9,
+   "quotation": "D+85 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "46962243000101",
+   "name": "Riza Tavros LB FIF em Cotas de FIM",
+   "risk": 19,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "62590175000153",
+   "name": "Riza Terrax Vintage FIAgro RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "Fundo com prazo até out/2033, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo até out/2033, prorrogável por até 2 anos."
+  },
+  {
+   "id": "59987139000113",
+   "name": "Riza Viseu FII RL - Subclasse B",
+   "risk": 33,
+   "minInvestment": 1000,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "42405028000159",
+   "name": "Root Capital Crédito HG Plus FIC de FIF Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57271402000148",
+   "name": "Root Capital Figueira FIDC de Responsab Limit",
+   "risk": 25,
+   "minInvestment": 100,
+   "quotation": "Prazo de duração até 2031.",
+   "settlement": "Prazo de duração até 2031."
+  },
+  {
+   "id": "34431610000161",
+   "name": "Root Capital High Yield Advisory FIC de FIF Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+179 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "27783868000161",
+   "name": "RPS FIF em Cotas de FIA Selection",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "59225536000158",
+   "name": "RPS LB Argentina FIF em Cotas de FIA RL",
+   "risk": 26,
+   "minInvestment": 10000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34706586000126",
+   "name": "RPS Long Bias Advisory D30 FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "41153236000145",
+   "name": "RPS Total Return Advisory D30 FIF em Cotas de FIM",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "50750438000165",
+   "name": "RZDS11 - Riza Domus FII",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "23960625000109",
+   "name": "Safari 30 FIF em Cotas de FIM II",
+   "risk": 48,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "33796084000170",
+   "name": "Safari LB Strategy FIC FIM",
+   "risk": 60,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "12796232000187",
+   "name": "Safra Agilité FIRF CP RL",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+4 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "18623722000168",
+   "name": "Safra Debêntures Incentivadas CP FIC FIM",
+   "risk": 11,
+   "minInvestment": 25000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "02536364000116",
+   "name": "Safra DI Master FIRF Referenciado DI LP",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "52242738000169",
+   "name": "Safra Extra Bancos Special FIC FIRF CP",
+   "risk": 2,
+   "minInvestment": 5000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "23714047000112",
+   "name": "Safra Grand Vitesse FIRF CP",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54401649000143",
+   "name": "Safra Inteligência Artificial FIF CI Multimercado RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "30056825000199",
+   "name": "Safra Polaris Classe de Investimento RF CP RL",
+   "risk": 6,
+   "minInvestment": 1000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11447124000136",
+   "name": "Safra Vitesse Classe de Investimento RF CP RL",
+   "risk": 3,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04621018000161",
+   "name": "Santa Fé Aquarius CI Multimercado RL - Subclasse A",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+7 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31403572000145",
+   "name": "Selection Ações FIC FIA",
+   "risk": 28,
+   "minInvestment": 100,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "32889197000158",
+   "name": "Selection Debêntures Incentivadas FIC FIM CP",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "24582449000173",
+   "name": "Selection Multimercado FIC FIM",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35939801000100",
+   "name": "Selection Multimercado Internacional FIC FIM",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "30518346000147",
+   "name": "Selection Multimercado Plus FIC FIM",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34957512000162",
+   "name": "Selection RF High Yield FIC FIM CP LP",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "24572219000123",
+   "name": "Selection RF Light FIC FIRF CP LP",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "60715499000145",
+   "name": "Seven Crédito Estruturado 360 FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+358 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "37887412000103",
+   "name": "Sharp Equity Value Advisory FIF em Cotas de FIF em Ações",
+   "risk": 26,
+   "minInvestment": 20000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "08912569000135",
+   "name": "Sharp Ibovespa Ativo Feeder FIC de FIA em Ações RL",
+   "risk": 26,
+   "minInvestment": 20000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "33497084000170",
+   "name": "Sharp Long Biased Advisory FIF em Cotas de FIF em Ações",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36326889000149",
+   "name": "Sharp Long Short 2X Advisory FIF em Cotas de FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 50000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "07279819000189",
+   "name": "Sharp Long Short 3A FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 50000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34583819000140",
+   "name": "Solis Capital Antares Advisory FIC de FIDC",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34780531000166",
+   "name": "Solis Capital Antares Light FIC de FIDC",
+   "risk": 13,
+   "minInvestment": 10038,
+   "quotation": "D+44 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "55318040000178",
+   "name": "Solis Capital Antares Pioneiro FIC FIDC",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "58525584000107",
+   "name": "Solis Portfolio Crédito CDI+ FIC FIDC RL",
+   "risk": 15,
+   "minInvestment": 100,
+   "quotation": "Fundo fechado com prazo até mar/2031",
+   "settlement": "Fundo fechado com prazo até mar/2031"
+  },
+  {
+   "id": "28206220000195",
+   "name": "SOMMA Torino FI RF CP LP RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "36352361000144",
+   "name": "Sparta Debêntures Incentivadas 45 FIC de FIF Infra RF RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50038992000114",
+   "name": "Sparta Debêntures Incentivadas Estratégico FIC FI Infra RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "26759909000111",
+   "name": "Sparta Debêntures Incentivadas FIC FIF-Infra RF RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "39959025000152",
+   "name": "Sparta Debêntures Incentivadas Inflação FIC de Fundos Incentivados de Investimento Financeiro",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36352376000102",
+   "name": "Sparta Max A60 FIC FIF RF CP LP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32757330000112",
+   "name": "Sparta Max Advisory FIC de FIF RF CP LP RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "56992930000123",
+   "name": "Sparta Pré 2028 FI-Infra RF CP RL",
+   "risk": 50,
+   "minInvestment": 1000,
+   "quotation": "Prazo de duração de 40 meses, prorrogáveis através de AGC.",
+   "settlement": "Prazo de duração de 40 meses, prorrogáveis através de AGC."
+  },
+  {
+   "id": "12923387000137",
+   "name": "Sparta Premium FIC de FIF RF RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "54426679000104",
+   "name": "Sparta Renda FIF Infra RF RL - Subclasse Condominal",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "32846811000102",
+   "name": "Sparta Top Advisory FIC FIF RF CP LP RL",
+   "risk": 6,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "14188162000100",
+   "name": "Sparta Top FIC FIF RF CP LP - Resp Limitada",
+   "risk": 6,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38026926000129",
+   "name": "Sparta Top Inflação FIC FIF RF CP LP - Resp Limitada",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "51931205000121",
+   "name": "Sports Media Futebol Brasileiro - Classe A - Advisory FIP",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 10 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 10 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "58290688000171",
+   "name": "SPX CRI Portfolio Renda Mais",
+   "risk": 50,
+   "minInvestment": 100,
+   "quotation": "Prazo de duração até 2030.",
+   "settlement": "Prazo de duração até 2030."
+  },
+  {
+   "id": "42902399000146",
+   "name": "SPX Falcon 2 FIC FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "24215286000190",
+   "name": "SPX Falcon Armata Advisory FIC FIA",
+   "risk": 26,
+   "minInvestment": 50000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "24193691000155",
+   "name": "SPX Nimitz Gripen Advisory FIC FIM",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "15334585000153",
+   "name": "SPX Patriot FIC FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "46300253000181",
+   "name": "SPX Private Equity I Advisory FIP Multi - Classe C",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "41342497000103",
+   "name": "SPX Raptor 180 Advisory FIC FIM CP",
+   "risk": 26,
+   "minInvestment": 200000,
+   "quotation": "D+180 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "12809201000113",
+   "name": "SPX Raptor Feeder FIF CIC Multimercado CP RL",
+   "risk": 26,
+   "minInvestment": 100000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35648999000164",
+   "name": "SPX Seahawk Advisory FIC FIRF CP LP",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "53110230000170",
+   "name": "SPX Seahawk Deb Incentivadas Advisory FIF CIC Incentivado RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57660316000127",
+   "name": "SPX Seahawk Debêntures Incentivadas D45 FIF CIC Infra RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "53109923000142",
+   "name": "SPX Seahawk Debentures Incentivadas FIF CIC - Investimento e",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63945358000107",
+   "name": "SPX Seahawk Debêntures Incentivadas IPCA FIF CIC Invest Infr RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "37069872000116",
+   "name": "SPX Seahawk Plus Advisory FIF CIC Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "62353018000124",
+   "name": "SPX Summit Macro LS Feeder FIF CIC Multimercado CP RL",
+   "risk": 26,
+   "minInvestment": 100000,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38377471000196",
+   "name": "Squadra LB Advisory XP FIC de FIA",
+   "risk": 26,
+   "minInvestment": 50000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "30282418000108",
+   "name": "Starboard Special Situations II Advisory FIC FIM CP",
+   "risk": 50,
+   "minInvestment": 200000,
+   "quotation": "Fundo de investimento constituído sob a forma de condomínio fechado com prazo indeterminado de duração",
+   "settlement": "Fundo de investimento constituído sob a forma de condomínio fechado com prazo indeterminado de duração"
+  },
+  {
+   "id": "12282747000169",
+   "name": "STK Long Biased FIC FIF Ações - Resp Limitada",
+   "risk": 29,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17164804000129",
+   "name": "STK Long Only FIF Ações - Resp Limitada",
+   "risk": 32,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17301119000105",
+   "name": "Studio 30 FIC de FIF em Ações RL",
+   "risk": 30,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "11225767000135",
+   "name": "Studio Institucional FIC FIA",
+   "risk": 34,
+   "minInvestment": 5000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "44157044000103",
+   "name": "Studio Long Bias FIC FIF Multimercado RL",
+   "risk": 30,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17797493000135",
+   "name": "SulAmérica Apollo FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "07381653000107",
+   "name": "SulAmérica Ativo FIF CIRF LP RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "13823084000105",
+   "name": "SulAmérica Crédito Ativo FIRF CP LP",
+   "risk": 12,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "33701828000126",
+   "name": "SulAmérica Crédito ESG FIRF CP LP IS",
+   "risk": 12,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "11458144000102",
+   "name": "SulAmérica Equities FIA",
+   "risk": 28,
+   "minInvestment": 2500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "12839769000187",
+   "name": "SulAmérica Evolution FI Multimercado",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04899128000190",
+   "name": "SulAmérica Excellence FIRF CP",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "55763285000104",
+   "name": "Sulamérica Excellence Plus FIF RF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04839017000198",
+   "name": "SulAmérica Exclusive FIRF REF DI",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "09326708000101",
+   "name": "SulAmérica Inflatie FIRF LP",
+   "risk": 10,
+   "minInvestment": 5000,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "22759995000101",
+   "name": "SulAmérica INFRA FI INFRA RF",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "24325096000126",
+   "name": "SulAmérica Premium FIRF Referenciado DI CP",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47715703000160",
+   "name": "SulAmérica Premium Plus FIRF Referenciado DI CP RL",
+   "risk": 2,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "23502654000119",
+   "name": "Sulamérica Retorno Total FI RF LP",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+4 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34525068000106",
+   "name": "SulAmérica Selection FIC FIA",
+   "risk": 40,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "46331231000189",
+   "name": "Suno FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "39723347000106",
+   "name": "Systematica Blue Trend Advisory FIC FIM IE",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+3 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "34096201000156",
+   "name": "Tavola Absoluto Advisory FIC de FIM",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "40575693000165",
+   "name": "Távola Equity Hedge 15 FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47511300000107",
+   "name": "TB Advisory FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "52314487000180",
+   "name": "TB Advisory II FIF em Cotas de FIA",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "00906044000185",
+   "name": "Tempo Capital Manacá FIC de FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 300000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "45127383000100",
+   "name": "Tenax Ações Master FIF em Ações - Subclasse Tenax Ações I FIA",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+28 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "53936458000113",
+   "name": "Tenax RFA Incentivado FIF CIC Incentivado Investimento Deb Infra",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "64099959000109",
+   "name": "TG Renda Imobiliária Feeder Pré FII RL",
+   "risk": 16,
+   "minInvestment": 1000,
+   "quotation": "Prazo até fev/2033",
+   "settlement": "Prazo até fev/2033"
+  },
+  {
+   "id": "60513922000124",
+   "name": "TG Renda Urbana Feeder FII RL",
+   "risk": 33,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "60551924000108",
+   "name": "TG Renda Urbana Máster FII – Subclasse B",
+   "risk": 50,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "44625562000104",
+   "name": "TGRE11 - TG Real Estate",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2027. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2027. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "44625657000110",
+   "name": "TGRI11 – TG Renda Imobiliária Sênior A",
+   "risk": 50,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "61020441000140",
+   "name": "Tivio Alt 90 FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58038938000180",
+   "name": "Tivio Alt Credito High Yield 180 FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+180 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "10347493000194",
+   "name": "Tivio Banks RF CP FIF RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "03319016000150",
+   "name": "Tivio Dólar Cambial FIF CIC Cambial RL",
+   "risk": 16,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09344799000108",
+   "name": "Tivio Inflation FIF CI em Cotas RF RL",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04240128000183",
+   "name": "Tivio Institucional 15",
+   "risk": 11,
+   "minInvestment": 3000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "06866051000187",
+   "name": "Tivio Institucional RF CP FIF RL",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "32485590000186",
+   "name": "Tivio Plus RF Fundo Incentivado de Investimento Financeiro em Infra RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "53740335000102",
+   "name": "Treecorp IV FIP Multiestratégia - Responsabilidade Limitada - Subclasse D",
+   "risk": 50,
+   "minInvestment": 100000,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado conforme estabelecido em seu regulamento.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado conforme estabelecido em seu regulamento."
+  },
+  {
+   "id": "36327455000163",
+   "name": "Trend Bolsa Americana Alavancada FIF FIA RL",
+   "risk": 31,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35717740000128",
+   "name": "Trend Bolsa Chinesa FIA RL",
+   "risk": 41,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "40212899000120",
+   "name": "Trend Bolsas Emergentes FIM RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "39227204000103",
+   "name": "Trend Bolsas Europeias FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "37553464000135",
+   "name": "Trend Bolsas Globais FIA RL",
+   "risk": 19,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "45823918000179",
+   "name": "Trend Cash CIC de Classes RF Simples RL",
+   "risk": 1,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "40212817000148",
+   "name": "Trend Commodities FIM RL",
+   "risk": 19,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "59791603000100",
+   "name": "Trend Crédito CDI FIF Multimercado CP - RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "68249361000100",
+   "name": "Trend Crédito USA BRL FIF Multimercado",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43105341000134",
+   "name": "Trend Cripto Dólar Classe de Investimento Multimercado - RL",
+   "risk": 67,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "45278833000157",
+   "name": "Trend DI FIC RF Simples RL",
+   "risk": 1,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "64127321000134",
+   "name": "Trend DI II FIC RF Simples RL",
+   "risk": 1,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "55630600000125",
+   "name": "Trend Dividendos Brasil FIA Resp Limitada",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31132386000119",
+   "name": "Trend Dolar FIF Cambial RL",
+   "risk": 16,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63950605000163",
+   "name": "Trend Ethereum Dólar Classe de Investimento Multimercado RL",
+   "risk": 43,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "38597202000135",
+   "name": "Trend Euro FIM RL",
+   "risk": 22,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54890958000124",
+   "name": "Trend Fixed Income Us Target Duration FIFM IE",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31936857000141",
+   "name": "Trend Ibovespa Alavancado FIF em Ações RL",
+   "risk": 43,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31204199000101",
+   "name": "Trend Ibovespa FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63131420000127",
+   "name": "Trend IFIX FIF Investimento",
+   "risk": 24,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31145833000174",
+   "name": "Trend Inflação Curta FIRF LP RL",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34475424000124",
+   "name": "Trend Inflação Geral FIRF LP RL",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "38026814000178",
+   "name": "Trend Inflação Longa FIF FIRF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "68650956000172",
+   "name": "Trend Infraestrutura ESG CIA - RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "44431925000162",
+   "name": "Trend Inteligencia Artificial CIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "47033461000124",
+   "name": "Trend Momentum Brasil FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "40212883000118",
+   "name": "TREND NASDAQ 100 FIA",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35609786000123",
+   "name": "Trend Ouro Dólar FIF Multi RL",
+   "risk": 24,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "22963439000152",
+   "name": "Trend Ouro FIF Multi RL",
+   "risk": 24,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26559284000144",
+   "name": "Trend Pós-Fixado FIC FIRF Simples RL",
+   "risk": 1,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "38027135000113",
+   "name": "Trend Prata FIM RL",
+   "risk": 31,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31145851000156",
+   "name": "Trend Pré-Fixado FIRF LP RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47033348000149",
+   "name": "Trend Qualidade Brasil FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31145826000172",
+   "name": "Trend S&P 500 BRL CIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "31874833000105",
+   "name": "Trend S&P 500 Dolar FIF em Ações RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "32246789000151",
+   "name": "Trend Short Dolar FIF Cambial RL",
+   "risk": 16,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35956046000163",
+   "name": "Trend Small Caps FIA RL",
+   "risk": 39,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "32319351000156",
+   "name": "Trend Tecnologia Americana CIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "47033388000190",
+   "name": "Trend Valor Brasil FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35650540000103",
+   "name": "Trend XP Inc Dominus FIC FIF em Ações RL",
+   "risk": 64,
+   "minInvestment": 100,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "35625840000124",
+   "name": "Trend XP Inc FIC FIF em Ações RL",
+   "risk": 64,
+   "minInvestment": 100,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "54026669000181",
+   "name": "Tríade CIC CLasses FIM CP Resp Limitada",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "35471498000155",
+   "name": "Trígono Flagship 60 Small Caps FIF em Cotas de FIA",
+   "risk": 28,
+   "minInvestment": 500,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26269603000187",
+   "name": "Truxt I Valor FIF em Cotas de FIF em Ações RL",
+   "risk": 28,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26277595000110",
+   "name": "Truxt I Valor Institucional FIC FIA",
+   "risk": 28,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "30830162000118",
+   "name": "Truxt Long Bias Advisory FIC FIM",
+   "risk": 24,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26262363000199",
+   "name": "Truxt LS Advisory FIC FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26261488000102",
+   "name": "Truxt Macro Advisory FIF em Cotas de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "58495741000170",
+   "name": "Truxt Retorno Real I FIF CIC em Ações RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+10 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "30509221000150",
+   "name": "V8 Cash FIC FIRF",
+   "risk": 6,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "42774627000140",
+   "name": "V8 Cash Platinum FIF",
+   "risk": 6,
+   "minInvestment": 500,
+   "quotation": "D+12 (Dias Corridos)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "39354762000121",
+   "name": "V8 Speedway Long Short FIF FIF Multimercado",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "36017289000107",
+   "name": "V8 Vanquish Termo FIF",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+6 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "39977091000155",
+   "name": "Valor Opportunity Fund II FIP Multiestratégia IE",
+   "risk": 50,
+   "minInvestment": 100000,
+   "quotation": "Prazo de duração até 31/03/2022, prorrogável por até 2 anos",
+   "settlement": "Prazo de duração até 31/03/2022, prorrogável por até 2 anos"
+  },
+  {
+   "id": "10326625000100",
+   "name": "Valora Absolute FIF RF CP LP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "60228650000110",
+   "name": "Valora CDI FIF em Cotas de FIF RF Investimento em Infra RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "60535430000130",
+   "name": "Valora CRI CDI Renda+ FII RL",
+   "risk": 36,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "25213355000190",
+   "name": "Valora Guardian Advisory FIDC RL",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+74 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "17313316000136",
+   "name": "Valora Horizon High Yield FIDC",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+178 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "68931267000136",
+   "name": "Valora Safeguard Sênior FIC FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "59657690000107",
+   "name": "Valora Vanguard FIC de FIDC RL",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+43 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "07088369000147",
+   "name": "Ventor Hedge FIC FIM",
+   "risk": 14,
+   "minInvestment": 10000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "60079651000140",
+   "name": "Verde A&I Portfolio Renda Mais FII RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "Fundo com prazo até maio/2031, prorrogável por 1 ano.",
+   "settlement": "Fundo com prazo até maio/2031, prorrogável por 1 ano."
+  },
+  {
+   "id": "23243536000133",
+   "name": "Verde AM Ações FIC de FIF em Açoes RL",
+   "risk": 37,
+   "minInvestment": 10000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "54851094000131",
+   "name": "Verde AM Ipê FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+358 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "37013129000144",
+   "name": "Verde AM Mundi Ações Globais BRL FIC FIA RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "34831155000191",
+   "name": "Verde AM Mundi Ações Globais FIF CIC Ações RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "24048538000134",
+   "name": "Verde AM Scena Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "31403590000127",
+   "name": "Verde AM X60 Advisory FIC de FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "46405812000118",
+   "name": "VGIE11 - Valora Infra Dívida FIP IE",
+   "risk": 40,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem em até 5 anos",
+   "settlement": "Prazo de listagem em até 5 anos"
+  },
+  {
+   "id": "50180894000117",
+   "name": "VGPR11 - Valora Imobiliário Multiestratégia Premium",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "44614833000118",
+   "name": "VICA11 - Vinci Crédito FIAgro",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem em até 5 anos",
+   "settlement": "Prazo de listagem em até 5 anos"
+  },
+  {
+   "id": "24572582000149",
+   "name": "Vinci Atlas FIC FIM",
+   "risk": 14,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50764538000140",
+   "name": "Vinci Capital Partners IV - Classe A - Advisory FIP Multiest",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Fundo com prazo de duração de 10 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 10 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "22282646000141",
+   "name": "Vinci Crédito Estruturado Selection Advisory FIC FIDC RL – Subclasse Vinci",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+59 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "56992610000173",
+   "name": "Vinci Crédito Portfólio CDI+ FIDC",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "Prazo de duração de 5 anos, prorrogáveis por mais 1 ano.",
+   "settlement": "Prazo de duração de 5 anos, prorrogáveis por mais 1 ano."
+  },
+  {
+   "id": "38057650000146",
+   "name": "Vinci Impacto e Retorno Advisory FIP Multiestratégia IS",
+   "risk": 50,
+   "minInvestment": 50000,
+   "quotation": "Duração de 10 anos, podendo ser prorrogado por até 2 anos.",
+   "settlement": "Duração de 10 anos, podendo ser prorrogado por até 2 anos."
+  },
+  {
+   "id": "40226014000142",
+   "name": "Vinci Mosaico Advisory FIF CIA RL",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "12440825000106",
+   "name": "Vinci Multiestratégia FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "60573726000145",
+   "name": "Vinci Premium Liquidez FIF CRF RL",
+   "risk": 12,
+   "minInvestment": 500,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "12287682000144",
+   "name": "Vinci Seleção FIA",
+   "risk": 27,
+   "minInvestment": 500,
+   "quotation": "D+12 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35636909000115",
+   "name": "Vinci Total Return FIC FIM",
+   "risk": 21,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "13396703000122",
+   "name": "Vinci Valorem FIM",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "61543507000186",
+   "name": "Vinland 2 Ativo Debêntures de Infra FI RF - Subclasse I",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34687441000125",
+   "name": "Vinland Ativo Advisory FIF CIC RF LP - Resp Limitada",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "53678015000170",
+   "name": "Vinland Crédito 10 FIC FIRF",
+   "risk": 10,
+   "minInvestment": 1000,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47640954000122",
+   "name": "Vinland Crédito Estruturado FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+180 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "47684408000193",
+   "name": "Vinland Crédito Multimercado FIC FI CP",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "50862124000154",
+   "name": "Vinland Incentivado Debêntures Infra Ativo FIF RF CP LP RL - Subclasse I",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63734091000109",
+   "name": "Vinland Infra Sênior Advisory Feeder FI-Infra RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "28581039000169",
+   "name": "Vinland Long Bias Advisory FIC FIM",
+   "risk": 16,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "30593403000152",
+   "name": "Vinland Long Only FIF CIC em Ações RL",
+   "risk": 27,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58650505000181",
+   "name": "Vinland Long Short FIF Multimercado RL - Subclasse I",
+   "risk": 14,
+   "minInvestment": 1000,
+   "quotation": "D+14 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28581109000189",
+   "name": "Vinland Macro Advisory FIC FIM",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41409831000107",
+   "name": "Vinland Macro Plus Advisory FIC FIM",
+   "risk": 13,
+   "minInvestment": 20000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "54699701000190",
+   "name": "Vinland PLUS III FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43985508000107",
+   "name": "Vista Hedge Advisory FIC FIM",
+   "risk": 20,
+   "minInvestment": 5000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "30057258000195",
+   "name": "Vista Hedge FIF em Cotas de FIM",
+   "risk": 20,
+   "minInvestment": 5000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "57339074000174",
+   "name": "Vista Macro Absoluto FI Financeiro em Cotas de FIM RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "40920005000157",
+   "name": "Vista Multiestratégia Advisory FIF em Cotas FIM RL",
+   "risk": 35,
+   "minInvestment": 5000,
+   "quotation": "D+60 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "55035808000104",
+   "name": "Vivace CIC CI RF Infraestrutura Resp Limitada",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+28 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "23176630000117",
+   "name": "Vixrax FIM CP",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "42847942000150",
+   "name": "Vokin GBV Aconcágua 30 CIC de CIA - RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41681126000156",
+   "name": "VRB FIC FIA",
+   "risk": 31,
+   "minInvestment": 10000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "24140275000199",
+   "name": "VRB FIM",
+   "risk": 13,
+   "minInvestment": 10000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "57976525000184",
+   "name": "VRB Liquidez FIC RF CP Referenciado DI",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Corridos)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "52923285000136",
+   "name": "Welfare AM 2 FIA",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+31 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "38443120000136",
+   "name": "Wellington Asia Technology Advisory FIA RL",
+   "risk": 29,
+   "minInvestment": 500,
+   "quotation": "D+2 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "38077221000130",
+   "name": "Wellington European Equity Advisory FIA RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "35556444000192",
+   "name": "Wellington Ventura Advisory CI Ações IE RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "35578709000153",
+   "name": "Wellington Ventura Dólar Advisory CI Ações IE RL",
+   "risk": 30,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "37331322000123",
+   "name": "Wellington Ventura Dominus Dólar Advisory CIC Ações IE RL",
+   "risk": 29,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+5 (Dias Úteis)"
+  },
+  {
+   "id": "04192419000143",
+   "name": "Western Asset Ativo Max FIF RF RL",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "49983964000196",
+   "name": "Western Asset Crédito Bancário Plus FIF RF CP RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "19831126000136",
+   "name": "Western Asset FIF Ações BDR Nivel I - RL",
+   "risk": 35,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "00819889000133",
+   "name": "Western Asset Hedge Dolar FIF Cambial RL",
+   "risk": 16,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09087301000179",
+   "name": "Western Asset IMA-B Ativo FIF RF",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "17517577000178",
+   "name": "Western Asset IMA-B5 FIF RF",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "07672392000184",
+   "name": "Western Asset LS FIF",
+   "risk": 12,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+4 (Dias Úteis)"
+  },
+  {
+   "id": "05024659000100",
+   "name": "Western Asset Multitrading H FIF Multimercado RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "03499367000190",
+   "name": "Western Asset RF Ativo FI",
+   "risk": 10,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "28320756000137",
+   "name": "Western Asset Total Credit Advisory FIC de FIF RF CP RL",
+   "risk": 2,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "49984055000172",
+   "name": "Western Asset Total Credit Plus FIF RF CP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "17453850000148",
+   "name": "Western Asset US Index 500 FIF Multimercado RL",
+   "risk": 14,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "09087523000191",
+   "name": "Western Asset Valuation FIF em Ações - RL",
+   "risk": 32,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "58211682000161",
+   "name": "WHG Casa Hedge Institucional FIF da CIC Multimercado RL",
+   "risk": 20,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "70161590000110",
+   "name": "WHG DINÂMICO II FIF da CIC Multimercado RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+5 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41409761000189",
+   "name": "WHG GLOBAL LB FIC FIA RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "41423887000108",
+   "name": "WHG Global Long Biased USD FIC FIA IE",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "41978534000174",
+   "name": "WHG RF Dinâmico FIC FIM",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+5 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "45521716000172",
+   "name": "WHG WM Global LB FIF CIC Ações RL",
+   "risk": 26,
+   "minInvestment": 5000,
+   "quotation": "D+27 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "34231962000173",
+   "name": "XP Advisory Portfolio Private FIM CP",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "61768641000185",
+   "name": "XP Alocação Conservadora FIM CP RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "61769286000169",
+   "name": "XP Alocação Moderada FIM CP RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "61770321000160",
+   "name": "XP Alocação Sofisticada FIM CP RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "45756473000151",
+   "name": "XP Balanceado Fundo Mútuo de Privatização - FGTS Carteira Livre RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo.",
+   "settlement": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo."
+  },
+  {
+   "id": "50088190000119",
+   "name": "XP Bancos FIC de FIRF Referenciado DI CP - RL",
+   "risk": 2,
+   "minInvestment": 100000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "35377390000106",
+   "name": "XP Bancos FIRF Referenciada DI CP RL",
+   "risk": 2,
+   "minInvestment": 500000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "51385048000104",
+   "name": "XP Carnaúba FII - Classe B",
+   "risk": 50,
+   "minInvestment": 10000000,
+   "quotation": "Fundo constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "68066032000123",
+   "name": "XP CDI 94 CRI Ago/27 FII RL",
+   "risk": 6,
+   "minInvestment": 1000,
+   "quotation": "Prazo até dez/2027 prorrogável por até 2 anos",
+   "settlement": "Prazo até dez/2027 prorrogável por até 2 anos"
+  },
+  {
+   "id": "69199119000131",
+   "name": "XP CDI 95 CRA Set/27 FIAGRO RL",
+   "risk": 6,
+   "minInvestment": 1000,
+   "quotation": "Prazo até Set/2027 prorrogável por dois anos",
+   "settlement": "Prazo até Set/2027 prorrogável por dois anos"
+  },
+  {
+   "id": "69200019000188",
+   "name": "XP CDI 96 CRA Unique Set/27 FIAGRO RL",
+   "risk": 6,
+   "minInvestment": 250000,
+   "quotation": "Prazo até Set/2027 prorrogável por dois anos",
+   "settlement": "Prazo até Set/2027 prorrogável por dois anos"
+  },
+  {
+   "id": "68066145000129",
+   "name": "XP CDI 96 CRI Unique Ago/27 FII RL",
+   "risk": 6,
+   "minInvestment": 100000,
+   "quotation": "Prazo até dezembro de 2027 prorrogável por até 2 anos",
+   "settlement": "Prazo até dezembro de 2027 prorrogável por até 2 anos"
+  },
+  {
+   "id": "64030930000170",
+   "name": "XP CDI 96 FOF Unique Dez/27 FII RL",
+   "risk": 3,
+   "minInvestment": 1000,
+   "quotation": "Prazo até dez/2027 prorrogável por iguais períodos",
+   "settlement": "Prazo até dez/2027 prorrogável por iguais períodos"
+  },
+  {
+   "id": "63638435000186",
+   "name": "XP CDI 96 FOF Unique Nov/27 FII RL",
+   "risk": 3,
+   "minInvestment": 100000,
+   "quotation": "Prazo até nov/2027 prorrogável por iguais períodos",
+   "settlement": "Prazo até nov/2027 prorrogável por iguais períodos"
+  },
+  {
+   "id": "68066205000103",
+   "name": "XP CDI 97 CRI Private Ago/27 FII RL",
+   "risk": 6,
+   "minInvestment": 250000,
+   "quotation": "Prazo até dez/2027 prorrogável por até 2 anos",
+   "settlement": "Prazo até dez/2027 prorrogável por até 2 anos"
+  },
+  {
+   "id": "70443519000120",
+   "name": "XP CDI 97 FOF Mai/28 FII RL",
+   "risk": 3,
+   "minInvestment": 10000,
+   "quotation": "Prazo até Mai/28 prorrogável por dois anos",
+   "settlement": "Prazo até Mai/28 prorrogável por dois anos"
+  },
+  {
+   "id": "64030981000100",
+   "name": "XP CDI 98 FOF Private Dez/27 FII RL",
+   "risk": 3,
+   "minInvestment": 1000,
+   "quotation": "Prazo até dez/2027 prorrogável por iguais períodos",
+   "settlement": "Prazo até dez/2027 prorrogável por iguais períodos"
+  },
+  {
+   "id": "61238364000107",
+   "name": "XP CDI 98 FOF Private Jun/27 FII RL",
+   "risk": 3,
+   "minInvestment": 1000000,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "63638500000173",
+   "name": "XP CDI 98 FOF Private Nov/27 FII RL",
+   "risk": 3,
+   "minInvestment": 500000,
+   "quotation": "Prazo até nov/2027 prorrogável por iguais períodos",
+   "settlement": "Prazo até nov/2027 prorrogável por iguais períodos"
+  },
+  {
+   "id": "11046179000134",
+   "name": "XP Corporate Light FIRF CP LP",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+6 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "23999611000190",
+   "name": "XP Corporate Plus FIC FIF Multi CP RL",
+   "risk": 13,
+   "minInvestment": 5000,
+   "quotation": "D+45 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "04621721000170",
+   "name": "XP Corporate Top CP FIF FIRF LP RL",
+   "risk": 4,
+   "minInvestment": 1000,
+   "quotation": "D+29 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "53779703000126",
+   "name": "XP Credit Opportunities FIDC - Modelo A",
+   "risk": 50,
+   "minInvestment": 10038,
+   "quotation": "Fundo com prazo de duração de 5,5 anos, prorrogável por até 2 anos.",
+   "settlement": "Fundo com prazo de duração de 5,5 anos, prorrogável por até 2 anos."
+  },
+  {
+   "id": "22003930000131",
+   "name": "XP Crédito Estruturado 120 FIC de FIF Multimercado CP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+120 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "29813596000120",
+   "name": "XP Crédito Estruturado 15 FIRF CP LP RL",
+   "risk": 11,
+   "minInvestment": 10000,
+   "quotation": "D+15 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "27227796000176",
+   "name": "XP Crédito Estruturado 360 FIDC RL",
+   "risk": 13,
+   "minInvestment": 5019,
+   "quotation": "D+360 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "61802352000155",
+   "name": "XP Crédito Estruturado 90 FIDC RL",
+   "risk": 13,
+   "minInvestment": 501.9,
+   "quotation": "D+90 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "29078652000120",
+   "name": "XP Crédito Estruturado Dominus FIDC RL",
+   "risk": 13,
+   "minInvestment": 1003.8,
+   "quotation": "D+360 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26803233000116",
+   "name": "XP Debêntures Incentivadas CDI CP FIF Incentivado de Investimento em Infra RF RL",
+   "risk": 13,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "19657463000159",
+   "name": "XP Debêntures Incentivadas IMAB CP Incentivado Infra RF RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "16575255000112",
+   "name": "XP Dividendos FIA RL",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+1 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63640149000155",
+   "name": "XP Exclusive Ações FIA",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "66984679000109",
+   "name": "XP EXCLUSIVE DEBÊNTURES INCENTIVADAS CDI",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "63285513000106",
+   "name": "XP Exclusive Debêntures Incentivadas FIRF INFRA",
+   "risk": 10,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63640014000190",
+   "name": "XP Exclusive Multimercado FIC FIM",
+   "risk": 26,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Úteis)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "63601093000120",
+   "name": "XP Exclusive RF High Grade FIC RF CP LP",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "45088790000147",
+   "name": "XP Fundo Mútuo de Privatização Eletrobrás RL",
+   "risk": 30,
+   "minInvestment": 200,
+   "quotation": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo.",
+   "settlement": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo."
+  },
+  {
+   "id": "55994151000102",
+   "name": "XP IMAB5 Debêntures Incentivadas RL",
+   "risk": 11,
+   "minInvestment": 100,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34867766000190",
+   "name": "XP Income FIC RF LP RL",
+   "risk": 11,
+   "minInvestment": 500,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "14146491000198",
+   "name": "XP Inflação FIF RF LP RL",
+   "risk": 10,
+   "minInvestment": 5000,
+   "quotation": "D+4 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34027608000121",
+   "name": "XP Infra III FIP",
+   "risk": 50,
+   "minInvestment": 50000,
+   "quotation": "Fundo de investimento constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo de investimento constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "44466492000180",
+   "name": "XP Infra IV FIP IE - Classe A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Prazo de duração de 7 anos, prorrogável por até mais 1 por decisão do Gestor e mais 1 por decisão de AGC.",
+   "settlement": "Prazo de duração de 7 anos, prorrogável por até mais 1 por decisão do Gestor e mais 1 por decisão de AGC."
+  },
+  {
+   "id": "55128678000146",
+   "name": "XP Infra V FIP IE RL - Subclasse A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Prazo de duração de 10 anos, prorrogáveis por mais 2 anos.",
+   "settlement": "Prazo de duração de 10 anos, prorrogáveis por mais 2 anos."
+  },
+  {
+   "id": "33347168000127",
+   "name": "XP Investor 30 Dominus FIC FIA RL",
+   "risk": 26,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "26718169000175",
+   "name": "XP Investor 30 FIC FIA RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43761934000159",
+   "name": "XP Investor Equity Hedge FIC FIM RL",
+   "risk": 13,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28122142000140",
+   "name": "XP Investor Ibovespa Ativo FIC FIA RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "D+1 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "30797425000134",
+   "name": "XP Investor Long Biased Dominus FIC FIF Multi RL",
+   "risk": 19,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "35651599000108",
+   "name": "XP Investor Long Biased II Dominus FIC FIM RL",
+   "risk": 29,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "46965443000118",
+   "name": "XP Investor Mútuo Privatização FGTS Carteira Livre RL",
+   "risk": 26,
+   "minInvestment": 500,
+   "quotation": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo.",
+   "settlement": "Este investimento segue regras específicas de resgate ligadas ao FGTS, previstas em lei. Em geral, ele fica disponível em casos de demissão sem justa causa, invalidez, doença grave ou aposentadoria. Quando estiver liberado, você poderá pedir o resgate normalmente, seguindo as regras de conversão e pagamento do fundo."
+  },
+  {
+   "id": "41687480000198",
+   "name": "XP JHSF Real Estate US FIP Multiestratégia IE",
+   "risk": 50,
+   "minInvestment": 100000,
+   "quotation": "Fundo com prazo de 6 anos, prorrogáveis por até mais 2 anos.",
+   "settlement": "Fundo com prazo de 6 anos, prorrogáveis por até mais 2 anos."
+  },
+  {
+   "id": "53095152000181",
+   "name": "XP Juros Ativos CDI Debêntures Incentivadas FI Infra RF CP RL",
+   "risk": 11,
+   "minInvestment": 1000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "51488342000133",
+   "name": "XP Liquidez FIC de FIF RF Referenciado DI CP RL",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "36554324000119",
+   "name": "XP Litigation Fund FIC FIF Multimercado CP LP RL",
+   "risk": 50,
+   "minInvestment": 200000,
+   "quotation": "Duração de 8 anos, podendo ser prorrogado por até 2 anos.",
+   "settlement": "Duração de 8 anos, podendo ser prorrogado por até 2 anos."
+  },
+  {
+   "id": "58863998000138",
+   "name": "XP Logístico Prime Yield FII - I FII RL",
+   "risk": 25,
+   "minInvestment": 10,
+   "quotation": "Fundo com prazo de duração de cinco anos, prorrogáveis por mais dois anos.",
+   "settlement": "Fundo com prazo de duração de cinco anos, prorrogáveis por mais dois anos."
+  },
+  {
+   "id": "18993924000100",
+   "name": "XP Long Biased FIC FIM RL",
+   "risk": 20,
+   "minInvestment": 500,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "21523833000107",
+   "name": "XP Private Equity I FIP Multi - Classe A",
+   "risk": 50,
+   "minInvestment": 50000,
+   "quotation": "Duração de 8 anos, podendo ser prorrogado pela Gestora",
+   "settlement": "Duração de 8 anos, podendo ser prorrogado pela Gestora"
+  },
+  {
+   "id": "46153324000160",
+   "name": "XP Private Equity II - Classe A1 - FIP Multiestratégia - (Func. e AAIs)",
+   "risk": 50,
+   "minInvestment": 25000,
+   "quotation": "Prazo de duração de 8 anos, prorrógável por até mais 2 anos.",
+   "settlement": "Prazo de duração de 8 anos, prorrógável por até mais 2 anos."
+  },
+  {
+   "id": "10843445000197",
+   "name": "XP Referenciado FIF RF Referenciado DI CP RL",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+0 (Dias Úteis)",
+   "settlement": "D+0 (Dias Úteis)"
+  },
+  {
+   "id": "61424730000104",
+   "name": "XP Renda Imobiliária Feeder FII RL",
+   "risk": 17,
+   "minInvestment": 10,
+   "quotation": "Fundo com prazo de 5 anos, prorrogável por até mais 1 ano.",
+   "settlement": "Fundo com prazo de 5 anos, prorrogável por até mais 1 ano."
+  },
+  {
+   "id": "39669815000101",
+   "name": "XP Selection Alternativo FIP Multi - Classe A",
+   "risk": 50,
+   "minInvestment": 10000,
+   "quotation": "Duração de 10 anos, podendo ser prorrogado por 2 anos.",
+   "settlement": "Duração de 10 anos, podendo ser prorrogado por 2 anos."
+  },
+  {
+   "id": "43120744000152",
+   "name": "XP Special Opportunities FIP Multi - Classe A",
+   "risk": 50,
+   "minInvestment": 25859,
+   "quotation": "Prazo de duração de 6 anos, podendo ser prorrogado mediante aprovação em Assembleia Geral de Cotistas.",
+   "settlement": "Prazo de duração de 6 anos, podendo ser prorrogado mediante aprovação em Assembleia Geral de Cotistas."
+  },
+  {
+   "id": "34081651000175",
+   "name": "XP Special Situations FIC FIM CP LP IE",
+   "risk": 26,
+   "minInvestment": 50000,
+   "quotation": "D+360 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "34081680000137",
+   "name": "XP Special Situations I Capital CP LP RL",
+   "risk": 50,
+   "minInvestment": 100000,
+   "quotation": "Fundo de investimento constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo de investimento constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "34081583000144",
+   "name": "XP Special Situations III CP LP",
+   "risk": 50,
+   "minInvestment": 806112.09,
+   "quotation": "Fundo de investimento constituído sob a forma de condomínio fechado.",
+   "settlement": "Fundo de investimento constituído sob a forma de condomínio fechado."
+  },
+  {
+   "id": "42700507000106",
+   "name": "XP SS 1 FIC FIDC RL-NP",
+   "risk": 50,
+   "minInvestment": 100380,
+   "quotation": "Prazo indeterminado de duração.",
+   "settlement": "Prazo indeterminado de duração."
+  },
+  {
+   "id": "58729502000138",
+   "name": "XP Strategy FIFM CP RL",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+9 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "41888464000163",
+   "name": "XP Termo FIC de FIF RF LP RL",
+   "risk": 2,
+   "minInvestment": 100,
+   "quotation": "D+5 (Dias Corridos)",
+   "settlement": "D+1 (Dias Úteis)"
+  },
+  {
+   "id": "34231958000105",
+   "name": "XPA Portfolio Private FIC FIM CP",
+   "risk": 13,
+   "minInvestment": 500000,
+   "quotation": "D+62 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "28767181000103",
+   "name": "XPA RV FIC FIA",
+   "risk": 27,
+   "minInvestment": 1,
+   "quotation": "D+62 (Dias Corridos)",
+   "settlement": "D+3 (Dias Úteis)"
+  },
+  {
+   "id": "42869954000185",
+   "name": "XPA Trafalgar EVN FIM",
+   "risk": 50,
+   "minInvestment": 18423.9,
+   "quotation": null,
+   "settlement": null
+  },
+  {
+   "id": "30338831000139",
+   "name": "XPA Vértice Crédito FIM CP",
+   "risk": 13,
+   "minInvestment": 1000,
+   "quotation": "D+28 (Dias Corridos)",
+   "settlement": "D+2 (Dias Úteis)"
+  },
+  {
+   "id": "43741189000186",
+   "name": "XPAG11 - XP Crédito Agro",
+   "risk": 16,
+   "minInvestment": 10,
+   "quotation": "Fundo de condomínio fechado.",
+   "settlement": "Fundo de condomínio fechado."
+  },
+  {
+   "id": "50385179000110",
+   "name": "XPHB11 - XP Habitat FII",
+   "risk": 19,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "52357468000131",
+   "name": "XPHF11 - XP Hedge Fund",
+   "risk": 19,
+   "minInvestment": 10,
+   "quotation": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar.",
+   "settlement": "Prazo de listagem até 2028. Caso contrário, mais dois anos para liquidar."
+  },
+  {
+   "id": "41360263000199",
+   "name": "Zeno Global Dólar Advisory FIC de Ações RL",
+   "risk": 29,
+   "minInvestment": 25000,
+   "quotation": "D+30 (Dias Corridos)",
+   "settlement": "D+6 (Dias Úteis)"
+  }
+ ]
+}

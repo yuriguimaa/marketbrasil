@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import type { FastifyInstance } from 'fastify';
 import { cleanSeries, epochDay, returnsOf, shortName, yearChunks } from '../jobs/cvm.js';
 import { FundBuilder, writeFunds } from '../jobs/cvm-funds.js';
+import { cleanTerm, parseXpRows } from '../jobs/xp-funds.js';
+import { readFileSync } from 'node:fs';
 import { ensureSchema, pglite, setDb, type Db } from '../src/funds/db.js';
 
 // ---------- funções puras ----------
@@ -106,4 +108,70 @@ test('API: busca por ids e histórico de cotas', async () => {
   assert.equal(from.points.length, 1);
   assert.equal((await app.inject('/api/funds/99999999000199/history')).statusCode, 404);
   assert.equal((await app.inject('/api/funds/abc/history')).statusCode, 400);
+});
+
+// ---------- lista de fundos da XP ----------
+
+const XP_SHEET: unknown[][] = [
+  ['Ativos', 'CNPJ', 'Aplicação Mínima', 'Cotização de Resgate', 'Liquidação de Resgate', 'ROA (%)', 'Rentabilidade Bruta 12M (%)', 'Risco', 'Ações'],
+  ['Quarter Precatórios FIC FIF', '57.070.106/0001-89', 1000, 'D+30 (Dias Corridos)', 'D+1 (Dias Úteis)', 0.9, 19.2, 13, null],
+  ['FII Exemplo - Subclasse A', '44.444.444/0001-44', 50000, 'Prazo de duração de 10 anos._x000D_', '-', 1.1, 'N/D', 50, null],
+  ['FII Exemplo - Subclasse B', '44.444.444/0001-44', 25000, 'Prazo de duração de 10 anos.', 'null', 1.2, 'N/D', 50, null],
+];
+
+test('planilha da XP: um fundo por CNPJ, prazos limpos e sem o ROA', () => {
+  const xs = parseXpRows(XP_SHEET);
+  assert.equal(xs.length, 2);
+  const fii = xs.find((x) => x.id === '44444444000144')!;
+  assert.equal(fii.minInvestment, 25000); // entre subclasses, a menor aplicação
+  assert.equal(fii.quotation, 'Prazo de duração de 10 anos.');
+  assert.equal(fii.settlement, null);
+  assert.equal(cleanTerm('D+30 (Dias Corridos)'), 'D+30 (Dias Corridos)');
+  // a receita do assessor e a rentabilidade da planilha nunca saem dela
+  assert.doesNotMatch(JSON.stringify(xs), /roa|0\.9|19\.2/i);
+  assert.throws(() => parseXpRows([['Nome', 'Outra']]), /CNPJ|Ativos/);
+});
+
+test('arquivo publicado da XP não traz ROA nem rentabilidade', () => {
+  const file = new URL('../data/xp-funds.json', import.meta.url);
+  const { funds } = JSON.parse(readFileSync(file, 'utf8')) as { funds: Record<string, unknown>[] };
+  assert.ok(funds.length > 0);
+  for (const f of funds) assert.deepEqual(Object.keys(f).sort(), ['id', 'minInvestment', 'name', 'quotation', 'risk', 'settlement']);
+});
+
+test('fundos da XP entram mesmo sem cota diária e a API filtra por eles', async () => {
+  const xdb = await pglite();
+  await ensureSchema(xdb);
+  const b = new FundBuilder();
+  b.setXp(parseXpRows(XP_SHEET));
+  b.setRegistry(CLASSES + '\n5;50;44444444000144;Classes de Cotas de Fundos FII;FII EXEMPLO FUNDO DE INVESTIMENTO IMOBILIÁRIO;Em Funcionamento Normal;;;;Fechado;S;Qualificado;900', PARENTS);
+  b.addDaily(daily([['57.070.106/0001-89', '2026-01-02', 1.1, 110], ['11.111.111/0001-11', '2026-01-02', 2.02, 55]]));
+  await writeFunds(xdb, b.finish(), { years: [2026], full: true });
+  setDb(xdb);
+  try {
+    const all = (await app.inject('/api/funds')).json();
+    assert.equal(all.total, 3);
+    assert.equal(all.xpTotal, 2);
+    const xp = (await app.inject('/api/funds?xp=1&sort=xpRisk&dir=1')).json();
+    assert.deepEqual(xp.rows.map((r: any) => r.id), ['57070106000189', '44444444000144']);
+    assert.deepEqual(xp.counts, { multimercado: 1, fii: 1 });
+    const [quarter, fii] = xp.rows;
+    assert.deepEqual(quarter.xp, { name: 'Quarter Precatórios FIC FIF', risk: 13, minInvestment: 1000, quotation: 'D+30 (Dias Corridos)', settlement: 'D+1 (Dias Úteis)' });
+    assert.equal(fii.quota, null); // FII exclusivo, sem informe diário: entra pela lista da XP
+    assert.equal(fii.category, 'fii');
+    assert.equal((await app.inject('/api/funds?q=subclasse')).json().total, 1); // busca também pelo nome na XP
+    assert.equal((await app.inject('/api/funds/44444444000144/history')).statusCode, 404);
+  } finally {
+    setDb(db);
+    await xdb.end();
+  }
+});
+
+test('banco já criado ganha as colunas da XP', async () => {
+  const old = await pglite();
+  await old.script(readFileSync(new URL('../../supabase/migrations/003_funds.sql', import.meta.url), 'utf8').replace(/^revoke .*$/m, ''));
+  await ensureSchema(old);
+  const { rows } = await old.query<{ n: number }>(`select count(*)::int as n from information_schema.columns where table_name = 'funds' and column_name like 'xp_%'`);
+  assert.equal(rows[0].n, 5);
+  await old.end();
 });

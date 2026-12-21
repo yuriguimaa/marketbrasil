@@ -1,6 +1,6 @@
 /**
  * API dos fundos de investimento (dados da CVM importados por jobs/cvm-funds.ts).
- *   GET /api/funds                   lista com busca, filtros, ordem e paginação
+ *   GET /api/funds                   lista com busca, filtros (xp=1: só fundos da XP), ordem e paginação
  *   GET /api/funds/lookup?ids=…      dados de alguns fundos (comparador, carteira, watchlist)
  *   GET /api/funds/:id/history       cotas diárias
  * Os dados mudam uma vez por dia: a CDN guarda as respostas por uma hora.
@@ -12,19 +12,23 @@ const CATEGORIES = ['renda-fixa', 'multimercado', 'acoes', 'cambial', 'fidc', 'f
 const SORTS: Record<string, string> = {
   name: 'name', netWorth: 'net_worth', holders: 'holders', month: 'ret_month', year: 'ret_year', m12: 'ret_12m', m24: 'ret_24m',
   adminFee: 'admin_fee', perfFee: 'perf_fee', minInvestment: 'min_investment', redemptionDays: 'redemption_days', vol12m: 'vol_12m',
+  xpRisk: 'xp_risk', xpMinInvestment: 'xp_min_investment',
 };
 const DAY = 86_400_000;
 
 const COLUMNS = `id, name, legal_name, kind, category, cvm_class, anbima, benchmark, manager, administrator, audience, open,
   admin_fee, perf_fee, min_investment, redemption_days, net_worth, holders, first_date::text as first_date, last_date::text as last_date,
-  last_quota, prev_quota, ret_month, ret_year, ret_12m, ret_24m, vol_12m`;
+  last_quota, prev_quota, ret_month, ret_year, ret_12m, ret_24m, vol_12m,
+  xp_name, xp_risk, xp_min_investment, xp_quotation, xp_settlement`;
 
 export interface FundDTO {
   id: string; cnpj: string; name: string; legalName: string; kind: string; category: string; cvmClass: string | null; anbima: string | null;
   benchmark: string | null; manager: string | null; administrator: string | null; audience: string | null; open: boolean | null;
   adminFee: number | null; perfFee: number | null; minInvestment: number | null; redemptionDays: number | null; netWorth: number | null; holders: number | null;
-  firstDate: string | null; lastDate: string; quota: number; prevQuota: number | null;
+  firstDate: string | null; lastDate: string | null; quota: number | null; prevQuota: number | null;
   returns: { month?: number; year?: number; m12?: number; m24?: number }; vol12m: number | null;
+  /** Dados da lista da XP (null quando a XP não distribui o fundo). */
+  xp: { name: string; risk: number | null; minInvestment: number | null; quotation: string | null; settlement: string | null } | null;
 }
 
 const n = (v: unknown) => (v == null ? null : Number(v));
@@ -38,15 +42,17 @@ function toDTO(r: any): FundDTO {
     benchmark: r.benchmark, manager: r.manager, administrator: r.administrator, audience: r.audience, open: r.open,
     adminFee: n(r.admin_fee), perfFee: n(r.perf_fee), minInvestment: n(r.min_investment), redemptionDays: n(r.redemption_days),
     netWorth: n(r.net_worth), holders: n(r.holders), firstDate: r.first_date, lastDate: r.last_date,
-    quota: Number(r.last_quota), prevQuota: n(r.prev_quota),
+    quota: n(r.last_quota), prevQuota: n(r.prev_quota),
     returns: { month: opt(r.ret_month), year: opt(r.ret_year), m12: opt(r.ret_12m), m24: opt(r.ret_24m) },
     vol12m: n(r.vol_12m),
+    xp: r.xp_name == null ? null
+      : { name: r.xp_name, risk: n(r.xp_risk), minInvestment: n(r.xp_min_investment), quotation: r.xp_quotation, settlement: r.xp_settlement },
   };
 }
 
 const cacheable = (reply: FastifyReply) => reply.header('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
 
-interface ListQuery { q?: string; category?: string; audience?: string; open?: string; maxRedemption?: number; sort: string; dir: number; offset: number; limit: number }
+interface ListQuery { q?: string; category?: string; audience?: string; open?: string; maxRedemption?: number; xp?: string; sort: string; dir: number; offset: number; limit: number }
 
 export async function fundRoutes(api: FastifyInstance, limited: object) {
   const unavailable = (reply: FastifyReply) => reply.code(503).send({ error: 'fundos indisponíveis: banco não configurado' });
@@ -62,6 +68,7 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
           audience: { type: 'string', enum: ['geral', 'qualificado', 'profissional', ''] },
           open: { type: 'string', enum: ['1', ''] },
           maxRedemption: { type: 'integer', minimum: 0, maximum: 3650 },
+          xp: { type: 'string', enum: ['1', ''] },
           sort: { type: 'string', enum: Object.keys(SORTS), default: 'netWorth' },
           dir: { type: 'integer', enum: [1, -1], default: -1 },
           offset: { type: 'integer', minimum: 0, maximum: 100_000, default: 0 },
@@ -72,7 +79,7 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
   }, async (req, reply) => {
     const db = await getDb();
     if (!db) return unavailable(reply);
-    const { q, category, audience, open, maxRedemption, sort, dir, offset, limit } = req.query;
+    const { q, category, audience, open, maxRedemption, xp, sort, dir, offset, limit } = req.query;
     const where: string[] = [];
     const params: unknown[] = [];
     const p = (v: unknown) => { params.push(v); return '$' + params.length; };
@@ -87,13 +94,17 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
     if (audience) where.push(`audience = ${p(audience)}`);
     if (open === '1') where.push('open is true');
     if (maxRedemption != null) where.push(`redemption_days <= ${p(maxRedemption)}`);
+    if (xp === '1') where.push('xp_name is not null');
     const order = `${SORTS[sort]} ${dir === 1 ? 'asc' : 'desc'} nulls last, net_worth desc nulls last, id`;
     const sql = `select ${COLUMNS}, count(*) over()::int as total from public.funds
       ${where.length ? 'where ' + where.join(' and ') : ''} order by ${order} limit ${p(limit)} offset ${p(offset)}`;
-    const [{ rows }, counts, last] = await Promise.all([
+    const [{ rows }, counts, last, xpCount] = await Promise.all([
       db.query(sql, params),
-      db.query<{ category: string; n: number }>('select category, n from public.fund_category_counts'),
+      xp === '1'
+        ? db.query<{ category: string; n: number }>('select category, count(*)::int as n from public.funds where xp_name is not null group by category')
+        : db.query<{ category: string; n: number }>('select category, n from public.fund_category_counts'),
       db.query<{ d: string | null }>('select max(last_date)::text as d from public.funds'),
+      db.query<{ n: number }>('select count(*)::int as n from public.funds where xp_name is not null'),
     ]);
     cacheable(reply);
     return {
@@ -101,6 +112,7 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
       rows: rows.map(toDTO),
       counts: Object.fromEntries(counts.rows.map((c) => [c.category, Number(c.n)])),
       updatedAt: last.rows[0]?.d ?? null,
+      xpTotal: Number(xpCount.rows[0]?.n ?? 0),
     };
   });
 

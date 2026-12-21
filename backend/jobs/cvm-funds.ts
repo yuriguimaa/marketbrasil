@@ -6,6 +6,7 @@
  *
  * Precisa de DATABASE_URL (Postgres do Supabase) ou, para testar localmente, PGLITE_DIR.
  * Fontes (dados abertos, uso livre): cadastro de fundos e classes, extrato anual e informe diário.
+ * Os fundos de data/xp-funds.json (lista da XP, veja jobs/xp-funds.ts) ganham os dados da XP e entram mesmo sem cota diária.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,6 +18,7 @@ import {
   audienceOf, categoryOf, cleanSeries, digits, epochDay, isoOf, kindOf, num, orNull, pick, plain, readCsv,
   returnsOf, sane, shortName, yearChunks, type Category, type Returns,
 } from './cvm.js';
+import { loadXpFunds, type XpFund } from './xp-funds.js';
 
 const BASE = 'https://dados.cvm.gov.br/dados/FI';
 /** O informe diário mensal começa em 2021; antes disso a CVM só tem arquivos anuais. */
@@ -34,7 +36,9 @@ interface Raw { days: number[]; quotas: number[]; pl?: number; holders?: number;
 export interface FundRow extends ClassInfo, Returns {
   id: string; name: string; search: string;
   minInvestment: number | null; adminFee: number | null; perfFee: number | null; redemptionDays: number | null;
-  holders: number | null; firstDate: string; lastDate: string; lastQuota: number; prevQuota: number | null;
+  /** Datas e cotas ficam nulas nos fundos da XP sem informe diário na CVM (FIP, FII, FIDC, Fiagro). */
+  holders: number | null; firstDate: string | null; lastDate: string | null; lastQuota: number | null; prevQuota: number | null;
+  xp: XpFund | null;
 }
 
 /** Junta cadastro, extrato e informes diários (um mês por vez, para não segurar 2 GB de texto na memória). */
@@ -42,16 +46,26 @@ export class FundBuilder {
   private classes = new Map<string, ClassInfo>();
   private extratos = new Map<string, Extrato>();
   private series = new Map<string, Raw>();
+  private xp = new Map<string, XpFund>();
   private maxDay = 0;
+
+  /** Fundos disponíveis na XP: entram mesmo sem cota diária, exclusivos ou em fase pré-operacional. Chamar antes do cadastro. */
+  setXp(list: XpFund[]) {
+    this.xp = new Map(list.map((f) => [f.id, f]));
+  }
+
+  /** CNPJs da lista da XP que não estão no cadastro da CVM. */
+  get xpMissing() { return [...this.xp.keys()].filter((id) => !this.classes.has(id)); }
 
   /** registro_classe.csv e registro_fundo.csv (cadastro pós-Resolução CVM 175). */
   setRegistry(classesCsv: string, fundsCsv: string) {
     const parent = new Map<string, { manager: string; administrator: string }>();
     for (const r of readCsv(fundsCsv)) parent.set(r('ID_Registro_Fundo'), { manager: r('Gestor'), administrator: r('Administrador') });
     for (const r of readCsv(classesCsv)) {
-      if (!/^em funcionamento/i.test(r('Situacao')) || r('Exclusivo') === 'S') continue;
       const cnpj = r('CNPJ_Classe');
       if (!cnpj) continue;
+      const inXp = this.xp.has(digits(cnpj));
+      if (inXp ? /cancelad|liquida/i.test(r('Situacao')) : !/^em funcionamento/i.test(r('Situacao')) || r('Exclusivo') === 'S') continue;
       const kind = kindOf(r('Tipo_Classe'));
       const p = parent.get(r('ID_Registro_Fundo'));
       this.classes.set(digits(cnpj), {
@@ -126,27 +140,35 @@ export class FundBuilder {
     this.series.clear();
     const funds: FundRow[] = [];
     const quotes = new Map<string, { days: number[]; quotas: number[] }>();
-    for (const [id, s] of chosen) {
-      if (s.lastDay < this.maxDay - 45) continue;
+    const row = (id: string, s: Raw | null, days: number[], quotas: number[]): FundRow => {
       const c = this.classes.get(id)!;
-      const { days, quotas } = cleanSeries(s.days, s.quotas);
-      if (!days.length) continue;
       const e = this.extratos.get(id);
+      const xp = this.xp.get(id) ?? null;
       const name = shortName(c.legalName);
-      funds.push({
+      return {
         ...c,
         id, name,
         anbima: c.anbima ?? e?.anbima ?? null,
-        netWorth: s.pl ?? c.netWorth,
-        holders: s.holders != null ? Math.round(s.holders) : null,
+        netWorth: s?.pl ?? c.netWorth,
+        holders: s?.holders != null ? Math.round(s.holders) : null,
         minInvestment: e?.minInvestment ?? null, adminFee: e?.adminFee ?? null, perfFee: e?.perfFee ?? null, redemptionDays: e?.redemptionDays ?? null,
-        firstDate: isoOf(days[0]), lastDate: isoOf(days[days.length - 1]),
-        lastQuota: quotas[quotas.length - 1], prevQuota: quotas.length > 1 ? quotas[quotas.length - 2] : null,
-        ...returnsOf(days, quotas),
-        search: plain(`${name} ${c.legalName} ${c.manager ?? ''} ${id}`),
-      });
-      quotes.set(id, { days, quotas });
+        firstDate: days.length ? isoOf(days[0]) : null, lastDate: days.length ? isoOf(days[days.length - 1]) : null,
+        lastQuota: quotas.length ? quotas[quotas.length - 1] : null, prevQuota: quotas.length > 1 ? quotas[quotas.length - 2] : null,
+        ...(days.length ? returnsOf(days, quotas) : {}),
+        xp,
+        search: plain(`${name} ${c.legalName} ${xp?.name ?? ''} ${c.manager ?? ''} ${id}`),
+      };
+    };
+    for (const [id, s] of chosen) {
+      // fundo da XP fica mesmo com a cota parada (a lista diz que ele está à venda)
+      if (s.lastDay < this.maxDay - 45 && !this.xp.has(id)) continue;
+      const { days, quotas } = cleanSeries(s.days, s.quotas);
+      if (!days.length && !this.xp.has(id)) continue;
+      funds.push(row(id, s, days, quotas));
+      if (days.length) quotes.set(id, { days, quotas });
     }
+    // fundos da XP sem informe diário (FIP, FII, FIDC, Fiagro): só cadastro e dados da XP
+    for (const id of this.xp.keys()) if (this.classes.has(id) && !chosen.has(id)) funds.push(row(id, null, [], []));
     return { funds, quotes, lastDay: this.maxDay };
   }
 }
@@ -155,11 +177,13 @@ export class FundBuilder {
 
 const COLS = ['id', 'name', 'legal_name', 'kind', 'category', 'cvm_class', 'anbima', 'benchmark', 'manager', 'administrator', 'audience', 'open',
   'admin_fee', 'perf_fee', 'min_investment', 'redemption_days', 'net_worth', 'holders', 'first_date', 'last_date', 'last_quota', 'prev_quota',
-  'ret_month', 'ret_year', 'ret_12m', 'ret_24m', 'vol_12m', 'search'] as const;
+  'ret_month', 'ret_year', 'ret_12m', 'ret_24m', 'vol_12m', 'search',
+  'xp_name', 'xp_risk', 'xp_min_investment', 'xp_quotation', 'xp_settlement'] as const;
 const fin = (v: number | undefined | null) => (v != null && Number.isFinite(v) ? v : null);
 const rowValues = (f: FundRow) => [f.id, f.name, f.legalName, f.kind, f.category, f.cvmClass, f.anbima, f.benchmark, f.manager, f.administrator, f.audience, f.open,
-  fin(f.adminFee), fin(f.perfFee), fin(f.minInvestment), f.redemptionDays, fin(f.netWorth), f.holders, f.firstDate, f.lastDate, f.lastQuota, fin(f.prevQuota),
-  fin(f.month), fin(f.year), fin(f.m12), fin(f.m24), fin(f.vol12m), f.search];
+  fin(f.adminFee), fin(f.perfFee), fin(f.minInvestment), f.redemptionDays, fin(f.netWorth), f.holders, f.firstDate, f.lastDate, fin(f.lastQuota), fin(f.prevQuota),
+  fin(f.month), fin(f.year), fin(f.m12), fin(f.m24), fin(f.vol12m), f.search,
+  f.xp?.name ?? null, f.xp?.risk != null ? Math.round(f.xp.risk) : null, fin(f.xp?.minInvestment), f.xp?.quotation ?? null, f.xp?.settlement ?? null];
 
 async function batches<T>(xs: T[], size: number, fn: (part: T[]) => Promise<unknown>) {
   for (let i = 0; i < xs.length; i += size) await fn(xs.slice(i, i + size));
@@ -265,11 +289,14 @@ export async function run({ full = false, from, reuseAll = false, log = console.
   const fresh = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 2, 1)).toISOString().slice(0, 7);
 
   const b = new FundBuilder();
+  const xp = loadXpFunds();
+  b.setXp(xp);
   log('cadastro de fundos e classes…');
   const reg = await fetchFiles(`${BASE}/CAD/DADOS/registro_fundo_classe.zip`, { reuse: reuseAll });
   if (!reg?.['registro_classe.csv'] || !reg['registro_fundo.csv']) throw new Error('cadastro da CVM indisponível');
   b.setRegistry(reg['registro_classe.csv'], reg['registro_fundo.csv']);
-  log(`${b.registered} classes em funcionamento, não exclusivas`);
+  log(`${b.registered} classes em funcionamento, não exclusivas (ou na lista da XP)`);
+  if (xp.length) log(`lista da XP: ${xp.length} fundos, ${b.xpMissing.length} fora do cadastro da CVM${b.xpMissing.length ? ' (' + b.xpMissing.slice(0, 5).join(', ') + ')' : ''}`);
 
   for (const y of [now.getUTCFullYear() - 1, now.getUTCFullYear()]) {
     const ex = await fetchFiles(`${BASE}/DOC/EXTRATO/DADOS/extrato_fi_${y}.csv`, { reuse: reuseAll });

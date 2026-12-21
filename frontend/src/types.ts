@@ -157,7 +157,12 @@ export interface FundInfo {
   firstDate?: string;
   returns?: FundReturns;
   vol12m?: number;
+  /** Fundo distribuído pela XP (lista exportada do Hub da XP). */
+  xp?: FundXp;
 }
+
+/** Dados que a XP mostra do fundo: nome na XP, nota de risco (0 a 100), aplicação mínima e prazos do resgate. */
+export interface FundXp { name: string; risk?: number; minInvestment?: number; quotation?: string; settlement?: string }
 
 /** Rentabilidade acumulada em %; vazio quando o fundo não tem histórico suficiente. */
 export interface FundReturns { month?: number; year?: number; m12?: number; m24?: number }

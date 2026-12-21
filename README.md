@@ -83,6 +83,18 @@ Para ligar:
 2. Em **Actions → Fundos da CVM → Run workflow**, marque **Carga completa** e rode uma vez (cotas desde 2021, uns 20 minutos). Depois ela roda sozinha todo dia.
 3. Na Vercel, crie a variável `DATABASE_URL` com a conexão do **Transaction pooler** (porta 6543) e publique de novo.
 
+### Fundos disponíveis na XP
+
+Os fundos que a XP distribui ganham o selo **XP**, o filtro "Disponíveis na XP" e os dados da XP (risco de 0 a 100, aplicação mínima, cotização e liquidação do resgate). Eles entram mesmo sem cota diária na CVM (FIIs, FIDCs, FIPs e Fiagros), só com cadastro.
+
+A lista vem da planilha exportada do Hub da XP e fica em `backend/data/xp-funds.json`. Para atualizar (uma vez por mês costuma bastar):
+
+```
+npm run funds:xp -w backend -- "C:\caminho\lista-de-fundos.xlsx"
+```
+
+Depois publique o arquivo; a importação diária seguinte grava os dados no banco. A conversão guarda só nome, CNPJ, risco, aplicação mínima e prazos de resgate: a coluna **ROA** (receita do assessor) e a rentabilidade da planilha ficam de fora, e um teste garante isso.
+
 Para testar sem Supabase: `PGLITE_DIR=.cache/pglite npm run funds:import -w backend` e depois `PGLITE_DIR=.cache/pglite npm run dev:api` (dentro de `backend`), que usam um Postgres local em arquivo.
 
 ## Animações

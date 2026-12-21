@@ -8,6 +8,7 @@
     "build": "tsc -p .",
     "typecheck": "tsc -p tsconfig.jobs.json",
     "funds:import": "tsx jobs/cvm-funds.ts",
+    "funds:xp": "tsx jobs/xp-funds.ts",
     "start": "node dist/server.js",
     "test": "node --import tsx --test test/*.test.ts"
   },
@@ -25,6 +26,7 @@
     "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
+    "read-excel-file": "5.8.8",
     "tsx": "^4.23.15",
     "typescript": "^5.6.3"
   },

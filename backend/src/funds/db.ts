@@ -58,11 +58,15 @@ export async function pglite(dir?: string): Promise<Db> {
 }
 
 /** Cria as tabelas se ainda não existirem (mesma migração do Supabase). */
+const migration = (name: string) => readFileSync(fileURLToPath(new URL(`../../../supabase/migrations/${name}`, import.meta.url)), 'utf8');
+
+/** Cria as tabelas dos fundos (003) e aplica a 004 (XP e fundos sem cota diária), se ainda faltarem. */
 export async function ensureSchema(db: Db) {
-  const { rows } = await db.query<{ t: string | null }>(`select to_regclass('public.funds')::text as t`);
-  if (rows[0]?.t) return;
-  const file = fileURLToPath(new URL('../../../supabase/migrations/003_funds.sql', import.meta.url));
-  let sql = readFileSync(file, 'utf8');
+  const { rows: [col] } = await db.query<{ t: string | null; xp: boolean }>(
+    `select to_regclass('public.funds')::text as t, exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'funds' and column_name = 'xp_name') as xp`);
+  if (col?.t && col.xp) return;
+  if (col?.t) { await db.script(migration('004_funds_xp.sql')); return; }
+  let sql = migration('003_funds.sql') + '\n' + migration('004_funds_xp.sql');
   // fora do Supabase não existem os papéis da API pública
   const { rows: roles } = await db.query<{ n: number }>(`select count(*)::int as n from pg_roles where rolname in ('anon','authenticated')`);
   if (roles[0]?.n !== 2) sql = sql.replace(/^revoke .*$/m, '');

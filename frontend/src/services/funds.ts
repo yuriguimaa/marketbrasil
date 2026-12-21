@@ -59,10 +59,10 @@ export function fundReturns(symbol: string): FundReturns {
   return r;
 }
 
-export type FundSortKey = 'name' | 'risk' | 'adminFee' | 'perfFee' | 'minInvestment' | 'redemptionDays' | 'netWorth' | 'holders' | keyof FundReturns;
+export type FundSortKey = 'name' | 'risk' | 'xpRisk' | 'adminFee' | 'perfFee' | 'minInvestment' | 'redemptionDays' | 'netWorth' | 'holders' | keyof FundReturns;
 export interface FundSort { key: FundSortKey; dir: 1 | -1 }
 /** risk só existe nos fundos de exemplo; audience, só nos da CVM. */
-export interface FundFilters { q: string; category: FundCategory | ''; risk: string; liquidity: string; audience?: FundAudience | '' }
+export interface FundFilters { q: string; category: FundCategory | ''; risk: string; liquidity: string; audience?: FundAudience | ''; xp?: boolean }
 export interface FundRow { f: FundInfo; r: FundReturns }
 
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -75,6 +75,7 @@ export function queryFunds({ q, category, risk, liquidity }: FundFilters, sort: 
   const value = ({ f, r }: FundRow) => {
     switch (sort.key) {
       case 'month': case 'year': case 'm12': case 'm24': return r[sort.key];
+      case 'xpRisk': return f.xp?.risk;
       default: return f[sort.key];
     }
   };
@@ -100,17 +101,18 @@ const opt = <T>(v: T | null | undefined) => (v == null ? undefined : v);
 
 export function fromDTO(d: FundDTO): FundInfo {
   return {
-    symbol: d.id, name: d.name, legalName: d.legalName, cnpj: d.cnpj, live: true,
+    symbol: d.id, name: d.xp?.name || d.name, legalName: d.legalName, cnpj: d.cnpj, live: true,
     category: CATEGORIES.includes(d.category as FundCategory) ? d.category as FundCategory : 'outros',
     cvm: d.cvmClass ?? d.kind, anbima: opt(d.anbima), benchmark: opt(d.benchmark), manager: opt(d.manager), administrator: opt(d.administrator),
     audience: AUDIENCES.includes(d.audience as FundAudience) ? d.audience as FundAudience : undefined, open: opt(d.open),
     adminFee: opt(d.adminFee), perfFee: opt(d.perfFee), minInvestment: opt(d.minInvestment), redemptionDays: opt(d.redemptionDays),
-    netWorth: opt(d.netWorth), holders: opt(d.holders), quota: d.quota, prevQuota: opt(d.prevQuota), quotaDate: d.lastDate,
+    netWorth: opt(d.netWorth), holders: opt(d.holders), quota: opt(d.quota), prevQuota: opt(d.prevQuota), quotaDate: opt(d.lastDate),
     firstDate: opt(d.firstDate), returns: d.returns, vol12m: opt(d.vol12m),
+    xp: d.xp ? { name: d.xp.name, risk: opt(d.xp.risk), minInvestment: opt(d.xp.minInvestment), quotation: opt(d.xp.quotation), settlement: opt(d.xp.settlement) } : undefined,
   };
 }
 
-export interface FundPage { rows: FundRow[]; total: number; counts: Partial<Record<FundCategory, number>>; updatedAt?: string; source: DataSource }
+export interface FundPage { rows: FundRow[]; total: number; counts: Partial<Record<FundCategory, number>>; updatedAt?: string; xpTotal?: number; source: DataSource }
 export const FUND_PAGE = 50;
 
 /**
@@ -129,11 +131,12 @@ export async function searchFunds(filters: FundFilters, sort: FundSort, offset =
   if (filters.category) p.set('category', filters.category);
   if (filters.audience) p.set('audience', filters.audience);
   if (filters.liquidity) p.set('maxRedemption', filters.liquidity);
+  if (filters.xp) p.set('xp', '1');
   const res = await api.funds(p);
   if (!res) throw new Error('Não foi possível carregar os fundos agora.');
   const infos = res.rows.map(fromDTO);
   registerFunds(infos);
-  return { rows: infos.map((f) => ({ f, r: f.returns ?? {} })), total: res.total, counts: res.counts, updatedAt: res.updatedAt ?? undefined, source: 'live' };
+  return { rows: infos.map((f) => ({ f, r: f.returns ?? {} })), total: res.total, counts: res.counts, updatedAt: res.updatedAt ?? undefined, xpTotal: res.xpTotal, source: 'live' };
 }
 
 const missing = new Set<string>();

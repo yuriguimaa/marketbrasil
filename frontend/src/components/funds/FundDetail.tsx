@@ -12,7 +12,7 @@ import { Icon } from '../Icon';
 import { LineChart } from '../InvestCharts';
 import { PortfolioNewsRow } from '../PortfolioNews';
 import { Logo, Panel, Seg, StarButton } from '../ui';
-import { perfFeeText, redemptionText, RiskMeter } from './FundTable';
+import { perfFeeText, redemptionText, RiskMeter, XpRisk, xpRiskBand, XpTag } from './FundTable';
 
 type P = '6M' | '1A' | '2A' | '5A';
 
@@ -29,8 +29,11 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
   const [period, setPeriod] = useState<P>('1A');
   const [curves, setCurves] = useState<{ fund: Point[]; cdi: Point[] } | null>(null);
   const [news, setNews] = useState<PortfolioNewsItem[]>([]);
+  /** FII, FIDC, FIP e Fiagro não entram no informe diário da CVM: só cadastro (e dados da XP). */
+  const noQuota = !!f.live && f.quota == null;
 
   useEffect(() => {
+    if (noQuota) return;
     let alive = true;
     const src = periodSource(period);
     Promise.all([loadHistory(a.symbol, src.load), loadHistory('CDI', src.load)]).then(([h, c]) => {
@@ -39,7 +42,7 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
       setCurves({ fund, cdi });
     }, () => { if (alive) setCurves({ fund: [], cdi: [] }); });
     return () => { alive = false; };
-  }, [a, period]);
+  }, [a, period, noQuota]);
 
   useEffect(() => {
     let alive = true;
@@ -59,12 +62,12 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
       <div className="asset-head">
         <Logo a={a} />
         <div className="fund-head">
-          <h1>{f.name} <span className="tag">{a.sector}</span><StarButton symbol={a.symbol} /></h1>
+          <h1>{f.name}{f.xp && <XpTag />} <span className="tag">{a.sector}</span><StarButton symbol={a.symbol} /></h1>
           <div className="muted" style={{ fontSize: 12.5 }}>{f.legalName} · CNPJ <span className="num">{f.cnpj}</span></div>
         </div>
         <div className="fund-quote">
           <div className="px num">{q ? `R$ ${price(q.price, a)}` : '—'}</div>
-          <div className={'chgline num ' + dirClass(q?.change)}>{pct(q?.changePct)} <span className="dim" style={{ fontWeight: 400 }}>{f.quotaDate ? 'na cota de ' + f.quotaDate.split('-').reverse().join('/') : 'na última cota'}</span></div>
+          <div className={'chgline num ' + dirClass(q?.change)}>{pct(q?.changePct)} <span className="dim" style={{ fontWeight: 400 }}>{noQuota ? 'sem cota diária na CVM' : f.quotaDate ? 'na cota de ' + f.quotaDate.split('-').reverse().join('/') : 'na última cota'}</span></div>
         </div>
       </div>
       <div className="fund-actions">
@@ -80,8 +83,9 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
       </div>
 
       <div className="grid g-main">
-        <Panel title="Rentabilidade contra o CDI" right={<Seg<P> value={period} options={f.live ? ['6M', '1A', '2A', '5A'] : ['6M', '1A', '2A']} onChange={setPeriod} />}>
-          {!curves ? <div className="empty" role="status">Carregando…</div> : curves.fund.length > 1 ? (
+        <Panel title="Rentabilidade contra o CDI" right={noQuota ? undefined : <Seg<P> value={period} options={f.live ? ['6M', '1A', '2A', '5A'] : ['6M', '1A', '2A']} onChange={setPeriod} />}>
+          {noQuota ? <div className="empty">Este fundo não informa cota diária à CVM: FIIs, FIDCs, FIPs e Fiagros prestam contas por relatórios mensais ou trimestrais. Por isso não há gráfico nem rentabilidade aqui.</div>
+            : !curves ? <div className="empty" role="status">Carregando…</div> : curves.fund.length > 1 ? (
             <LineChart height={280} ticks={4} xLabel={day} yFmt={(v) => pct(v, 1, false)}
               series={[
                 { name: f.name, color: 'var(--accent)', values: curves.fund.map((p) => p.v) },
@@ -89,8 +93,15 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
               ]} />
           ) : <div className="empty">Histórico indisponível.</div>}
         </Panel>
-        <Panel title="Características" foot={f.live ? 'Fonte: dados abertos da CVM (cadastro, extrato e informe diário). Campos com — não foram informados pelo fundo.' : undefined}>
+        <Panel title="Características" foot={f.live ? `Fonte: dados abertos da CVM (cadastro, extrato e informe diário)${f.xp ? ' e lista de fundos da XP (risco, aplicação mínima e prazos de resgate)' : ''}. Campos com — não foram informados.` : undefined}>
           <dl className="fund-facts one">
+            {f.xp && <>
+              <div><dt>Disponível na XP</dt><dd>{f.xp.name}</dd></div>
+              <div><dt>Risco XP</dt><dd>{f.xp.risk != null ? <><XpRisk risk={f.xp.risk} /> <span className="dim">de 100 · {xpRiskBand(f.xp.risk).toLowerCase()}</span></> : '—'}</dd></div>
+              <div><dt>Aplicação mínima na XP</dt><dd className="num">{money(f.xp.minInvestment)}</dd></div>
+              <div><dt>Cotização do resgate</dt><dd>{f.xp.quotation ?? '—'}</dd></div>
+              <div><dt>Liquidação do resgate</dt><dd>{f.xp.settlement ?? '—'}</dd></div>
+            </>}
             <div><dt>Classificação ANBIMA</dt><dd>{f.anbima ?? '—'}</dd></div>
             <div><dt>Classe CVM</dt><dd>{f.cvm}</dd></div>
             {f.risk ? <div><dt>Risco</dt><dd><RiskMeter risk={f.risk} /></dd></div> : <div><dt>Público-alvo</dt><dd>{f.audience ? AUDIENCE_LABEL[f.audience] : '—'}</dd></div>}
@@ -100,9 +111,9 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
             {f.live && f.open != null && <div><dt>Condomínio</dt><dd>{f.open ? 'Aberto (aplicação e resgate a qualquer tempo)' : 'Fechado'}</dd></div>}
             <div><dt>Taxa de administração</dt><dd className="num">{f.adminFee == null ? '—' : pct(f.adminFee, 2, false) + ' a.a.'}</dd></div>
             <div><dt>Taxa de performance</dt><dd className="num">{perfFeeText(f)}</dd></div>
-            <div><dt>Aplicação mínima</dt><dd className="num">{money(f.minInvestment)}</dd></div>
-            <div><dt>Prazo de resgate</dt><dd className="num">{redemptionText(f)}</dd></div>
-            {f.live && <div><dt>Volatilidade (12 meses)</dt><dd className="num">{pct(f.vol12m, 2, false)}</dd></div>}
+            {!f.xp && <div><dt>Aplicação mínima</dt><dd className="num">{money(f.minInvestment)}</dd></div>}
+            {!f.xp && <div><dt>Prazo de resgate</dt><dd className="num">{redemptionText(f)}</dd></div>}
+            {f.live && !noQuota && <div><dt>Volatilidade (12 meses)</dt><dd className="num">{pct(f.vol12m, 2, false)}</dd></div>}
           </dl>
         </Panel>
       </div>
