@@ -30,7 +30,7 @@ export function AssetSelectorBar({ assets, benchmarks, period, onAdd, onRemove, 
             </span>
           ))}
           {left > 0
-            ? <div className="cmp-picker"><AssetPicker allFunds exclude={taken} placeholder={assets.length ? `Adicionar ativo (${left} ${left === 1 ? 'vaga' : 'vagas'})` : 'Buscar ativo: PETR4, Apple, Bitcoin…'} onPick={(a) => onAdd(a.symbol)} /></div>
+            ? <div className="cmp-picker"><AssetPicker allFunds exclude={taken} placeholder={assets.length ? `Adicionar ativo (${left} ${left === 1 ? 'vaga' : 'vagas'})` : 'Buscar ativo ou fundo: PETR4, Apple, Quarter…'} onPick={(a) => onAdd(a.symbol)} /></div>
             : <span className="dim" style={{ fontSize: 12 }}>Limite de {MAX_ASSETS} ativos. Remova um para trocar.</span>}
         </div>
       </div>

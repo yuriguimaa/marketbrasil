@@ -2,7 +2,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { stopSmoothScroll, useTransitionNavigate, useViewTransitionLinks } from '../lib/motion';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ErrorBoundary } from './ErrorBoundary';
-import { ALL_ASSETS, CLASS_LABEL } from '../data/universe';
+import { ALL_ASSETS, CLASS_LABEL, getAsset } from '../data/universe';
+import { getFund, isFundId } from '../data/funds';
+import { findFunds } from '../services/funds';
+import { XpTag } from './funds/FundTable';
+import type { Asset } from '../types';
 import { clockIn, marketSession } from '../lib/marketHours';
 import { useMarket } from '../services/marketData';
 import { BullLogo, Icon } from './Icon';
@@ -86,7 +90,7 @@ function Search() {
   const nav = useTransitionNavigate();
   const quotes = useMarket((s) => s.quotes);
 
-  const results = useMemo(() => {
+  const local = useMemo(() => {
     const t = q.trim().toUpperCase();
     if (!t) return [];
     const tl = t.toLowerCase();
@@ -94,6 +98,18 @@ function Search() {
       .map((a) => ({ a, score: a.symbol === t ? 0 : a.symbol.startsWith(t) ? 1 : a.symbol.includes(t) ? 2 : a.name.toLowerCase().includes(tl) ? 3 : 9 }))
       .filter((x) => x.score < 9).sort((x, y) => x.score - y.score).slice(0, 10).map((x) => x.a);
   }, [q]);
+  // fundos da CVM e da XP: milhares, vêm do backend enquanto a pessoa digita
+  const [funds, setFunds] = useState<Asset[]>([]);
+  useEffect(() => {
+    setFunds([]);
+    if (q.trim().length < 3) return;
+    let alive = true;
+    const t = setTimeout(() => {
+      findFunds(q, 8, { withoutQuota: true }).then((xs) => { if (alive) setFunds(xs.map((f) => getAsset(f.symbol)).filter((a): a is Asset => !!a)); }, () => {});
+    }, 300);
+    return () => { alive = false; clearTimeout(t); };
+  }, [q]);
+  const results = useMemo(() => [...local.slice(0, funds.length ? 6 : 10), ...funds].slice(0, 14), [local, funds]);
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -109,7 +125,7 @@ function Search() {
   return (
     <div className="search">
       <span className="ico"><Icon name="search" size={15} /></span>
-      <input ref={ref} value={q} placeholder="Buscar ticker ou nome (PETR4, Apple, Bitcoin…)" aria-label="Buscar ativo"
+      <input ref={ref} value={q} placeholder="Buscar ticker, nome ou fundo (PETR4, Apple, Bitcoin…)" aria-label="Buscar ativo"
         onChange={(e) => { setQ(e.target.value); setSel(0); setOpen(true); }}
         onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={(e) => {
@@ -123,9 +139,9 @@ function Search() {
         <div className="search-results" role="listbox">
           {results.map((a, i) => (
             <button key={a.symbol} className={i === sel ? 'sel' : ''} onMouseDown={() => go(a.symbol)} onMouseEnter={() => setSel(i)}>
-              <b>{a.symbol}</b>
-              <span className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name} <span className="dim">· {CLASS_LABEL[a.cls]}</span></span>
-              <span className="num">{price(quotes[a.symbol]?.price, a)}</span>
+              <b>{isFundId(a.symbol) ? <>Fundo{getFund(a.symbol)?.xp && <XpTag />}</> : a.symbol}</b>
+              <span className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name} <span className="dim">· {isFundId(a.symbol) && getFund(a.symbol)?.live && getFund(a.symbol)?.quota == null ? 'sem cota diária' : CLASS_LABEL[a.cls]}</span></span>
+              <span className="num">{isFundId(a.symbol) && getFund(a.symbol)?.quota == null ? '—' : price(quotes[a.symbol]?.price, a)}</span>
               <span style={{ display: 'flex', gap: 6 }}><Change v={quotes[a.symbol]?.changePct} /><MarketTag a={a} /></span>
             </button>
           ))}
