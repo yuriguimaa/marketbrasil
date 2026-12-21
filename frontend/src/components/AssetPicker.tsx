@@ -6,11 +6,9 @@ import { findFunds } from '../services/funds';
 import type { Asset } from '../types';
 import { MarketTag } from './ui';
 
-/** Campo de busca para escolher um ativo (usado em comparação, watchlist e carteira). */
-export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ativo…', filter, autoFocus, allFunds }: {
+/** Campo de busca para escolher um ativo (usado na watchlist e na carteira). */
+export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ativo…', filter, autoFocus }: {
   onPick: (a: Asset) => void; exclude?: string[]; placeholder?: string; filter?: (a: Asset) => boolean; autoFocus?: boolean;
-  /** inclui os fundos sem cota diária (FII, FIDC, FIP, Fiagro): o comparador mostra todos os fundos do site */
-  allFunds?: boolean;
 }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -22,7 +20,7 @@ export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ati
     if (q.trim().length < 3) return;
     let alive = true;
     const t = setTimeout(() => {
-      findFunds(q, 8, { withoutQuota: allFunds }).then((xs) => { if (alive) setFunds(xs.map((f) => getAsset(f.symbol)!).filter((a) => a && !exclude.includes(a.symbol) && (!filter || filter(a)))); }, () => {});
+      findFunds(q).then((xs) => { if (alive) setFunds(xs.map((f) => getAsset(f.symbol)!).filter((a) => a && !exclude.includes(a.symbol) && (!filter || filter(a)))); }, () => {});
     }, 300);
     return () => { alive = false; clearTimeout(t); };
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -50,7 +48,7 @@ export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ati
           {res.map((a, i) => (
             <button key={a.symbol} type="button" className={i === sel ? 'sel' : ''} style={{ gridTemplateColumns: '72px 1fr auto' }} onMouseDown={() => pick(a)}>
               <b>{isFundId(a.symbol) ? <>Fundo{getFund(a.symbol)?.xp && <XpTag />}</> : a.symbol}</b>
-              <span className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name} <span className="dim">· {isFundId(a.symbol) && getFund(a.symbol)?.live && getFund(a.symbol)?.quota == null ? 'sem cota diária' : CLASS_LABEL[a.cls]}</span></span>
+              <span className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name} <span className="dim">· {CLASS_LABEL[a.cls]}</span></span>
               <MarketTag a={a} />
             </button>
           ))}

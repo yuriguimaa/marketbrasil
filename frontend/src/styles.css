@@ -437,6 +437,8 @@ body::before {
 /* Realce local na superfície sob o mouse (painéis, gráficos, tabelas, cards, menu…) */
 .panel, .mcard, .stat-strip, .notice, .modal, .search-results, .sidebar { position: relative; isolation: isolate; }
 .sidebar { position: fixed; }
+/* no topo e no comparador a lista flutua sobre a página, sem empurrar o conteúdo */
+.topbar .search-results, .cmp-bar .search-results { position: absolute; }
 .panel::after, .mcard::after, .stat-strip::after, .notice::after, .modal::after, .search-results::after, .sidebar::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
   background: radial-gradient(380px circle at var(--lx, 50%) var(--ly, 50%), rgba(120, 165, 255, 0.10), transparent 55%);
@@ -703,7 +705,7 @@ main:focus { outline: none; }
 }
 
 /* ---------- Comparador de Ativos ---------- */
-.cmp-bar { margin-bottom: 12px; }
+.cmp-bar { margin-bottom: 12px; z-index: 5; }
 .cmp-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; flex-wrap: wrap; }
 .cmp-row + .cmp-row { border-top: 1px solid var(--border-soft); }
 .cmp-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); font-weight: 600; width: 84px; flex: none; }
@@ -711,7 +713,18 @@ main:focus { outline: none; }
 .cmp-chip { height: 28px; padding: 0 4px 0 9px; font-size: 12px; }
 .cmp-chip .icon-btn { width: 20px; height: 20px; }
 .cmp-picker { width: 260px; max-width: 100%; }
-.cmp-picker .input { height: 28px; }
+.cmp-picker .input { height: 28px; padding: 0 10px; }
+/* presa à linha dos ativos (não ao campo), para nunca passar da borda da tela */
+.cmp-bar .cmp-chips { position: relative; }
+.cmp-picker .cmp-search { position: static; flex: none; max-width: none; width: 100%; }
+.cmp-pick { top: calc(100% + 6px); right: auto; width: min(560px, 100%); max-height: none; overflow: hidden; padding: 0; z-index: 70; }
+.cmp-pick-head { padding: 8px; border-bottom: 1px solid var(--border-soft); overflow-x: auto; }
+.cmp-pick-head .seg button { display: inline-block; width: auto; padding: 4px 10px; border-radius: 5px; white-space: nowrap; box-shadow: none; }
+.cmp-pick-list { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.cmp-pick-list > button { grid-template-columns: 72px 1fr auto; font-size: 12.5px; }
+.cmp-pick-name { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-pick-sec { padding: 8px 10px 4px; font-size: 11px; font-weight: 600; color: var(--text-3); }
+.cmp-pick-msg { padding: 14px 10px; font-size: 12.5px; color: var(--text-2); }
 .cmp-period { margin-left: auto; }
 .cmp-dot { width: 8px !important; height: 8px !important; border-radius: 50% !important; display: inline-block; flex: none; }
 .cmp-dash, .cmp-line { width: 14px; height: 2px; display: inline-block; flex: none; border-radius: 1px; }

@@ -1,7 +1,7 @@
-import { AssetPicker } from '../AssetPicker';
 import { Icon } from '../Icon';
 import { Seg } from '../ui';
 import { COMPARE_PERIODS, type ComparePeriod } from '../../lib/compareMetrics';
+import { ComparePicker } from './ComparePicker';
 import { BENCHMARKS, itemLabel, MAX_ASSETS, type CompareItem } from './model';
 
 interface Props {
@@ -30,7 +30,7 @@ export function AssetSelectorBar({ assets, benchmarks, period, onAdd, onRemove, 
             </span>
           ))}
           {left > 0
-            ? <div className="cmp-picker"><AssetPicker allFunds exclude={taken} placeholder={assets.length ? `Adicionar ativo (${left} ${left === 1 ? 'vaga' : 'vagas'})` : 'Buscar ativo ou fundo: PETR4, Apple, Quarter…'} onPick={(a) => onAdd(a.symbol)} /></div>
+            ? <div className="cmp-picker"><ComparePicker exclude={taken} placeholder={assets.length ? `Adicionar outro (${left} ${left === 1 ? 'vaga' : 'vagas'})` : 'Escolher fundo, ação, cripto…'} onPick={onAdd} /></div>
             : <span className="dim" style={{ fontSize: 12 }}>Limite de {MAX_ASSETS} ativos. Remova um para trocar.</span>}
         </div>
       </div>

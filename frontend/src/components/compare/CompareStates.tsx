@@ -25,7 +25,7 @@ export function CompareEmpty({ onPreset, available }: { onPreset: (symbols: stri
     <div className="cmp-empty">
       <span className="cmp-empty-ico"><Icon name="compare" size={22} /></span>
       <h2>Monte sua primeira comparação</h2>
-      <p>Escolha até 5 ativos na busca acima para ver rentabilidade, risco e indicadores lado a lado, contra o CDI, o Ibovespa e a inflação.</p>
+      <p>Clique no campo Ativos e escolha até 5 fundos, ações ou criptos para ver rentabilidade, risco e indicadores lado a lado, contra o CDI, o Ibovespa e a inflação.</p>
       <div className="cmp-presets">
         {PRESETS.map(([label, syms]) => {
           const list = syms.filter(available);
