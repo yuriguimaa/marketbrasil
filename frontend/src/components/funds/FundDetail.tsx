@@ -72,7 +72,7 @@ export function FundDetail({ a, f }: { a: Asset; f: FundInfo }) {
       </div>
       <div className="fund-actions">
         <Link className="btn primary" to={'/carteira?add=' + a.symbol}><Icon name="plus" size={14} />Adicionar à carteira</Link>
-        <Link className="btn" to={'/comparador?ativos=' + a.symbol}><Icon name="compare" size={14} />Comparar</Link>
+        {!noQuota && <Link className="btn" to={'/comparador?ativos=' + a.symbol}><Icon name="compare" size={14} />Comparar</Link>}
       </div>
       {!f.live && <div className="notice"><b>Fundo de exemplo</b><span>Fundo, CNPJ e números fictícios, até uma fonte oficial ser conectada.</span></div>}
 

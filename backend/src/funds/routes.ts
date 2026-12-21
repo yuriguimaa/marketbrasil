@@ -1,6 +1,6 @@
 /**
  * API dos fundos de investimento (dados da CVM importados por jobs/cvm-funds.ts).
- *   GET /api/funds                   lista com busca, filtros (xp=1: só fundos da XP), ordem e paginação
+ *   GET /api/funds                   lista com busca, filtros (xp=1: só fundos da XP; quota=1: só com cota diária), ordem e paginação
  *   GET /api/funds/lookup?ids=…      dados de alguns fundos (comparador, carteira, watchlist)
  *   GET /api/funds/:id/history       cotas diárias
  * Os dados mudam uma vez por dia: a CDN guarda as respostas por uma hora.
@@ -52,7 +52,7 @@ function toDTO(r: any): FundDTO {
 
 const cacheable = (reply: FastifyReply) => reply.header('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
 
-interface ListQuery { q?: string; category?: string; audience?: string; open?: string; maxRedemption?: number; xp?: string; sort: string; dir: number; offset: number; limit: number }
+interface ListQuery { q?: string; category?: string; audience?: string; open?: string; maxRedemption?: number; xp?: string; quota?: string; sort: string; dir: number; offset: number; limit: number }
 
 export async function fundRoutes(api: FastifyInstance, limited: object) {
   const unavailable = (reply: FastifyReply) => reply.code(503).send({ error: 'fundos indisponíveis: banco não configurado' });
@@ -69,6 +69,7 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
           open: { type: 'string', enum: ['1', ''] },
           maxRedemption: { type: 'integer', minimum: 0, maximum: 3650 },
           xp: { type: 'string', enum: ['1', ''] },
+          quota: { type: 'string', enum: ['1', ''] },
           sort: { type: 'string', enum: Object.keys(SORTS), default: 'netWorth' },
           dir: { type: 'integer', enum: [1, -1], default: -1 },
           offset: { type: 'integer', minimum: 0, maximum: 100_000, default: 0 },
@@ -79,7 +80,7 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
   }, async (req, reply) => {
     const db = await getDb();
     if (!db) return unavailable(reply);
-    const { q, category, audience, open, maxRedemption, xp, sort, dir, offset, limit } = req.query;
+    const { q, category, audience, open, maxRedemption, xp, quota, sort, dir, offset, limit } = req.query;
     const where: string[] = [];
     const params: unknown[] = [];
     const p = (v: unknown) => { params.push(v); return '$' + params.length; };
@@ -95,6 +96,8 @@ export async function fundRoutes(api: FastifyInstance, limited: object) {
     if (open === '1') where.push('open is true');
     if (maxRedemption != null) where.push(`redemption_days <= ${p(maxRedemption)}`);
     if (xp === '1') where.push('xp_name is not null');
+    // só fundos com cota diária (comparador, carteira e watchlist precisam do histórico)
+    if (quota === '1') where.push('last_quota is not null');
     const order = `${SORTS[sort]} ${dir === 1 ? 'asc' : 'desc'} nulls last, net_worth desc nulls last, id`;
     const sql = `select ${COLUMNS}, count(*) over()::int as total from public.funds
       ${where.length ? 'where ' + where.join(' and ') : ''} order by ${order} limit ${p(limit)} offset ${p(offset)}`;

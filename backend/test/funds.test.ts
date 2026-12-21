@@ -160,6 +160,8 @@ test('fundos da XP entram mesmo sem cota diária e a API filtra por eles', async
     assert.equal(fii.quota, null); // FII exclusivo, sem informe diário: entra pela lista da XP
     assert.equal(fii.category, 'fii');
     assert.equal((await app.inject('/api/funds?q=subclasse')).json().total, 1); // busca também pelo nome na XP
+    // comparador e busca de ativos: só fundos com cota diária
+    assert.deepEqual((await app.inject('/api/funds?quota=1&sort=name&dir=1')).json().rows.map((r: any) => r.id), ['11111111000111', '57070106000189']);
     assert.equal((await app.inject('/api/funds/44444444000144/history')).statusCode, 404);
   } finally {
     setDb(db);

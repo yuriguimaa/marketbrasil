@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ALL_ASSETS, CLASS_LABEL, getAsset } from '../data/universe';
-import { isFundId } from '../data/funds';
+import { getFund, isFundId } from '../data/funds';
+import { XpTag } from './funds/FundTable';
 import { findFunds } from '../services/funds';
 import type { Asset } from '../types';
 import { MarketTag } from './ui';
@@ -29,7 +30,7 @@ export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ati
     return ALL_ASSETS.filter((a) => !exclude.includes(a.symbol) && (!filter || filter(a)) && (a.symbol.toLowerCase().includes(t) || a.name.toLowerCase().includes(t)))
       .sort((a, b) => Number(!a.symbol.toLowerCase().startsWith(t)) - Number(!b.symbol.toLowerCase().startsWith(t))).slice(0, 8);
   }, [q, exclude, filter]);
-  const res = useMemo(() => [...local, ...funds].slice(0, 12), [local, funds]);
+  const res = useMemo(() => [...local.slice(0, funds.length ? 6 : 8), ...funds].slice(0, 14), [local, funds]);
   const pick = (a: Asset) => { onPick(a); setQ(''); setOpen(false); };
   return (
     <div className="search" style={{ maxWidth: 300, flex: 'none', width: '100%' }}>
@@ -45,8 +46,8 @@ export function AssetPicker({ onPick, exclude = [], placeholder = 'Adicionar ati
       {open && res.length > 0 && (
         <div className="search-results" style={{ top: 34, zIndex: 70 }}>
           {res.map((a, i) => (
-            <button key={a.symbol} type="button" className={i === sel ? 'sel' : ''} style={{ gridTemplateColumns: '64px 1fr auto' }} onMouseDown={() => pick(a)}>
-              <b>{isFundId(a.symbol) ? 'Fundo' : a.symbol}</b>
+            <button key={a.symbol} type="button" className={i === sel ? 'sel' : ''} style={{ gridTemplateColumns: '72px 1fr auto' }} onMouseDown={() => pick(a)}>
+              <b>{isFundId(a.symbol) ? <>Fundo{getFund(a.symbol)?.xp && <XpTag />}</> : a.symbol}</b>
               <span className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.name} <span className="dim">· {CLASS_LABEL[a.cls]}</span></span>
               <MarketTag a={a} />
             </button>
