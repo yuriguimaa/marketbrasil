@@ -6,17 +6,19 @@ import { ALL_ASSETS, CLASS_LABEL } from '../data/universe';
 import { clockIn, marketSession } from '../lib/marketHours';
 import { useMarket } from '../services/marketData';
 import { BullLogo, Icon } from './Icon';
-import { Change, MarketTag } from './ui';
+import { Change, lastBolsaPath, MarketTag } from './ui';
 import { price } from '../lib/format';
 import { authEnabled, signOut, useAuth } from '../services/auth';
 import { useWelcome } from '../services/onboarding';
 import { WelcomeModal } from './WelcomeModal';
 
+const BOLSA = 'bolsa';
+
 const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
   { items: [['/', 'Visão Geral', 'overview']] },
   { group: 'Mercados', items: [
-    ['/brasil', 'Mercado Brasileiro', 'br', 'BR'],
-    ['/eua', 'Mercado Americano', 'us', 'US'],
+    // Brasil e EUA são uma página só (Bolsa de Valores), com seletor dentro: veja MarketSwitch.
+    [BOLSA, 'Bolsa de Valores', 'br', 'BR · US'],
     ['/cripto', 'Criptomoedas', 'crypto'],
     ['/etfs', 'ETFs', 'etf'],
     ['/fundos', 'Fundos de Investimento', 'fund'],
@@ -38,6 +40,8 @@ const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
 ];
 
 function Sidebar({ onNav }: { onNav: () => void }) {
+  const { pathname } = useLocation();
+  const inBolsa = pathname === '/brasil' || pathname === '/eua';
   return (
     <aside className="sidebar" aria-label="Navegação principal">
       <Link to="/" className="brand" onClick={onNav} aria-label="MarketBrasil — Visão Geral">
@@ -49,6 +53,11 @@ function Sidebar({ onNav }: { onNav: () => void }) {
           <div key={i}>
             {g.group && <div className="nav-group">{g.group}</div>}
             {g.items.map(([to, label, icon, flag]) => (
+              to === BOLSA ? (
+                <NavLink key={to} to={inBolsa ? pathname : lastBolsaPath()} onClick={onNav} title={label} className={inBolsa ? 'active' : ''} aria-current={inBolsa ? 'page' : undefined}>
+                  <Icon name={icon} /><span>{label}</span>{flag && <span className="flag">{flag}</span>}
+                </NavLink>
+              ) :
               <NavLink key={to} to={to} end={to === '/'} onClick={onNav} title={label}>
                 <Icon name={icon} /><span>{label}</span>{flag && <span className="flag">{flag}</span>}
               </NavLink>

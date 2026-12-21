@@ -2,7 +2,7 @@ import { usePageMeta } from '../lib/pageMeta';
 import { BR_BDRS, BR_ETFS, BR_FIIS, BR_FUTURES, BR_INDICES, BR_STOCKS } from '../data/universe';
 import { C } from '../components/AssetTable';
 import { MarketExplorer } from '../components/MarketExplorer';
-import { DemoNotice, UpdatedAt } from '../components/ui';
+import { DemoNotice, MarketSwitch, UpdatedAt } from '../components/ui';
 import { CardRow, DayMovers } from '../components/MarketWidgets';
 import { marketSession } from '../lib/marketHours';
 
@@ -13,15 +13,16 @@ const LIQ: [string, string, number, number][] = [
 ];
 
 export default function BrazilMarket() {
-  usePageMeta('Mercado Brasileiro', 'Ações, FIIs, ETFs, BDRs, índices e futuros da B3 com cotação, variação, volume, P/L, dividend yield e market cap.');
+  usePageMeta('Bolsa de Valores · Brasil', 'Ações, FIIs, ETFs, BDRs, índices e futuros da B3 com cotação, variação, volume, P/L, dividend yield e market cap.');
   const s = marketSession('BR', 'stock');
   const stockCols = [C.ticker(), C.sector(), C.price('Último (R$)'), C.change(), C.changeAbs(), C.volume('Volume (R$)'), C.high(), C.low(), C.pl(), C.dy(), C.mcap(), C.star()];
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>Mercado Brasileiro <span className="tag br">B3 · BRL</span></h1>
+          <h1>Bolsa de Valores <span className="tag br">B3 · BRL</span></h1>
           <div className="sub">Pregão {s.isOpen ? 'aberto' : 'fechado'} · 10h00–17h00 (Brasília) · <UpdatedAt /></div>
+          <div style={{ marginTop: 12 }}><MarketSwitch current="/brasil" /></div>
         </div>
       </div>
       <DemoNotice />

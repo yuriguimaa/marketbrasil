@@ -2,7 +2,7 @@ import { usePageMeta } from '../lib/pageMeta';
 import { US_ETFS, US_INDICES, US_REITS, US_STOCKS } from '../data/universe';
 import { C } from '../components/AssetTable';
 import { MarketExplorer } from '../components/MarketExplorer';
-import { DemoNotice, UpdatedAt } from '../components/ui';
+import { DemoNotice, MarketSwitch, UpdatedAt } from '../components/ui';
 import { CardRow, DayMovers } from '../components/MarketWidgets';
 import { marketSession } from '../lib/marketHours';
 
@@ -13,14 +13,15 @@ const LIQ: [string, string, number, number][] = [
 ];
 
 export default function USMarket() {
-  usePageMeta('Mercado Americano', 'Ações, ETFs, REITs e índices dos EUA (NYSE e Nasdaq) com preço em dólar, variação, volume, P/L e dividend yield.');
+  usePageMeta('Bolsa de Valores · EUA', 'Ações, ETFs, REITs e índices dos EUA (NYSE e Nasdaq) com preço em dólar, variação, volume, P/L e dividend yield.');
   const s = marketSession('US', 'stock');
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>Mercado Americano <span className="tag us">NYSE · NASDAQ · USD</span></h1>
+          <h1>Bolsa de Valores <span className="tag us">NYSE · NASDAQ · USD</span></h1>
           <div className="sub">Pregão {s.isOpen ? 'aberto' : 'fechado'} · 9h30–16h00 (Nova York) · <UpdatedAt /></div>
+          <div style={{ marginTop: 12 }}><MarketSwitch current="/eua" /></div>
         </div>
       </div>
       <DemoNotice />

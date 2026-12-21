@@ -190,6 +190,11 @@ kbd { font: 500 10.5px var(--font); color: var(--text-3); border: 1px solid var(
 .seg button { background: none; border: 0; padding: 4px 9px; border-radius: 5px; color: var(--text-2); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .seg button:hover { color: var(--text); }
 .seg button.active { background: var(--panel-2); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+.seg a { padding: 4px 9px; border-radius: 5px; color: var(--text-2); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.seg a:hover { color: var(--text); }
+.seg a.active { background: var(--panel-2); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+.market-switch a { padding: 6px 14px; font-size: 13px; }
+.market-switch .dim { font-size: 11px; margin-left: 4px; }
 
 /* ---------- Form controls ---------- */
 .btn { height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-weight: 500; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background .12s, border-color .12s; }

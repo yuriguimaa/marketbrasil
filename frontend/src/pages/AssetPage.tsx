@@ -62,7 +62,7 @@ export default function AssetPage() {
     <>
       <div style={{ marginBottom: 10 }}>
         <Link to={a.market === 'BR' ? '/brasil' : a.market === 'US' ? '/eua' : '/cripto'} className="link" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          <Icon name="back" size={14} />{a.market === 'BR' ? 'Mercado Brasileiro' : a.market === 'US' ? 'Mercado Americano' : 'Criptomoedas'}
+          <Icon name="back" size={14} />{a.market === 'BR' ? 'Bolsa de Valores · Brasil' : a.market === 'US' ? 'Bolsa de Valores · EUA' : 'Criptomoedas'}
         </Link>
       </div>
       <div className="asset-head">

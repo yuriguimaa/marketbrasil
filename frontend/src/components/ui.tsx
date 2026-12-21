@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ALL_ASSETS } from '../data/universe';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import type { Asset, DataSource, Quote } from '../types';
 import { dirClass, pct, price, signed, timeHM } from '../lib/format';
 import { loadHistory, useMarket } from '../services/marketData';
@@ -213,6 +213,23 @@ export function Seg<T extends string>({ value, options, onChange }: { value: T; 
         return <button key={v} className={v === value ? 'active' : ''} onClick={() => onChange(v)} role="tab" aria-selected={v === value}>{l}</button>;
       })}
     </div>
+  );
+}
+
+/** Último mercado de bolsa aberto (Brasil ou EUA), para o menu lateral voltar a ele. */
+const BOLSA_KEY = 'mb:bolsa';
+export function lastBolsaPath(): '/brasil' | '/eua' {
+  try { return localStorage.getItem(BOLSA_KEY) === '/eua' ? '/eua' : '/brasil'; } catch { return '/brasil'; }
+}
+
+/** Seletor dentro da página Bolsa de Valores: troca entre o mercado brasileiro e o americano. */
+export function MarketSwitch({ current }: { current: '/brasil' | '/eua' }) {
+  useEffect(() => { try { localStorage.setItem(BOLSA_KEY, current); } catch { /* navegação privada */ } }, [current]);
+  return (
+    <nav className="seg market-switch" aria-label="Escolha o mercado">
+      <NavLink to="/brasil" replace>Brasil <span className="dim">B3</span></NavLink>
+      <NavLink to="/eua" replace>Estados Unidos <span className="dim">NYSE · Nasdaq</span></NavLink>
+    </nav>
   );
 }
 
