@@ -178,6 +178,11 @@ function Welcome() {
 export function Layout() {
   const [navOpen, setNavOpen] = useState(false);
   const loc = useLocation();
+  // o link de "esqueci a senha" pode voltar para qualquer página (o Supabase manda para o endereço
+  // principal quando /entrar não está liberado): onde quer que caia, leva à troca de senha
+  const { recovery } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => { if (recovery && loc.pathname !== '/entrar') navigate('/entrar', { replace: true }); }, [recovery, loc.pathname, navigate]);
   useViewTransitionLinks();
   // antes da pintura: a nova tela já nasce no topo (e a captura da transição também)
   useLayoutEffect(() => { stopSmoothScroll(); window.scrollTo(0, 0); }, [loc.pathname]);

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { usePageMeta } from '../lib/pageMeta';
-import { authEnabled, authMessage, getClient, sendReset, signIn, signUp, updatePassword, useAuth } from '../services/auth';
+import { authEnabled, authMessage, getClient, sendReset, signIn, signOut, signUp, updatePassword, useAuth } from '../services/auth';
 import { Seg } from '../components/ui';
 
 type Mode = 'entrar' | 'criar' | 'esqueci';
@@ -38,6 +38,7 @@ export default function Login() {
           <label className="field">Nova senha<input className="input" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} minLength={8} required autoFocus /></label>
           {error && <div className="form-error" role="alert">{error}</div>}
           <button className="btn primary" disabled={busy}>{busy ? 'Salvando…' : 'Salvar nova senha'}</button>
+          <button type="button" className="link-btn" style={{ justifySelf: 'start' }} onClick={() => { void signOut().finally(() => nav('/', { replace: true })); }}>Cancelar e sair</button>
         </form>
       </div>
     );
