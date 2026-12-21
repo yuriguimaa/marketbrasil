@@ -1,47 +1,19 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '../lib/pageMeta';
-import { DemoNotice, Panel, Tabs } from '../components/ui';
-import { DayMovers } from '../components/MarketWidgets';
-import { BarList, LineChart } from '../components/InvestCharts';
-import { useMarket } from '../services/marketData';
-import { BR_BDRS, BR_ETFS, BR_FIIS, BR_STOCKS } from '../data/universe';
+import { Panel, Tabs } from '../components/ui';
+import { LineChart } from '../components/InvestCharts';
 import { money, num, pct } from '../lib/format';
-import {
-  compareFixedIncome, projectCompound, repoCrossover, simulateRepo,
-  type FixedTitle, type FlowEvent,
-} from '../lib/invest';
-import {
-  CURRENCIES_VS_USD, FGV_EXPOSURE, IPHONE_PRICES, MARKET_CAP_COMPANIES, MARKET_CAP_COUNTRIES, QUARTER,
-  REPO_FACTS, REPO_HOW, RESERVES, RETURNS_10Y_BRL, SAME_RATING,
-} from '../data/investments';
+import { projectCompound, type FlowEvent } from '../lib/invest';
+import { QUARTER } from '../data/investments';
 
-type TabId = 'calculadora' | 'caixinhas' | 'compromissada' | 'renda-fixa' | 'renda-variavel' | 'internacional' | 'quarter';
+type TabId = 'calculadora' | 'quarter';
 const TABS: [TabId, string][] = [
-  ['calculadora', 'Calculadora'], ['caixinhas', 'Caixinhas'], ['compromissada', 'Compromissada'], ['renda-fixa', 'Renda Fixa'],
-  ['renda-variavel', 'Renda Variável'], ['internacional', 'Internacional'], ['quarter', 'Quarter'],
+  ['calculadora', 'Calculadora'], ['quarter', 'Quarter'],
 ];
 
 const ACCENT = 'var(--accent)';
 const MUTED = 'var(--text-3)';
-const SOFT = 'var(--text-2)';
-
-/** Taxas do dia (BCB) para preencher as calculadoras; null enquanto não chegam. */
-function useLiveRates() {
-  const cdi = useMarket((s) => s.quotes.CDI?.price);
-  const selic = useMarket((s) => s.quotes.SELIC?.price);
-  return { cdi: cdi && isFinite(cdi) ? cdi : null, selic: selic && isFinite(selic) ? selic : null };
-}
-
-/** Preenche um campo com a taxa do dia uma única vez, sem atropelar o que o usuário digitou. */
-function usePrefill(live: number | null, set: (v: number) => void) {
-  const done = useRef(false);
-  useEffect(() => {
-    if (done.current || live == null) return;
-    done.current = true;
-    set(+live.toFixed(2));
-  }, [live, set]);
-}
 
 function NumField({ label, value, onChange, prefix, suffix, step = 1, min = 0, max, hint }: {
   label: string; value: number; onChange: (v: number) => void; prefix?: string; suffix?: string; step?: number; min?: number; max?: number; hint?: ReactNode;
@@ -165,286 +137,6 @@ function Calculator() {
   );
 }
 
-/* ---------------------------------------------------------------- Caixinhas */
-
-function Reserves() {
-  return (
-    <div className="stack">
-      <div className="inv-intro">
-        <span className="inv-eyebrow">Reservas de liquidez</span>
-        <h2>Caixinhas dos bancos digitais e poupança</h2>
-        <p className="muted">Rentabilidade, teto e regras dos principais produtos com liquidez diária.</p>
-      </div>
-      <div className="inv-reserves">
-        {RESERVES.map((r) => (
-          <article key={r.bank} className={'inv-reserve' + (r.top ? ' top' : '')}>
-            <header>
-              <span className="dim">{r.bank}</span>
-              {r.top && <span className="tag inv-tag-top">Maior taxa</span>}
-            </header>
-            <h3>{r.product}</h3>
-            <div className="inv-reserve-kv">
-              <div><span className="k">Rentabilidade</span><b>{r.yield}</b></div>
-              <div><span className="k">Valor máximo</span><b>{r.cap}</b></div>
-            </div>
-            <p className="muted">{r.rules}</p>
-          </article>
-        ))}
-      </div>
-      <Panel flush title={<div><h3>Quadro comparativo</h3><div className="dim" style={{ fontSize: 11 }}>Rentabilidade e elegibilidade lado a lado</div></div>}>
-        <div className="tbl-wrap">
-          <table className="t">
-            <thead><tr><th className="l">Instituição</th><th className="l">Produto</th><th className="l">Rentabilidade</th><th className="l">Teto</th><th className="l">Condições</th></tr></thead>
-            <tbody>
-              {RESERVES.map((r) => (
-                <tr key={r.bank}>
-                  <td className="l"><b>{r.bank}</b></td><td className="l">{r.product}</td><td className="l">{r.yield}</td><td className="l">{r.cap}</td>
-                  <td className="l inv-wrap muted">{r.rules}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-      <Note>Dados de referência de dezembro de 2026. Taxas e condições mudam a qualquer momento: confirme com a instituição antes de aplicar.</Note>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- Compromissada */
-
-function Repo({ live }: { live: ReturnType<typeof useLiveRates> }) {
-  const [amount, setAmount] = useState(1_000_000);
-  const [selic, setSelic] = useState(13.65);
-  const [days, setDays] = useState(15);
-  const [repoPct, setRepoPct] = useState(60);
-  const [cdbPct, setCdbPct] = useState(100);
-  const [accPct, setAccPct] = useState(10);
-  usePrefill(live.selic, setSelic);
-
-  const rows = useMemo(() => simulateRepo({ amount, selicPct: selic, days: Math.min(60, Math.max(1, days)), repoPctCdi: repoPct, cdbPctCdi: cdbPct, accountPctCdi: accPct }), [amount, selic, days, repoPct, cdbPct, accPct]);
-  const cross = repoCrossover(rows);
-  const last = rows[rows.length - 1];
-  const bestName = { repo: 'Compromissada', cdb: 'CDB', account: 'Conta' } as const;
-
-  return (
-    <div className="stack">
-      <div className="inv-intro">
-        <span className="inv-eyebrow">Renda fixa · XP Empresas</span>
-        <h2>Compromissada XP</h2>
-        <p className="muted">Gestão de caixa com liquidez diária, lastro em crédito privado e letras financeiras, e recompra garantida pela XP. No curtíssimo prazo costuma render mais que CDB ou conta remunerada.</p>
-      </div>
-      <div className="inv-facts">
-        {REPO_FACTS.map(([t, d]) => <div key={t}><b>{t}</b><span className="muted">{d}</span></div>)}
-      </div>
-      <Panel title={<h3>Como funciona</h3>}>
-        <ul className="inv-list">{REPO_HOW.map((x) => <li key={x}>{x}</li>)}</ul>
-      </Panel>
-      <div className="inv-split">
-        <Panel title="Simulador">
-          <div className="inv-form">
-            <NumField label="Valor aplicado" prefix="R$" value={amount} onChange={setAmount} step={10000} />
-            <NumField label="Selic" suffix="% a.a." value={selic} onChange={setSelic} step={0.25} hint={live.selic != null ? `Selic meta hoje: ${num(live.selic, 2)}%` : undefined} />
-            <NumField label="Dias úteis simulados" value={days} onChange={(v) => setDays(Math.min(60, Math.max(1, Math.round(v))))} min={1} max={60} />
-            <NumField label="Compromissada" suffix="% CDI" value={repoPct} onChange={setRepoPct} />
-            <NumField label="CDB" suffix="% CDI" value={cdbPct} onChange={setCdbPct} />
-            <NumField label="Conta remunerada" suffix="% CDI" value={accPct} onChange={setAccPct} />
-          </div>
-        </Panel>
-        <div className="stack">
-          <Panel>
-            <div className="inv-stats">
-              <Stat label="Cruzamento com o CDB" value={cross ? `${cross}º d.u.` : `> ${rows.length} d.u.`} sub={cross ? 'a partir daí o CDB rende mais' : 'a compromissada rende mais no período'} tone="accent" />
-              <Stat label={`Compromissada em ${rows.length} d.u.`} value={money(last.repo)} sub="líquido de IR" tone="up" />
-              <Stat label={`CDB em ${rows.length} d.u.`} value={money(last.cdb)} sub="líquido de IOF e IR" />
-            </div>
-          </Panel>
-          <Panel title={<h3>Rendimento líquido acumulado</h3>}>
-            <LineChart
-              ticks={Math.min(8, rows.length)}
-              xLabel={(i) => `${rows[i]?.day ?? i + 1} d.u.`}
-              yFmt={(v) => money(v, 'BRL', 0)}
-              height={240}
-              series={[
-                { name: 'Compromissada', color: ACCENT, values: rows.map((r) => r.repo) },
-                { name: 'CDB', color: SOFT, values: rows.map((r) => r.cdb) },
-                { name: 'Conta remunerada', color: MUTED, dashed: true, values: rows.map((r) => r.account) },
-              ]}
-            />
-          </Panel>
-        </div>
-      </div>
-      <Panel flush title={<h3>Dia a dia</h3>}>
-        <div className="tbl-wrap">
-          <table className="t">
-            <thead><tr><th>D.U.</th><th>IOF</th><th>Conta remunerada</th><th>CDB</th><th>Compromissada</th><th>Equiv. ao CDB</th><th className="l">Melhor</th></tr></thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.day}>
-                  <td>{r.day}</td><td className="dim">{r.iof}%</td><td>{money(r.account)}</td><td>{money(r.cdb)}</td>
-                  <td><b>{money(r.repo)}</b></td><td>{isFinite(r.repoVsCdb) ? `${num(r.repoVsCdb, 0)}%` : '—'}</td>
-                  <td className="l"><span className={'tag' + (r.best === 'repo' ? ' inv-tag-best' : '')}>{bestName[r.best]}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-      <Note>CDI diário ≈ (1 + Selic − 0,10%)^(1/252) − 1. Compromissada isenta de IOF; CDB e conta com IOF regressivo (96% no 1º dia até zero no 30º). IR de 22,5% sobre o rendimento em todos. Material informativo, sem garantia de rentabilidade.</Note>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- Renda fixa */
-
-const FIXED_DEFAULTS: FixedTitle[] = [
-  { id: 'pos', name: 'Pós-fixado (CDB/LF)', kind: 'pos', exempt: false, rate: 100 },
-  { id: 'pos-ex', name: 'Pós-fixado isento (LCI/LCA)', kind: 'pos', exempt: true, rate: 86 },
-  { id: 'pre', name: 'Prefixado (CDB)', kind: 'pre', exempt: false, rate: 15 },
-  { id: 'pre-ex', name: 'Prefixado isento (LCI/LCA)', kind: 'pre', exempt: true, rate: 14.5 },
-  { id: 'ipca', name: 'IPCA+ (CDB/debênture)', kind: 'ipca', exempt: false, rate: 6.2 },
-  { id: 'ipca-ex', name: 'IPCA+ isento (LCI/LCA/deb. incentivada)', kind: 'ipca', exempt: true, rate: 6.3 },
-];
-const RATE_LABEL = { pos: '% do CDI', pre: '% a.a.', ipca: '% + IPCA' } as const;
-
-function FixedIncome({ live }: { live: ReturnType<typeof useLiveRates> }) {
-  const [amount, setAmount] = useState(50000);
-  const [cdi, setCdi] = useState(14.9);
-  const [ipca, setIpca] = useState(4.5);
-  const [months, setMonths] = useState(13);
-  const [titles, setTitles] = useState(FIXED_DEFAULTS);
-  usePrefill(live.cdi, setCdi);
-
-  const { days, irPct, results } = useMemo(() => compareFixedIncome(amount, cdi, ipca, months, titles), [amount, cdi, ipca, months, titles]);
-  const best = results.reduce((a, b) => (b.final > a.final ? b : a), results[0]);
-
-  return (
-    <div className="stack">
-      <div className="inv-split">
-        <Panel title="Dados básicos">
-          <div className="inv-form">
-            <NumField label="Valor do investimento" prefix="R$" value={amount} onChange={setAmount} step={1000} />
-            <NumField label="CDI" suffix="% a.a." value={cdi} onChange={setCdi} step={0.05} hint={live.cdi != null ? `CDI hoje: ${num(live.cdi, 2)}%` : undefined} />
-            <NumField label="IPCA" suffix="% a.a." value={ipca} onChange={setIpca} step={0.1} />
-            <NumField label="Tempo" suffix="meses" value={months} onChange={(v) => setMonths(Math.min(360, Math.max(1, Math.round(v))))} min={1} max={360}
-              hint={`Prazo de ${days} dias · IR de ${num(irPct, 1)}%`} />
-          </div>
-          <h3 className="inv-sub">Taxas ofertadas</h3>
-          <div className="inv-form">
-            {titles.map((t) => (
-              <NumField key={t.id} label={t.name} suffix={RATE_LABEL[t.kind]} value={t.rate} step={t.kind === 'pos' ? 1 : 0.1}
-                onChange={(v) => setTitles((xs) => xs.map((x) => (x.id === t.id ? { ...x, rate: v } : x)))} />
-            ))}
-          </div>
-        </Panel>
-        <div className="stack">
-          <Panel>
-            <div className="inv-stats">
-              <Stat label="Melhor resultado" value={best.name} sub={`${money(best.final)} ao fim de ${months} meses`} tone="accent" />
-              <Stat label="Rendimento líquido" value={money(best.netGain)} sub={pct(best.netGainPct, 2, false) + ' no período'} tone="up" />
-              <Stat label="Contra o CDB 100% do CDI" value={(best.vsReference >= 0 ? '+' : '') + money(best.vsReference)} sub="diferença no valor final" />
-            </div>
-          </Panel>
-          <Panel title={<h3>Valor final líquido</h3>}>
-            <BarList label="Valor final líquido por título" fmt={(v) => money(v, 'BRL', 0)}
-              data={[...results].sort((a, b) => b.final - a.final).map((r) => [r.name, r.final, r.id === best.id])} />
-          </Panel>
-          <Note>Compara pós-fixados (CDI), prefixados e IPCA+, incluindo as versões isentas (LCI, LCA e debêntures incentivadas), no mesmo prazo. O IR segue a tabela regressiva e a referência é um CDB de liquidez a 100% do CDI. A inflação do período é tratada como constante.</Note>
-        </div>
-      </div>
-      <Panel flush title={<h3>Comparativo de rendimentos</h3>}>
-        <div className="tbl-wrap">
-          <table className="t inv-compact">
-            <thead><tr><th className="l">Título</th><th>Taxa a.a.</th><th>Taxa a.m.</th><th>Valor bruto</th><th>IR</th><th>IR (R$)</th><th>Rend. líquido</th><th>Rend. líq. %</th><th>Valor final</th><th>Dif. vs CDB liq.</th></tr></thead>
-            <tbody>
-              {results.map((r) => (
-                <tr key={r.id} className={r.id === best.id ? 'inv-row-best' : ''}>
-                  <td className="l"><b>{r.name}</b></td>
-                  <td>{pct(r.annual, 2, false)}</td><td>{pct(r.monthly, 2, false)}</td><td>{money(r.gross)}</td>
-                  <td>{r.exempt ? <span className="tag">Isento</span> : pct(r.irPct, 1, false)}</td><td>{money(r.irValue)}</td>
-                  <td>{money(r.netGain)}</td><td>{pct(r.netGainPct, 2, false)}</td><td><b>{money(r.final)}</b></td>
-                  <td className={r.vsReference > 0.005 ? 'up' : r.vsReference < -0.005 ? 'down' : 'dim'}>{(r.vsReference > 0.005 ? '+' : '') + money(r.vsReference)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- Renda variável */
-
-function Equities() {
-  return (
-    <div className="stack">
-      <div className="inv-intro">
-        <span className="inv-eyebrow">Renda variável · dados de mercado</span>
-        <h2>Ações, FIIs, ETFs e BDRs</h2>
-        <p className="muted">Maiores altas e baixas do pregão. Clique num ativo para ver gráfico, indicadores e notícias.</p>
-      </div>
-      <DemoNotice />
-      <DayMovers n={8} groups={[['acoes', 'Ações', BR_STOCKS], ['fiis', 'FIIs', BR_FIIS], ['etfs', 'ETFs', BR_ETFS], ['bdrs', 'BDRs', BR_BDRS]]} />
-      <div className="inv-links">
-        <Link className="btn" to="/brasil">Explorar o mercado brasileiro</Link>
-        <Link className="btn" to="/rankings">Ver rankings</Link>
-        <Link className="btn" to="/comparador">Comparar ativos</Link>
-      </div>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- Internacional */
-
-function International() {
-  const tri = (v: number) => (v >= 0.1 ? `US$ ${num(v, 2)} tri` : `US$ ${num(v * 1000, 0)} bi`);
-  return (
-    <div className="stack">
-      <div className="inv-intro">
-        <span className="inv-eyebrow">Mercado internacional</span>
-        <h2>Por que diversificar fora do Brasil?</h2>
-        <p className="muted">O tamanho do Brasil no mundo, o efeito do câmbio no poder de compra e quanto do patrimônio manter em ativos dolarizados.</p>
-      </div>
-      <div className="grid g-2">
-        <Panel title={<div><h3>Valor de mercado: gigantes americanos × Brasil</h3><div className="dim" style={{ fontSize: 11 }}>Só a Apple vale cerca de 49 vezes a Petrobras</div></div>}>
-          <BarList label="Valor de mercado em trilhões de dólares" data={MARKET_CAP_COMPANIES} fmt={tri} />
-        </Panel>
-        <Panel title={<div><h3>Tamanho da bolsa por país</h3><div className="dim" style={{ fontSize: 11 }}>O Brasil é menos de 1% do mercado global</div></div>}>
-          <BarList label="Capitalização das bolsas em trilhões de dólares" data={MARKET_CAP_COUNTRIES} fmt={tri} />
-        </Panel>
-        <Panel title={<div><h3>Moedas contra o dólar em 10 anos</h3><div className="dim" style={{ fontSize: 11 }}>O real perdeu 57%, a maior queda do grupo</div></div>}>
-          <BarList label="Variação acumulada contra o dólar" data={CURRENCIES_VS_USD} fmt={(v) => pct(v, 0)} />
-        </Panel>
-        <Panel title={<div><h3>Retorno acumulado em 10 anos, em reais</h3><div className="dim" style={{ fontSize: 11 }}>O câmbio ampliou o retorno dos ativos americanos</div></div>}>
-          <BarList label="Retorno acumulado em reais" data={RETURNS_10Y_BRL} fmt={(v) => pct(v, 0, false)} />
-        </Panel>
-        <Panel title={<div><h3>O preço do iPhone no Brasil e nos EUA</h3><div className="dim" style={{ fontSize: 11 }}>Não foi o iPhone que ficou caro: foi o real que perdeu valor</div></div>}>
-          <LineChart height={230} ticks={IPHONE_PRICES.length} xLabel={(i) => String(IPHONE_PRICES[i].year)} yFmt={(v) => `${num(v, 0)}%`}
-            series={[
-              { name: 'iPhone no Brasil (R$)', color: ACCENT, values: IPHONE_PRICES.map((x) => (x.brl / IPHONE_PRICES[0].brl) * 100) },
-              { name: 'iPhone nos EUA (US$)', color: MUTED, dashed: true, values: IPHONE_PRICES.map((x) => (x.usd / IPHONE_PRICES[0].usd) * 100) },
-            ]} />
-          <div className="dim" style={{ fontSize: 11 }}>Índice: preço de 2008 = 100. Em 2024: R$ {num(IPHONE_PRICES[IPHONE_PRICES.length - 1].brl, 0)} no Brasil e US$ {IPHONE_PRICES[IPHONE_PRICES.length - 1].usd} nos EUA.</div>
-        </Panel>
-        <Panel flush title={<div><h3>Risco-país: rating BB (S&P) e Ba1 (Moody's)</h3><div className="dim" style={{ fontSize: 11 }}>Países com a mesma nota de crédito que o Brasil</div></div>}>
-          <table className="t">
-            <thead><tr><th className="l">País</th><th>S&P</th><th>Moody's</th></tr></thead>
-            <tbody>{SAME_RATING.map(([c, s, m]) => <tr key={c} className={c === 'Brasil' ? 'inv-row-best' : ''}><td className="l"><b>{c}</b></td><td>{s}</td><td>{m}</td></tr>)}</tbody>
-          </table>
-          <p className="muted inv-pad">Investidores estrangeiros tratam a bolsa brasileira como ativo de alto risco e de baixa relevância global.</p>
-        </Panel>
-      </div>
-      <Panel title={<div><h3>Quanto diversificar? Estudo da FGV</h3><div className="dim" style={{ fontSize: 11 }}>Exposição internacional mínima para preservar o poder de compra: entre 15% e 18% do patrimônio</div></div>}>
-        <div className="inv-stats six">
-          {FGV_EXPOSURE.map(([k, v]) => <Stat key={k} label={k} value={pct(v, 2, false)} />)}
-        </div>
-      </Panel>
-      <Note>Dados do Chartbook XP International (dez/2024), com valores aproximados a partir dos gráficos. Fontes: Bloomberg, S&P Dow Jones Indices, Anbima, FGV ("O impacto cambial no consumo dos brasileiros e a necessidade de diversificação internacional") e XP International. Retorno passado não garante retorno futuro; investir no exterior tem riscos de câmbio, política e regulação.</Note>
-    </div>
-  );
-}
-
 /* ---------------------------------------------------------------- Quarter */
 
 function Quarter() {
@@ -503,19 +195,13 @@ function Quarter() {
 /* ---------------------------------------------------------------- Página */
 
 export default function Investments() {
-  usePageMeta('Área de Investimentos', 'Calculadora de juros compostos, caixinhas dos bancos digitais, compromissada, comparador de renda fixa, renda variável, diversificação internacional e o fundo Quarter Precatórios.');
+  usePageMeta('Área de Investimentos', 'Calculadora de juros compostos com aportes e resgates, e o fundo Quarter Precatórios.');
   const [params, setParams] = useSearchParams();
   const raw = params.get('aba');
   const tab: TabId = TABS.some(([id]) => id === raw) ? (raw as TabId) : 'calculadora';
-  const live = useLiveRates();
 
   const body = {
     calculadora: <Calculator />,
-    caixinhas: <Reserves />,
-    compromissada: <Repo live={live} />,
-    'renda-fixa': <FixedIncome live={live} />,
-    'renda-variavel': <Equities />,
-    internacional: <International />,
     quarter: <Quarter />,
   }[tab];
 
@@ -524,7 +210,7 @@ export default function Investments() {
       <div className="page-head">
         <div>
           <h1>Área de Investimentos</h1>
-          <div className="sub">Calculadoras e referências de renda fixa, liquidez e diversificação · conteúdo informativo, não é recomendação</div>
+          <div className="sub">Calculadora de juros compostos e o fundo Quarter Precatórios · conteúdo informativo, não é recomendação</div>
         </div>
       </div>
       <Tabs value={tab} options={TABS} onChange={(v) => setParams(v === 'calculadora' ? {} : { aba: v }, { replace: true })} />
