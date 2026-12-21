@@ -60,11 +60,11 @@ export function FundTable({ rows, sort, onSort, selected, onToggle, full, live }
   const nav = useTransitionNavigate();
   const pick = (f: FundInfo) => {
     const on = selected.includes(f.symbol);
-    // FII, FIDC, FIP e Fiagro sem informe diário: sem histórico, não entram no comparador
+    // FII, FIDC, FIP e Fiagro sem informe diário entram no comparador, mas sem gráfico de rentabilidade
     const noHistory = !!f.live && f.quota == null;
-    return <input type="checkbox" className="fund-check" checked={on} disabled={!on && (full || noHistory)} onChange={() => onToggle(f.symbol)}
-      title={noHistory ? 'Sem cota diária na CVM: não dá para comparar a rentabilidade' : undefined}
-      aria-label={noHistory ? `${f.name}: sem cota diária, fora do comparador` : `Selecionar ${f.name} para comparar`} />;
+    return <input type="checkbox" className="fund-check" checked={on} disabled={!on && full} onChange={() => onToggle(f.symbol)}
+      title={noHistory ? 'Sem cota diária na CVM: entra no comparador sem gráfico de rentabilidade' : undefined}
+      aria-label={`Selecionar ${f.name} para comparar`} />;
   };
   if (!rows.length) return <div className="empty">Nenhum fundo encontrado com esses filtros.</div>;
   return (

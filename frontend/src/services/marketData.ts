@@ -203,6 +203,8 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
   if (state.backend === 'checking') await Promise.race([backendReady, new Promise((r) => setTimeout(r, 8000))]);
   // fundo da CVM: só cotas oficiais. Sem elas, erro (um histórico inventado passaria por real).
   if (isFundId(symbol)) {
+    const info = getFund(symbol);
+    if (info?.live && info.quota == null) throw new Error('Fundo sem cota diária na CVM');
     const r = await api.fundHistory(symbol, fundHistoryFrom(period));
     if (!r?.points?.length) throw new Error('Histórico do fundo indisponível');
     const bars = r.points.map(([time, q]) => ({ time, open: q, high: q, low: q, close: q, volume: 0 }));

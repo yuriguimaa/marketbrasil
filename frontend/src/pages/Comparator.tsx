@@ -8,6 +8,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '../lib/pageMeta';
 import { getAsset } from '../data/universe';
 import { useEnsureFunds } from '../services/funds';
+import { getFund, isFundId } from '../data/funds';
 import { loadFundamentals, loadHistory, useMarket } from '../services/marketData';
 import { alignStart, commonStep, COMPARE_PERIODS, cumulative, curveFrom, metrics, periodSource, resample, type ComparePeriod } from '../lib/compareMetrics';
 import { deleteComparison, saveComparison, sameComparison, useSavedComparisons } from '../services/comparisons';
@@ -18,7 +19,7 @@ import { AssetSelectorBar } from '../components/compare/AssetSelectorBar';
 import { ChartLegend, PerformanceChart } from '../components/compare/PerformanceChart';
 import { MetricsComparisonTable } from '../components/compare/MetricsComparisonTable';
 import { CompareEmpty, CompareSkeleton } from '../components/compare/CompareStates';
-import { ASSET_COLORS, BENCHMARKS, BENCHMARK_SYMBOLS, DEFAULT_BENCHMARKS, MAX_ASSETS, type CompareItem, type ComputedItem } from '../components/compare/model';
+import { ASSET_COLORS, BENCHMARKS, BENCHMARK_SYMBOLS, DEFAULT_BENCHMARKS, MAX_ASSETS, type CompareItem, type ComputedItem, itemLabel } from '../components/compare/model';
 
 const PERIOD_IDS = COMPARE_PERIODS.map(([p]) => p);
 /** Duração esperada de cada período, em dias corridos (Máx não tem). */
@@ -122,7 +123,10 @@ export default function Comparator() {
   }, [items, loaded, needed, src.days, period]);
 
   const anyLoading = computed.some((c) => c.state === 'loading');
-  const failed = computed.filter((c) => c.state === 'error');
+  // FII, FIDC, FIP e Fiagro não informam cota diária: entram na comparação só com as características
+  const noQuota = (s: string) => isFundId(s) && !!getFund(s)?.live && getFund(s)?.quota == null;
+  const failed = computed.filter((c) => c.state === 'error' && !noQuota(c.symbol));
+  const withoutQuota = computed.filter((c) => noQuota(c.symbol));
   // memorizado: o gráfico só é recriado quando as curvas mudam, não a cada cotação nova
   const chartItems = useMemo(() => computed.filter((c) => c.state === 'ready' && c.cumulative.length > 1), [computed]);
   const demo = chartItems.filter((c) => c.source === 'demo').map((c) => c.symbol);
@@ -187,8 +191,14 @@ export default function Comparator() {
           {failed.length > 0 && (
             <div className="notice cmp-error" role="alert">
               <b>Histórico indisponível</b>
-              <span>Não foi possível carregar {failed.map((f) => f.symbol).join(', ')}. Os demais continuam na comparação.</span>
+              <span>Não foi possível carregar {failed.map((f) => itemLabel(f)).join(', ')}. Os demais continuam na comparação.</span>
               <button type="button" className="btn sm" onClick={() => setRetry((n) => n + 1)}><Icon name="refresh" size={13} />Tentar de novo</button>
+            </div>
+          )}
+          {withoutQuota.length > 0 && (
+            <div className="notice" role="status">
+              <b style={{ whiteSpace: 'nowrap' }}>Sem cota diária</b>
+              <span>{withoutQuota.map((f) => itemLabel(f)).join(', ')} {withoutQuota.length > 1 ? 'não informam' : 'não informa'} cota diária à CVM (FIIs, FIDCs, FIPs e Fiagros prestam contas por relatórios mensais ou trimestrais). Por isso {withoutQuota.length > 1 ? 'ficam' : 'fica'} fora do gráfico de rentabilidade, mas as características aparecem na tabela.</span>
             </div>
           )}
 

@@ -174,10 +174,12 @@ export function useEnsureFunds(symbols: string[]) {
 }
 
 /** Busca rápida de fundos da CVM por nome, gestora ou CNPJ (campo de busca de ativos). */
-export async function findFunds(q: string, limit = 8): Promise<FundInfo[]> {
+export async function findFunds(q: string, limit = 8, opts: { withoutQuota?: boolean } = {}): Promise<FundInfo[]> {
   if (q.trim().length < 3 || !(await fundsAvailable())) return [];
-  // só fundos com cota diária: sem histórico não há o que comparar nem preço para a carteira
-  const res = await api.funds(new URLSearchParams({ q: q.trim().slice(0, 80), limit: String(limit), sort: 'netWorth', dir: '-1', quota: '1' }));
+  // por padrão, só fundos com cota diária (a carteira precisa de preço); o comparador pede todos
+  const p = new URLSearchParams({ q: q.trim().slice(0, 80), limit: String(limit), sort: 'netWorth', dir: '-1' });
+  if (!opts.withoutQuota) p.set('quota', '1');
+  const res = await api.funds(p);
   const infos = res?.rows.map(fromDTO) ?? [];
   registerFunds(infos);
   return infos;
