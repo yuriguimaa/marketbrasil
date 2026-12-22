@@ -1264,6 +1264,7 @@ html:has(.welcome[open]) { overflow: hidden; }
 
 /* ---------- notícias do ativo ---------- */
 .asset-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.asset-news .seg { max-width: 100%; overflow-x: auto; }
 .asset-news-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .asset-news-more { display: flex; justify-content: center; padding: 10px; }
 @media (min-width: 1200px) {
