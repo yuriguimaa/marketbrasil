@@ -125,7 +125,13 @@ export default function Comparator() {
   const anyLoading = computed.some((c) => c.state === 'loading');
   // FII, FIDC, FIP e Fiagro não informam cota diária: entram na comparação só com as características
   const noQuota = (s: string) => isFundId(s) && !!getFund(s)?.live && getFund(s)?.quota == null;
-  const failed = computed.filter((c) => c.state === 'error' && !noQuota(c.symbol));
+  // fundo que parou de informar cota: não é falha de carregamento, então tentar de novo não adianta
+  const stoppedAt = (s: string) => {
+    const d = isFundId(s) ? getFund(s)?.quotaDate : undefined;
+    return d && Date.now() - Date.parse(d) > 45 * 86_400_000 ? d.split('-').reverse().join('/') : undefined;
+  };
+  const stopped = computed.filter((c) => stoppedAt(c.symbol));
+  const failed = computed.filter((c) => c.state === 'error' && !noQuota(c.symbol) && !stoppedAt(c.symbol));
   const withoutQuota = computed.filter((c) => noQuota(c.symbol));
   // memorizado: o gráfico só é recriado quando as curvas mudam, não a cada cotação nova
   const chartItems = useMemo(() => computed.filter((c) => c.state === 'ready' && c.cumulative.length > 1), [computed]);
@@ -193,6 +199,12 @@ export default function Comparator() {
               <b>Histórico indisponível</b>
               <span>Não foi possível carregar {failed.map((f) => itemLabel(f)).join(', ')}. Os demais continuam na comparação.</span>
               <button type="button" className="btn sm" onClick={() => setRetry((n) => n + 1)}><Icon name="refresh" size={13} />Tentar de novo</button>
+            </div>
+          )}
+          {stopped.length > 0 && (
+            <div className="notice" role="status">
+              <b style={{ whiteSpace: 'nowrap' }}>Cota parada</b>
+              <span>A CVM não tem cotas recentes de {stopped.map((f) => `${itemLabel(f)} (última em ${stoppedAt(f.symbol)})`).join(', ')}. A comparação só vale até essa data; em períodos mais curtos, o fundo fica fora do gráfico.</span>
             </div>
           )}
           {withoutQuota.length > 0 && (

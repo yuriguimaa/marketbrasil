@@ -1,7 +1,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { FastifyInstance } from 'fastify';
-import { cleanSeries, epochDay, returnsOf, shortName, yearChunks } from '../jobs/cvm.js';
+import { cleanSeries, epochDay, isSubclass, returnsOf, shortName, subclassLabel, yearChunks } from '../jobs/cvm.js';
 import { FundBuilder, writeFunds } from '../jobs/cvm-funds.js';
 import { cleanTerm, parseXpRows } from '../jobs/xp-funds.js';
 import { readFileSync } from 'node:fs';
@@ -176,4 +176,49 @@ test('banco já criado ganha as colunas da XP', async () => {
   const { rows } = await old.query<{ n: number }>(`select count(*)::int as n from information_schema.columns where table_name = 'funds' and column_name like 'xp_%'`);
   assert.equal(rows[0].n, 5);
   await old.end();
+});
+
+test('subclasse da XP: rótulo do nome comercial contra o nome oficial', () => {
+  assert.equal(subclassLabel('Kinea IPCA Dinâmico II FIF RF RL - Subclasse II'), 'ii');
+  assert.equal(subclassLabel('OWN Participações FIF em Ações - Sub A'), 'a');
+  assert.equal(subclassLabel('Verde FIC FIF'), null);
+  assert.ok(isSubclass('SUBCLASSE II DO KINEA IPCA DINÂMICO II', 'ii'));
+  assert.ok(!isSubclass('SUBCLASSE III DO KINEA IPCA DINÂMICO II', 'ii'));
+  assert.ok(isSubclass('SUBCLASSE KADIMA HIGH VOL FIC', 'kadima high v'));
+});
+
+test('fundo dividido em subclasses segue com a cota da subclasse', async () => {
+  const day = (i: number) => new Date(Date.UTC(2025, 10, 1) + i * 86_400_000).toISOString().slice(0, 10);
+  const HEAD = 'CNPJ_FUNDO_CLASSE;ID_SUBCLASSE;DT_COMPTC;VL_QUOTA;VL_PATRIM_LIQ;NR_COTST\n';
+  const build = (subs: [string, number, number][], xpName?: string) => {
+    const b = new FundBuilder();
+    if (xpName) b.setXp([{ id: '11111111000111', name: xpName } as any]);
+    b.setRegistry(CLASSES, PARENTS, 'ID_Subclasse;Denominacao_Social\nS1;SUBCLASSE I DO EXEMPLO\nS2;SUBCLASSE II DO EXEMPLO');
+    const rows: string[] = [];
+    for (let i = 0; i < 40; i++) rows.push(`11111111000111;;${day(i)};${2 + i * 0.001};100;5`);
+    for (let i = 40; i < 80; i++) for (const [s, q, pl] of subs) rows.push(`11111111000111;${s};${day(i)};${q + (i - 40) * 0.001};${pl};5`);
+    b.addDaily(HEAD + rows.join('\n'));
+    return b.finish();
+  };
+  // cota contínua: emenda as duas séries; sem indicação da XP, vale a de maior patrimônio
+  const joined = build([['S1', 2.04, 90], ['S2', 1.5, 10]]);
+  assert.equal(joined.quotes.get('11111111000111')!.days.length, 80);
+  assert.ok(!joined.funds[0].restarted);
+  // a XP vende a subclasse II, cuja cota recomeçou: só o histórico dela, sem salto inventado
+  const cut = build([['S1', 2.04, 90], ['S2', 1.5, 10]], 'Exemplo DI - Subclasse II');
+  assert.equal(cut.quotes.get('11111111000111')!.quotas[0], 1.5);
+  assert.equal(cut.funds[0].firstDate, day(40));
+  assert.ok(cut.funds[0].restarted);
+
+  // no banco, a cota antiga sai junto (inclusive de anos que a carga diária não regrava)
+  const mem = await pglite();
+  await ensureSchema(mem);
+  await writeFunds(mem, joined, { years: [2025, 2026], full: true });
+  await mem.query("insert into public.fund_quotes values ('11111111000111', 2024, '{1}', '{1}')");
+  await writeFunds(mem, cut, { years: [2025, 2026], full: false });
+  const { rows } = await mem.query('select year, quotas::float8[] as quotas from public.fund_quotes order by year');
+  assert.deepEqual(rows.map((r: any) => Number(r.year)), [2025, 2026]);
+  assert.equal(rows[0].quotas[0], 1.5);
+  assert.equal((await mem.query('select first_date::text as d from public.funds')).rows[0].d, day(40));
+  await mem.end();
 });

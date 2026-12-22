@@ -15,8 +15,8 @@ import { unzipSync } from 'fflate';
 import '../src/config.js';
 import { ensureSchema, getDb, type Db } from '../src/funds/db.js';
 import {
-  audienceOf, categoryOf, cleanSeries, digits, epochDay, isoOf, kindOf, num, orNull, pick, plain, readCsv,
-  returnsOf, sane, shortName, yearChunks, type Category, type Returns,
+  audienceOf, categoryOf, cleanSeries, continues, digits, epochDay, isoOf, isSubclass, kindOf, num, orNull, pick, plain, readCsv,
+  returnsOf, sane, shortName, subclassLabel, yearChunks, type Category, type Returns,
 } from './cvm.js';
 import { loadXpFunds, type XpFund } from './xp-funds.js';
 
@@ -39,6 +39,8 @@ export interface FundRow extends ClassInfo, Returns {
   /** Datas e cotas ficam nulas nos fundos da XP sem informe diário na CVM (FIP, FII, FIDC, Fiagro). */
   holders: number | null; firstDate: string | null; lastDate: string | null; lastQuota: number | null; prevQuota: number | null;
   xp: XpFund | null;
+  /** A cota recomeçou ao virar subclasse: o histórico anterior a firstDate não é comparável e sai do banco. */
+  restarted?: boolean;
 }
 
 /** Junta cadastro, extrato e informes diários (um mês por vez, para não segurar 2 GB de texto na memória). */
@@ -47,6 +49,7 @@ export class FundBuilder {
   private extratos = new Map<string, Extrato>();
   private series = new Map<string, Raw>();
   private xp = new Map<string, XpFund>();
+  private subNames = new Map<string, string>();
   private maxDay = 0;
 
   /** Fundos disponíveis na XP: entram mesmo sem cota diária, exclusivos ou em fase pré-operacional. Chamar antes do cadastro. */
@@ -57,8 +60,9 @@ export class FundBuilder {
   /** CNPJs da lista da XP que não estão no cadastro da CVM. */
   get xpMissing() { return [...this.xp.keys()].filter((id) => !this.classes.has(id)); }
 
-  /** registro_classe.csv e registro_fundo.csv (cadastro pós-Resolução CVM 175). */
-  setRegistry(classesCsv: string, fundsCsv: string) {
+  /** registro_classe.csv, registro_fundo.csv e registro_subclasse.csv (cadastro pós-Resolução CVM 175). */
+  setRegistry(classesCsv: string, fundsCsv: string, subclassesCsv = '') {
+    for (const r of readCsv(subclassesCsv)) this.subNames.set(r('ID_Subclasse'), r('Denominacao_Social'));
     const parent = new Map<string, { manager: string; administrator: string }>();
     for (const r of readCsv(fundsCsv)) parent.set(r('ID_Registro_Fundo'), { manager: r('Gestor'), administrator: r('Administrador') });
     for (const r of readCsv(classesCsv)) {
@@ -125,17 +129,37 @@ export class FundBuilder {
     }
   }
 
+  /** Subclasse que representa o fundo: a vendida na XP, quando o nome diz qual é; senão, a de maior patrimônio. */
+  private mainSubclass(id: string, subs: [string, Raw][]): Raw | undefined {
+    const last = Math.max(...subs.map(([, s]) => s.lastDay));
+    const active = subs.filter(([, s]) => s.lastDay >= last - 10);
+    const label = subclassLabel(this.xp.get(id)?.name ?? '');
+    const named = label ? active.filter(([sub]) => isSubclass(this.subNames.get(sub) ?? '', label)) : [];
+    return (named.length ? named : active).map(([, s]) => s).sort((x, y) => (y.pl ?? 0) - (x.pl ?? 0))[0];
+  }
+
   /**
-   * Um fundo por CNPJ de classe. Com subclasses, fica a série sem subclasse ou, se não houver, a de
-   * maior patrimônio. Saem fundos sem cota nos últimos 45 dias (encerrados ou que pararam de informar).
+   * Um fundo por CNPJ de classe. Vale a série da classe enquanto ela é informada; se as cotas passaram a
+   * sair só por subclasse, vale a da subclasse, emendada na da classe quando a cota continua de uma para a
+   * outra. Saem fundos sem cota nos últimos 45 dias (encerrados ou que pararam de informar).
    */
   finish(): { funds: FundRow[]; quotes: Map<string, { days: number[]; quotas: number[] }>; lastDay: number } {
-    const chosen = new Map<string, Raw & { main: boolean }>();
+    const byFund = new Map<string, { main?: Raw; subs: [string, Raw][] }>();
     for (const [key, s] of this.series) {
       const [id, sub] = key.split('|');
-      const cur = chosen.get(id);
-      const main = !sub;
-      if (!cur || (main && !cur.main) || (main === cur.main && (s.pl ?? 0) > (cur.pl ?? 0))) chosen.set(id, { ...s, main });
+      let g = byFund.get(id);
+      if (!g) byFund.set(id, (g = { subs: [] }));
+      if (sub) g.subs.push([sub, s]); else g.main = s;
+    }
+    const chosen = new Map<string, Raw & { restarted?: boolean }>();
+    for (const [id, { main, subs }] of byFund) {
+      const sub = subs.length ? this.mainSubclass(id, subs) : undefined;
+      if (!sub || (main && main.lastDay >= sub.lastDay - 10)) { chosen.set(id, main!); continue; }
+      if (!main) { chosen.set(id, sub); continue; }
+      const before = cleanSeries(main.days, main.quotas), after = cleanSeries(sub.days, sub.quotas);
+      if (continues(before, after)) chosen.set(id, { ...sub, days: [...before.days, ...after.days], quotas: [...before.quotas, ...after.quotas] });
+      // com poucos dias da classe na janela baixada não dá para julgar a virada: não apaga o histórico já gravado
+      else chosen.set(id, { ...sub, restarted: before.days.length >= 30 });
     }
     this.series.clear();
     const funds: FundRow[] = [];
@@ -164,7 +188,7 @@ export class FundBuilder {
       if (s.lastDay < this.maxDay - 45 && !this.xp.has(id)) continue;
       const { days, quotas } = cleanSeries(s.days, s.quotas);
       if (!days.length && !this.xp.has(id)) continue;
-      funds.push(row(id, s, days, quotas));
+      funds.push({ ...row(id, s, days, quotas), restarted: s.restarted });
       if (days.length) quotes.set(id, { days, quotas });
     }
     // fundos da XP sem informe diário (FIP, FII, FIDC, Fiagro): só cadastro e dados da XP
@@ -208,6 +232,14 @@ export async function writeFunds(db: Db, built: ReturnType<FundBuilder['finish']
       on conflict (id) do update set ${updates}, updated_at = now()`, params);
   });
   log(`${funds.length} fundos gravados`);
+  const cut = funds.filter((f) => f.restarted && f.firstDate);
+  await batches(cut, 400, async (part) => {
+    const params = ['{' + part.map((f) => f.id).join(',') + '}', '{' + part.map((f) => f.firstDate).join(',') + '}'];
+    const from = '(select unnest($1::text[]) as id, unnest($2::date[]) as d) c';
+    await db.query(`update public.funds f set first_date = c.d from ${from} where f.id = c.id`, params);
+    await db.query(`delete from public.fund_quotes q using ${from} where q.fund_id = c.id and q.year < extract(year from c.d)`, params);
+  });
+  if (cut.length) log(`${cut.length} fundos com histórico a partir da criação da subclasse`);
 
   const lit = (xs: number[], digitsAfter?: number) => '{' + xs.map((x) => (digitsAfter == null ? x : +x.toPrecision(digitsAfter))).join(',') + '}';
   for (const y of years) {
@@ -294,7 +326,7 @@ export async function run({ full = false, from, reuseAll = false, log = console.
   log('cadastro de fundos e classes…');
   const reg = await fetchFiles(`${BASE}/CAD/DADOS/registro_fundo_classe.zip`, { reuse: reuseAll });
   if (!reg?.['registro_classe.csv'] || !reg['registro_fundo.csv']) throw new Error('cadastro da CVM indisponível');
-  b.setRegistry(reg['registro_classe.csv'], reg['registro_fundo.csv']);
+  b.setRegistry(reg['registro_classe.csv'], reg['registro_fundo.csv'], reg['registro_subclasse.csv']);
   log(`${b.registered} classes em funcionamento, não exclusivas (ou na lista da XP)`);
   if (xp.length) log(`lista da XP: ${xp.length} fundos, ${b.xpMissing.length} fora do cadastro da CVM${b.xpMissing.length ? ' (' + b.xpMissing.slice(0, 5).join(', ') + ')' : ''}`);
 

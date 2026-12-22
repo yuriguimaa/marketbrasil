@@ -177,3 +177,34 @@ export function yearChunks(days: number[], quotas: number[]): Map<number, { days
 
 /** Valores sensatos ou nada: o extrato da CVM às vezes traz a taxa em reais em vez de %. */
 export const sane = (v: number | undefined, max: number) => (v != null && v >= 0 && v <= max ? v : null);
+
+// ---------- subclasses (Resolução CVM 175) ----------
+
+/** Subclasse citada no nome comercial ("... - Subclasse II", "... - Sub A"), sem acento. */
+export function subclassLabel(name: string): string | null {
+  const m = /\bsub(?:classe)?\s+(.+)$/.exec(plain(name));
+  return m ? m[1].split(/\s[-–]\s/)[0].trim() : null;
+}
+
+/** O nome oficial da subclasse é o do rótulo? "I" não casa com "II"; rótulo longo pode vir cortado na lista. */
+export function isSubclass(official: string, label: string): boolean {
+  const esc = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const end = label.length >= 5 ? '' : '(?![a-z0-9])';
+  const o = plain(official);
+  return new RegExp(`\\bsubclasse\\s+(?:de\\s+cotas\\s+)?["“']?${esc}${end}`).test(o);
+}
+
+/**
+ * A cota da subclasse continua a da classe? Só se a virada couber na oscilação normal do fundo: ao criar
+ * subclasses, muitos reiniciam ou reajustam a cota, e emendar as séries inventaria uma rentabilidade.
+ */
+export function continues(before: { days: number[]; quotas: number[] }, after: { days: number[]; quotas: number[] }): boolean {
+  const n = before.days.length;
+  if (!n || !after.days.length) return false;
+  const gap = after.days[0] - before.days[n - 1];
+  if (gap <= 0 || gap > 10) return false;
+  const qs = before.quotas.slice(-61);
+  const moves = qs.slice(1).map((q, i) => q / qs[i] - 1);
+  const sd = moves.length < 10 ? 0 : Math.sqrt(moves.reduce((s, m) => s + m * m, 0) / moves.length);
+  return Math.abs(after.quotas[0] / before.quotas[n - 1] - 1) <= Math.max(0.003, 3 * sd);
+}
