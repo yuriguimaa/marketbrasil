@@ -190,10 +190,15 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
       subs.push(c);
       return c;
     };
+    // os indicadores começam depois das velas: os primeiros dias entram vazios para cada ponto cair no seu dia
+    const onBars = <T extends { time: number }>(pts: T[]) => {
+      const at = new Map(pts.map((p) => [p.time, p]));
+      return bars.map((b) => ({ ...at.get(b.time), time: b.time as Time }));
+    };
     const rc = showRsi ? mkSub(rsiRef.current) : null;
     if (rc) {
       const s = rc.addLineSeries({ color: '#e9b949', lineWidth: 1, priceLineVisible: false });
-      s.setData(rsi(bars).map((p) => ({ time: p.time as Time, value: p.value })));
+      s.setData(onBars(rsi(bars)));
       s.createPriceLine({ price: 70, color: 'rgba(239,69,82,0.5)', lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: false, title: '' });
       s.createPriceLine({ price: 30, color: 'rgba(31,191,117,0.5)', lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: false, title: '' });
     }
@@ -201,23 +206,35 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
     if (mc) {
       const m = macd(bars);
       const h = mc.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
-      h.setData(m.hist.map((p) => ({ time: p.time as Time, value: p.value, color: p.value >= 0 ? 'rgba(31,191,117,0.5)' : 'rgba(239,69,82,0.5)' })));
+      h.setData(onBars(m.hist.map((p) => ({ ...p, color: p.value >= 0 ? 'rgba(31,191,117,0.5)' : 'rgba(239,69,82,0.5)' }))));
       const l1 = mc.addLineSeries({ color: '#4c8dff', lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
-      l1.setData(m.macd.map((p) => ({ time: p.time as Time, value: p.value })));
+      l1.setData(onBars(m.macd));
       const l2 = mc.addLineSeries({ color: '#e9b949', lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
-      l2.setData(m.signal.map((p) => ({ time: p.time as Time, value: p.value })));
+      l2.setData(onBars(m.signal));
     }
-    const syncRange = (r: any) => { if (r) subs.forEach((c) => c.timeScale().setVisibleLogicalRange(r)); };
+    // a escala de preços precisa ter a mesma largura em todos, senão os dias não ficam um embaixo do outro
+    let scaleW = 0;
+    const alignScales = () => {
+      if (!subs.length) return;
+      const all = [chart, ...subs];
+      const w = Math.max(...all.map((c) => c.priceScale('right').width()));
+      if (w <= scaleW) return;
+      scaleW = w;
+      all.forEach((c) => c.priceScale('right').applyOptions({ minimumWidth: w }));
+    };
+    const syncRange = (r: any) => { alignScales(); if (r) subs.forEach((c) => c.timeScale().setVisibleLogicalRange(r)); };
     chart.timeScale().subscribeVisibleLogicalRangeChange(syncRange);
     subs.forEach((c) => c.timeScale().fitContent());
     syncRange(chart.timeScale().getVisibleLogicalRange());
+    // as larguras só existem depois do primeiro desenho
+    let raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => syncRange(chart.timeScale().getVisibleLogicalRange())); });
 
     const ro = new ResizeObserver(() => {
       chart.applyOptions({ width: el.clientWidth });
       subs.forEach((c, i) => { const n = [rsiRef.current, macdRef.current].filter(Boolean)[i]; if (n) c.applyOptions({ width: n.clientWidth }); });
     });
     ro.observe(el);
-    return () => { ro.disconnect(); chart.remove(); subs.forEach((c) => c.remove()); chartRef.current = null; mainSeries.current = null; };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); chart.remove(); subs.forEach((c) => c.remove()); chartRef.current = null; mainSeries.current = null; };
   }, [bars, type, inds, height, showRsi, showMacd]); // eslint-disable-line
 
   // Atualização em tempo real da última barra, animada: a vela/linha "anda" até o novo preço
