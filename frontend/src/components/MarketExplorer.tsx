@@ -1,10 +1,22 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Asset } from '../types';
+import { AssetNews } from './AssetNews';
 import { AssetTable, type Col } from './AssetTable';
 import { Panel, Tabs } from './ui';
 import { useMarket } from '../services/marketData';
 
 export interface Category { id: string; label: string; assets: Asset[]; columns: Col[]; defaultSort?: { key: string; dir: 1 | -1 }; notice?: React.ReactNode }
+
+/** Papel procurado: o código exato ou, se tudo que apareceu é da mesma empresa, o mais negociado dela. */
+export function searchedAsset(q: string, found: Asset[], volume: (a: Asset) => number): string | undefined {
+  const t = q.trim().toUpperCase();
+  if (t.length < 3 || !found.length) return undefined;
+  const exact = found.find((a) => a.symbol === t);
+  if (exact) return exact.symbol;
+  const root = (a: Asset) => (a.market === 'BR' ? a.symbol.slice(0, 4) : a.symbol);
+  if (found.some((a) => root(a) !== root(found[0]))) return undefined;
+  return [...found].sort((a, b) => volume(b) - volume(a))[0].symbol;
+}
 
 /** Tabela com categorias + filtros por setor, liquidez e desempenho. Reutilizada por BR, EUA, Cripto e ETFs. */
 export function MarketExplorer({ categories, liquidity, title, foot }: {
@@ -38,9 +50,15 @@ export function MarketExplorer({ categories, liquidity, title, foot }: {
     });
   }, [c, sector, liq, perf, q, quotes, liquidity]);
 
+  // notícias do papel procurado; espera a pessoa parar de digitar
+  const target = searchedAsset(q, filtered, (a) => quotes[a.symbol]?.volumeFin ?? 0);
+  const [newsOf, setNewsOf] = useState<string>();
+  useEffect(() => { const t = setTimeout(() => setNewsOf(target), target ? 400 : 0); return () => clearTimeout(t); }, [target]);
+
   const reset = () => { setSector(''); setLiq(''); setPerf(''); setQ(''); };
 
   return (
+    <>
     <Panel flush title={title} foot={foot ?? <span>{filtered.length} de {c.assets.length} ativos · clique no cabeçalho para ordenar</span>}>
       <div style={{ padding: '0 14px' }}>
         <Tabs value={cat} options={categories.map((x) => [x.id, x.label, x.assets.length])} onChange={(v) => { setCat(v); reset(); }} />
@@ -69,5 +87,7 @@ export function MarketExplorer({ categories, liquidity, title, foot }: {
       </div>
       <AssetTable key={cat} assets={filtered} columns={c.columns} defaultSort={c.defaultSort ?? { key: 'vol', dir: -1 }} />
     </Panel>
+    {newsOf && newsOf === target && <div style={{ marginTop: 12 }}><AssetNews symbols={[newsOf]} /></div>}
+    </>
   );
 }

@@ -342,6 +342,23 @@ export async function buildApp(): Promise<FastifyInstance> {
       return r;
     });
 
+    // notícias de um ativo (página da ação, Bolsa e comparador)
+    api.get<{ Querystring: { symbol: string } }>('/news/asset', {
+      config: limited,
+      schema: { querystring: { type: 'object', required: ['symbol'], properties: { symbol: { type: 'string', minLength: 1, maxLength: 12 } } } },
+    }, async (req, reply) => {
+      const [symbol] = parseSymbols(req.query.symbol);
+      if (!symbol || !ALL_SYMBOLS.includes(symbol)) return reply.code(404).send({ error: 'ativo desconhecido' });
+      try {
+        const r = await news.about(symbol);
+        share(reply, r.partial ? 60 : 900, 3600);
+        return r;
+      } catch (e) {
+        console.warn('[news]', symbol, (e as Error).message);
+        return reply.code(502).send({ error: 'notícias indisponíveis no momento' });
+      }
+    });
+
     api.get('/calendar', { config: limited }, async (_req, reply) => {
       try {
         const week = await calendar.week();

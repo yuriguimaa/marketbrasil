@@ -61,6 +61,7 @@ export const api = {
   funds: (params: URLSearchParams) => get<FundList>('/funds?' + params.toString(), 15000),
   fundsLookup: (ids: string[]) => get<{ rows: FundDTO[] }>('/funds/lookup?ids=' + ids.join(','), 10000),
   fundHistory: (id: string, from?: string) => get<{ id: string; points: [number, number][] }>(`/funds/${id}/history${from ? '?from=' + from : ''}`, 15000),
+  assetNews: (symbol: string) => get<{ items: NewsItem[]; updatedAt: number }>('/news/asset?symbol=' + encodeURIComponent(symbol), 15000),
   news: (q?: string, limit = 40) =>
     get<{ items: NewsItem[]; updatedAt: number }>(`/news?limit=${limit}${q ? '&q=' + encodeURIComponent(q) : ''}`, 9000),
 };

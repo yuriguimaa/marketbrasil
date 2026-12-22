@@ -3,12 +3,10 @@ import { Link, useParams } from 'react-router-dom';
 import { CLASS_LABEL, getAsset, hasFundamentals } from '../data/universe';
 import { PriceChart } from '../components/PriceChart';
 import { TradingViewChart, tvSymbol } from '../components/TradingViewChart';
-import { NewsRow, useNews } from '../components/NewsList';
+import { AssetNews } from '../components/AssetNews';
 import { DemoNotice, Flash, Logo, MarketTag, Odometer, Panel, Seg, SourceTag, StarButton } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { getEtfInfo, loadFundamentals, loadHistory, perf, useMarket } from '../services/marketData';
-import { relatedTo } from '../services/news';
-import { matchAssets } from '../services/portfolioNews';
 import { compact, dirClass, num, pct, price, signed, timeHM, unitLabel } from '../lib/format';
 import { supportResistance, technicalSummary } from '../lib/indicators';
 import type { Bar, Fundamentals, History } from '../types';
@@ -35,7 +33,6 @@ export default function AssetPage() {
   useEffect(() => { setChartSrc(null); }, [symbol]);
   const src = chartSrc ?? (a?.cls === 'future' ? 'tv' : 'mb');
   const [fund, setFund] = useState<Fundamentals | null>(null);
-  const news = useNews();
   usePageMeta(
     a ? (isFundId(a.symbol) ? a.name : `${a.symbol} · ${a.name}`) : 'Ativo não encontrado',
     a ? `Cotação de ${a.symbol} (${a.name}): gráfico, histórico de preços, indicadores técnicos e fundamentalistas e notícias relacionadas.` : undefined,
@@ -53,7 +50,6 @@ export default function AssetPage() {
 
   const tech = useMemo(() => (daily.length > 30 ? technicalSummary(daily) : null), [daily]);
   const sr = useMemo(() => (daily.length > 30 ? supportResistance(daily.slice(-120)) : null), [daily]);
-  const related = useMemo(() => (a && news ? (a.realOnly && a.cls === 'stock' ? news.items.filter((n) => matchAssets(n, [a]).length) : relatedTo(news.items, a.symbol, a.name)).slice(0, 6) : []), [news, a]);
 
   if (isFundId(symbol) && !getFund(symbol)) {
     return fundMissing(symbol)
@@ -69,6 +65,8 @@ export default function AssetPage() {
   const isRate = a.unit === 'PCT';
   // futuros da B3: sem fonte gratuita própria; cotação e gráfico vêm só do widget do TradingView
   const tvOnly = a.cls === 'future';
+  // futuros não têm notícias próprias nos portais
+  const withNews = a.cls !== 'future';
   const b3Stock = a.cls === 'stock' && a.market === 'BR';
   const etf = a.cls === 'etf' ? getEtfInfo(a.symbol) : undefined;
   const curr = a.unit === 'BRL' ? 'R$' : a.unit === 'USD' ? 'US$' : unitLabel(a.unit);
@@ -113,11 +111,14 @@ export default function AssetPage() {
         {daily.length > 1 && q && (() => { const v = (q.price / daily[0].close - 1) * 100; return <div><div className="k">12 meses</div><div className={'v num ' + dirClass(v)}>{pct(v)}</div></div>; })()}
       </div>}
 
+      <div className={withNews ? 'asset-chart' : undefined}>
       <Panel flush title={tvSymbol(a) && !tvOnly ? <Seg value={src} options={[['mb', 'Gráfico MarketBrasil'], ['tv', 'Gráfico TradingView']]} onChange={setChartSrc} /> : undefined}>
         {src === 'tv'
           ? <TradingViewChart asset={a} />
           : <PriceChart asset={a} full height={420} defaultPeriod={a.cls === 'rate' ? '1A' : '3M'} onHistory={setChartHist} />}
       </Panel>
+      {withNews && <AssetNews symbols={[a.symbol]} step={12} compact />}
+      </div>
 
       {!tvOnly && <>
       <div className="grid g-3" style={{ marginTop: 12 }}>
@@ -194,7 +195,7 @@ export default function AssetPage() {
         )}
       </div>
 
-      <div className="grid g-2" style={{ marginTop: 12 }}>
+      <div style={{ marginTop: 12 }}>
         <Panel flush title="Histórico de preços" right={chartHist && <span className="dim" style={{ fontSize: 11 }}>Período do gráfico: {chartHist.period}</span>}>
           <div className="table-wrap" style={{ maxHeight: 420, overflowY: 'auto' }}>
             <table className="t">
@@ -217,9 +218,6 @@ export default function AssetPage() {
               </tbody>
             </table>
           </div>
-        </Panel>
-        <Panel flush title={`Notícias relacionadas a ${a.symbol}`} foot={news?.live ? 'Fonte: portais financeiros (RSS)' : 'Manchetes de exemplo'}>
-          {related.length ? related.map((n) => <NewsRow key={n.id} n={n} />) : <div className="empty">Nenhuma notícia recente mencionando {a.symbol}.</div>}
         </Panel>
       </div>
       </>}

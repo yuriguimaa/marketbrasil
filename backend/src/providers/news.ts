@@ -1,3 +1,4 @@
+import { B3_STOCK_NAMES } from '../b3-stocks.js';
 import { cached, getText } from '../cache.js';
 import type { NewsItem } from '../types.js';
 
@@ -41,9 +42,9 @@ const CATS: [string, RegExp][] = [
 // Seções fora do tema mercado financeiro
 const OFF_TOPIC = /\/(brasil|politica|esportes?|saude|entretenimento|lifestyle|cultura|celebridades)\//i;
 
-function parse(xml: string, source: string): NewsItem[] {
+function parse(xml: string, source: string, keep: (raw: string, title: string) => boolean = () => true): NewsItem[] {
   const items = xml.split(/<item[\s>]/i).slice(1).map((chunk) => chunk.split(/<\/item>/i)[0]);
-  return items.map((it) => {
+  return items.filter((it) => keep(it, strip(tag(it, 'title')))).map((it) => {
     const title = strip(tag(it, 'title'));
     const link = strip(tag(it, 'link')) || strip(tag(it, 'guid'));
     let desc = strip(strip(tag(it, 'description')));
@@ -58,10 +59,83 @@ function parse(xml: string, source: string): NewsItem[] {
   }).filter((n) => n.title && !OFF_TOPIC.test(n.url ?? ''));
 }
 
+// ---------- Notícias de um ativo ----------
+
+/** Páginas por assunto dos mesmos portais. A busca deles não é usada (o Money Times pede isso no robots.txt). */
+const TOPICS: [string, (slug: string) => string][] = [
+  ['InfoMoney', (s) => `https://www.infomoney.com.br/tudo-sobre/${s}/feed/`],
+  ['Money Times', (s) => `https://www.moneytimes.com.br/tag/${s}/feed/`],
+  ['Seu Dinheiro', (s) => `https://www.seudinheiro.com/tag/${s}/feed/`],
+];
+/** Nomes que os portais usam e que não saem do nome cadastrado (pelas 4 letras do código). */
+const ALIASES: Record<string, string[]> = {
+  ITUB: ['Itaú'], AXIA: ['Axia'], SANB: ['Santander'], RADL: ['RD Saúde'], MGLU: ['Magalu'], GOAU: ['Gerdau'], AUAU: ['Petz', 'Cobasi'], NATU: ['Natura'],
+  AURE: ['Auren'], BRAV: ['Brava'], VBBR: ['Vibra'], ISAE: ['Isa Energia Brasil'], HBSA: ['Hidrovias'], ONCO: ['Oncoclínicas'], CPFE: ['CPFL'], EGIE: ['Engie'],
+};
+/** Ativos que não são ações da B3: assunto nos portais. */
+const TOPIC_OF: Record<string, string[]> = {
+  IBOV: ['ibovespa'], IFIX: ['ifix'], SMLL: ['small-caps'], USDBRL: ['dolar'], SELIC: ['selic'], CDI: ['cdi'], SPX: ['sp-500'], IXIC: ['nasdaq'], DJI: ['dow-jones'],
+  BTC: ['bitcoin'], ETH: ['ethereum'], SOL: ['solana'], XRP: ['xrp'], JBSS32: ['jbs'],
+  AAPL: ['apple'], MSFT: ['microsoft'], NVDA: ['nvidia'], AMZN: ['amazon'], META: ['meta'], GOOGL: ['google', 'alphabet'], TSLA: ['tesla'],
+  AAPL34: ['apple'], MSFT34: ['microsoft'], NVDC34: ['nvidia'], AMZO34: ['amazon'], M1TA34: ['meta'], GOGL34: ['google', 'alphabet'], TSLA34: ['tesla'],
+};
+export const slugOf = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** "Pão de Açúcar (GPA) ON" → ["Pão de Açúcar", "GPA"]; "Axia Energia (ex-Eletrobras) ON" → ["Axia Energia", "Eletrobras"]. */
+export function companyNames(symbol: string): string[] {
+  const full = B3_STOCK_NAMES[symbol];
+  if (!full) return [];
+  const name = full.replace(/ (ON|PN[A-D]?|Unit)$/, '');
+  const inside = name.match(/\((.*?)\)/)?.[1].replace(/^ex-/, '').split(' e ') ?? [];
+  return [...new Set([...(ALIASES[symbol.slice(0, 4)] ?? []), name.replace(/\s*\(.*?\)/, ''), ...inside])];
+}
+const wordRe = (s: string) => new RegExp(`(^|[^\\p{L}\\d])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d])`, 'u');
+
+/**
+ * Filtro de um feed por assunto. O assunto pode ser outra coisa com o mesmo nome (Mundial, Estrela, Azul): vale a notícia que
+ * cita o código da empresa em qualquer parte ou, se o feed é mesmo da empresa (alguma cita o código), a que traz o nome no título.
+ */
+export function topicFilter(symbol: string, names: string[], xml: string): (raw: string, title: string) => boolean {
+  const code = new RegExp(`\\b${symbol.slice(0, 4)}\\d{1,2}\\b`);
+  const about = code.test(xml);
+  const named = names.map(wordRe);
+  return (raw, title) => code.test(raw) || (about && named.some((re) => re.test(title)));
+}
+
+const MAX_AGE = 180 * 86_400_000;
+const byDate = (items: NewsItem[]) => {
+  const seen = new Set<string>();
+  return items.sort((a, b) => b.publishedAt - a.publishedAt).filter((n) => { const k = n.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+};
+
 export const news = {
   id: 'rss', name: 'Notícias (RSS)', scope: FEEDS.map((f) => f.source).join(', '),
   enabled: () => true,
   note: 'Feeds públicos; links abrem no site original.',
+
+  /** Notícias de um ativo: páginas por assunto dos portais, mais as manchetes gerais que o citam. `partial`: algum portal falhou. */
+  async about(symbol: string, limit = 20): Promise<{ items: NewsItem[]; updatedAt: number; partial: boolean }> {
+    return cached(`news:about:${symbol}`, 10 * 60_000, async () => {
+      const names = companyNames(symbol);
+      const slugs = names.length ? [...new Set(names.map(slugOf))].slice(0, 3) : TOPIC_OF[symbol] ?? (/\d{2}$/.test(symbol) ? [symbol.toLowerCase()] : []);
+      let partial = false;
+      const jobs = slugs.flatMap((slug) => TOPICS.map(async ([source, url]) => {
+        try {
+          const xml = await getText(url(slug), 7000);
+          return parse(xml, source, names.length ? topicFilter(symbol, names, xml) : undefined);
+        } catch (e) {
+          if (!/^404\b/.test((e as Error).message)) partial = true; // 404: o portal não tem página para o assunto
+          return [];
+        }
+      }));
+      const named = names.filter((n) => n.length > 3 && n.includes(' ')).map(wordRe);
+      const general = this.list({ limit: 200 }).then((r) => r.items.filter((n) =>
+        n.tickers.some((t) => t === symbol || (names.length > 0 && t.slice(0, 4) === symbol.slice(0, 4))) || named.some((re) => re.test(n.title))), () => [] as NewsItem[]);
+      const items = byDate((await Promise.all([...jobs, general])).flat()).filter((n) => Date.now() - n.publishedAt < MAX_AGE);
+      if (!items.length && partial) throw new Error('portais fora do ar');
+      return { items: items.slice(0, limit), updatedAt: Date.now(), partial };
+    });
+  },
 
   async list({ q, limit = 40 }: { q?: string; limit?: number } = {}): Promise<{ items: NewsItem[]; updatedAt: number }> {
     const all = await cached('news:all', 5 * 60_000, async () => {

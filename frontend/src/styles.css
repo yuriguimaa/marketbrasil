@@ -1261,3 +1261,15 @@ html:has(.welcome[open]) { overflow: hidden; }
   .welcome[open] { animation: fade .2s ease both !important; }
   .welcome.closing { animation: welcome-fade-out .18s ease both !important; }
 }
+
+/* ---------- notícias do ativo ---------- */
+.asset-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.asset-news-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.asset-news-more { display: flex; justify-content: center; padding: 10px; }
+@media (min-width: 1200px) {
+  .asset-chart { grid-template-columns: minmax(0, 1fr) 320px; }
+  /* a coluna acompanha a altura do gráfico e rola por dentro */
+  .asset-chart > .asset-news { position: relative; }
+  .asset-chart > .asset-news > .panel { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .asset-chart .asset-news-list { flex: 1; min-height: 0; overflow-y: auto; }
+}

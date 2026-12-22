@@ -4,7 +4,7 @@
  * Códigos e setores: formulário cadastral das companhias abertas (CVM, dados abertos), completado pela lista da brapi.
  * Entram as ações com negócio no último mês (Yahoo Finance). Quem já está na lista nunca sai sozinho, nem muda de nome:
  * senão a posição de quem tem a ação sumiria da carteira. O workflow "Ações da B3" roda isto nos dias úteis.
- * Grava backend/src/b3-stocks.ts (códigos) e frontend/src/data/b3Stocks.ts (código, nome e setor).
+ * Grava backend/src/b3-stocks.ts (códigos e nomes) e frontend/src/data/b3Stocks.ts (código, nome e setor).
  */
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -98,6 +98,14 @@ export function mergeStocks(current: readonly StockRow[], found: readonly StockR
   return { rows: [...current, ...added].sort((a, b) => (a[0] < b[0] ? -1 : 1)), added, quiet: current.map((r) => r[0]).filter((s) => !seen.has(s)) };
 }
 
+export function writeLists(rows: readonly StockRow[]) {
+  const head = '// Gerado por backend/jobs/b3-stocks.ts a partir dos dados abertos da CVM e da lista da brapi. Não edite à mão.\n';
+  const str = (s: string) => `'${s.replace(/'/g, "\\'")}'`;
+  const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+  writeFileSync(at('../src/b3-stocks.ts'), `${head}/** Código e nome. */\nexport const B3_STOCK_NAMES: Readonly<Record<string, string>> = {\n${rows.map((r) => `  ${r[0]}: ${str(r[1])},`).join('\n')}\n};\nexport const B3_STOCKS: readonly string[] = Object.keys(B3_STOCK_NAMES);\n`);
+  writeFileSync(at('../../frontend/src/data/b3Stocks.ts'), `${head}/** [código, nome, setor] */\nexport const B3_STOCK_LIST: readonly [string, string, string][] = [\n${rows.map((r) => `  [${r.map(str).join(', ')}],`).join('\n')}\n];\n`);
+}
+
 async function run() {
   // fora da pasta do backend: caminho em variável, para o TypeScript não tentar compilar o frontend junto
   const listFile = new URL('../../frontend/src/data/b3Stocks.ts', import.meta.url).href;
@@ -120,11 +128,7 @@ async function run() {
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');
   if (!added.length) return;
-  const head = '// Gerado por backend/jobs/b3-stocks.ts a partir dos dados abertos da CVM e da lista da brapi. Não edite à mão.\n';
-  const str = (s: string) => `'${s.replace(/'/g, "\\'")}'`;
-  const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
-  writeFileSync(at('../src/b3-stocks.ts'), `${head}export const B3_STOCKS: readonly string[] = [\n${rows.map((r) => `  ${str(r[0])},`).join('\n')}\n];\n`);
-  writeFileSync(at('../../frontend/src/data/b3Stocks.ts'), `${head}/** [código, nome, setor] */\nexport const B3_STOCK_LIST: readonly [string, string, string][] = [\n${rows.map((r) => `  [${r.map(str).join(', ')}],`).join('\n')}\n];\n`);
+  writeLists(rows);
   console.log(`${rows.length} ações na lista, de ${all.length} códigos (${failed} consultas com falha)`);
 }
 

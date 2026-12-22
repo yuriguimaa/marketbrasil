@@ -18,6 +18,7 @@ import { Panel, UpdatedAt } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { AssetSelectorBar } from '../components/compare/AssetSelectorBar';
 import { ChartLegend, PerformanceChart } from '../components/compare/PerformanceChart';
+import { AssetNews } from '../components/AssetNews';
 import { MetricsComparisonTable } from '../components/compare/MetricsComparisonTable';
 import { CompareEmpty, CompareSkeleton } from '../components/compare/CompareStates';
 import { ASSET_COLORS, BENCHMARKS, BENCHMARK_SYMBOLS, DEFAULT_BENCHMARKS, MAX_ASSETS, type CompareItem, type ComputedItem, itemLabel } from '../components/compare/model';
@@ -142,6 +143,9 @@ export default function Comparator() {
   const demo = chartItems.filter((c) => c.source === 'demo').map((c) => c.symbol);
   const range = chartItems[0]?.cumulative;
 
+  // fundos têm os próprios comunicados; aqui entram os ativos de bolsa e cripto
+  const newsSymbols = symbols.filter((s) => !isFundId(s) && getAsset(s)?.cls !== 'future');
+
   // ---------- legenda ----------
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [zoomValues, setZoomValues] = useState<Record<string, number | undefined> | null>(null);
@@ -239,6 +243,8 @@ export default function Comparator() {
               </div>
             ) : <div className="empty">Nenhum histórico disponível para esta seleção.</div>}
           </Panel>
+
+          {newsSymbols.length > 0 && <div style={{ marginTop: 12 }}><AssetNews symbols={newsSymbols} /></div>}
 
           <div style={{ marginTop: 12 }}>
             <Panel flush title={<h2>Indicadores no período <span className="dim" style={{ fontWeight: 400 }}>· {periodLabel(period)}</span></h2>}

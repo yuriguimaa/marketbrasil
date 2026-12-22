@@ -151,3 +151,16 @@ test('lista de ações: acrescenta as novas e nunca tira nem renomeia as que já
   assert.deepEqual([r.added.length, r.quiet], [1, ['BBBB3']]);
   assert.throws(() => mergeStocks([], Array.from({ length: 26 }, (_, i) => [`A${i}`, '', ''] as const)), /26 ações novas/);
 });
+
+test('notícias do papel: nomes, assunto e filtro de nomes que também são outra coisa', async () => {
+  const { companyNames, slugOf, topicFilter } = await import('../src/providers/news.js');
+  assert.deepEqual(companyNames('PCAR3'), ['Pão de Açúcar', 'GPA']);
+  assert.deepEqual(companyNames('AXIA3'), ['Axia', 'Axia Energia', 'Eletrobras']);
+  assert.equal(slugOf('Pão de Açúcar'), 'pao-de-acucar');
+  // página "mundial" fala de futebol: nada cita MNDL3, nada entra
+  assert.equal(topicFilter('MNDL3', ['Mundial'], '<item>Mundial de Clubes</item>')('Mundial de Clubes', 'Mundial de Clubes'), false);
+  const vale = topicFilter('VALE3', ['Vale'], '<item>Vale (VALE3) sobe</item>');
+  assert.equal(vale('minério cai e pesa em VALE3', 'Minério cai'), true);
+  assert.equal(vale('texto', 'Lucro da Vale cresce'), true);
+  assert.equal(vale('texto', 'Quanto custa um vale-presente'), false);
+});
