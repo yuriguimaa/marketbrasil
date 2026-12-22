@@ -89,7 +89,8 @@ async function historyOf(symbol: string, period: Period): Promise<History | null
     if (!p.history || !p.supports(symbol)) continue;
     try {
       const h = await p.history(symbol, period);
-      if (h?.bars) h.bars = cleanBars(h.bars);
+      // taxas do Banco Central não são preços: IPCA negativo ou zero é dado válido e não pode ser descartado
+      if (h?.bars && !(symbol in BCB_SERIES)) h.bars = cleanBars(h.bars);
       if (h && h.bars.length >= 2) return h;
     } catch (e) { console.warn(`[history] ${p.id} ${symbol}:`, (e as Error).message); }
   }

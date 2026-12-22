@@ -1,6 +1,8 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { run, saveSeries } from '../jobs/bcb-series.js';
+import { buildApp } from '../src/app.js';
+import { clearCache } from '../src/cache.js';
 import { ensureBcbSchema, pglite, setDb, type Db } from '../src/funds/db.js';
 import { bcb, fetchSeries, isFresh, storedSeries } from '../src/providers/bcb.js';
 
@@ -79,6 +81,20 @@ test('mês repetido na emenda das janelas entra uma vez; nova tentativa continua
     assert.deepEqual((await fetchSeries('IPCA', 700, 1, done)).map((p) => p.value), [0.2, 0.3]);
     assert.equal(calls, 3);
   } finally { globalThis.fetch = down; }
+});
+
+test('API: meses de IPCA negativo ou zero continuam no histórico', async () => {
+  const vals = [0.4, 0.5, -0.36, -0.68, 0, 0.59, 0.41, 0.62, -0.1, 0.3];
+  const now = new Date();
+  const month = (i: number) => Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - vals.length + i, 1) / 1000;
+  await db.query('delete from public.bcb_series where symbol = $1', ['IPCA']);
+  await saveSeries(db, 'IPCA', vals.map((value, i) => ({ time: month(i), value })));
+  clearCache();
+  const app = await buildApp();
+  try {
+    const r = await app.inject('/api/history?symbol=IPCA&period=1A');
+    assert.deepEqual(r.json().bars.map((b: { close: number }) => b.close), vals);
+  } finally { await app.close(); }
 });
 
 test('a tabela pode ser criada mais de uma vez', async () => { await ensureBcbSchema(db); await ensureBcbSchema(db); });

@@ -57,7 +57,8 @@ export function isFresh(sym: string, points: Point[]): boolean {
 
 /** Lê a cópia do banco; só consulta o Banco Central ao vivo se ela faltar ou estiver velha. `n` = pregões aproximados (máx. ~10 anos). */
 async function series(sym: string, n: number): Promise<Point[]> {
-  const days = Math.min(3650, Math.ceil(n * 1.45) + 7);
+  // o IPCA de cada mês tem a data do dia 1º: um mês de folga para o primeiro não ficar de fora
+  const days = Math.min(3650, Math.ceil(n * 1.45) + 7 + (sym === 'IPCA' ? 31 : 0));
   const saved = await cached(`bcb:db:${sym}`, 30 * 60_000, async () => {
     const db = await getDb();
     const points = db ? await storedSeries(db, sym) : [];

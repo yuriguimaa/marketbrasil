@@ -6,6 +6,8 @@
 interface Entry { at?: number; value?: unknown; pending?: Promise<unknown>; failedAt?: number; error?: unknown }
 const store = new Map<string, Entry>();
 const FAIL_BACKOFF_MS = 30_000;
+/** Só para testes. */
+export const clearCache = () => store.clear();
 export async function cached<T>(key: string, ttlMs: number, fn: () => T | Promise<T>): Promise<T> {
   const hit = store.get(key);
   const now = Date.now();
