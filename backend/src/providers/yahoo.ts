@@ -168,12 +168,12 @@ export const yahoo: Provider = {
 export async function yearly(symbols: readonly string[]): Promise<Record<string, Yearly>> {
   if (!enabled()) return {};
   const list = symbols.filter((s) => s in MAP);
-  const res = await pool(list, 8, (s) => chart(s, '1y', '1d', 10 * 60_000));
+  const [res, prevs] = await Promise.all([pool(list, 8, (s) => chart(s, '1y', '1d', 10 * 60_000)), previousCloses(list)]);
   const out: Record<string, Yearly> = {};
   res.forEach((r, i) => {
     if (r.status !== 'fulfilled') return;
     const bars = repairBars(toBars(r.value), Object.values(r.value.events?.splits ?? {}), B3_BOND_ETFS.has(list[i]));
-    const quote = lastQuote(list[i], bars, r.value.meta);
+    const quote = lastQuote(list[i], bars, r.value.meta, prevs[list[i]] ?? (missingDay(r.value) ? null : undefined));
     if (quote) out[list[i]] = { quote, bars, dy: yieldOf(Object.values(r.value.events?.dividends ?? {}), quote.price) };
   });
   return out;
@@ -187,12 +187,38 @@ export function yieldOf(dividends: { date: number; amount: number }[], price: nu
   return sum > 0 && price > 0 ? (sum / price) * 100 : undefined;
 }
 
-/** Cotação a partir das velas diárias: a última é o pregão mais recente, a penúltima dá o fechamento anterior. */
-export function lastQuote(symbol: string, bars: Bar[], meta: ChartResult['meta'] = {}): Quotes[string] | undefined {
+/** Fechamento anterior de cada ativo, em lotes: a série diária às vezes vem sem os últimos pregões. */
+async function previousCloses(symbols: string[]): Promise<Record<string, number>> {
+  const lots: string[][] = [];
+  for (let i = 0; i < symbols.length; i += 20) lots.push(symbols.slice(i, i + 20));
+  const res = await pool(lots, 4, (lot) => cached<Record<string, { chartPreviousClose?: number | null }>>(`yh:spark:${lot[0]}:${lot.length}`, 10 * 60_000, () =>
+    getJSON(`https://query1.finance.yahoo.com/v8/finance/spark?range=1d&interval=1d&symbols=${lot.map((s) => encodeURIComponent(MAP[s])).join(',')}`, { headers: HEADERS })));
+  const out: Record<string, number> = {};
+  res.forEach((r, i) => {
+    if (r.status !== 'fulfilled') return;
+    for (const s of lots[i]) { const p = r.value[MAP[s]]?.chartPreviousClose; if (p && p > 0) out[s] = p; }
+  });
+  return out;
+}
+
+/** Algum dos últimos pregões veio vazio? Então a penúltima vela não é o fechamento anterior. */
+const missingDay = (r: ChartResult) => {
+  const c = r.indicators?.quote?.[0]?.close ?? [];
+  let i = c.length - 1;
+  while (i >= 0 && c[i] == null) i--;
+  return i > 0 && c[i - 1] == null;
+};
+
+/**
+ * Cotação a partir das velas diárias: a última é o pregão mais recente. O fechamento anterior vem em `prevClose`;
+ * sem ele vale a penúltima vela, e null (não dá para saber) deixa o ativo sem cotação em vez de mostrar variação errada.
+ */
+export function lastQuote(symbol: string, bars: Bar[], meta: ChartResult['meta'] = {}, prevClose?: number | null): Quotes[string] | undefined {
+  if (prevClose === null) return undefined;
   const last = bars[bars.length - 1];
   if (!last) return undefined;
   const price = last.close;
-  const prev = bars[bars.length - 2]?.close ?? last.open;
+  const prev = prevClose ?? bars[bars.length - 2]?.close ?? last.open;
   return {
     symbol, price, prevClose: prev, change: price - prev, changePct: (price / prev - 1) * 100,
     open: last.open, high: last.high, low: last.low, volume: last.volume, volumeFin: last.volume * price,

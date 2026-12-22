@@ -80,6 +80,9 @@ test('cotação dos ETFs sai das velas diárias; recém-listado usa a abertura',
   assert.equal(q.volumeFin, 1020);
   assert.equal(lastQuote('XF3511', [bar(D, 10, { open: 8 })])!.changePct, 25);
   assert.equal(lastQuote('STRH11', []), undefined);
+  // série sem os últimos pregões: vale o fechamento anterior informado à parte
+  assert.ok(Math.abs(lastQuote('BOVV11', [bar(D, 170.42), bar(6 * D, 170.66)], {}, 173.12)!.changePct + 1.42) < 0.01);
+  assert.equal(lastQuote('BOVV11', [bar(D, 170.42), bar(6 * D, 170.66)], {}, null), undefined);
 });
 
 test('nomes e categorias dos ETFs da B3', async () => {
