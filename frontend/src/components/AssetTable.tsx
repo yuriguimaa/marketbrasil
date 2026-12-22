@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFlip, useTransitionNavigate } from '../lib/motion';
 import type { Asset, Fundamentals, Quote } from '../types';
 import { compact, dirClass, num, pct, price, signed } from '../lib/format';
@@ -40,6 +40,32 @@ export const C = {
   star: (): Col => ({ key: 'star', label: '', render: (r) => <StarButton symbol={r.a.symbol} /> }),
 };
 
+/** Linhas mostradas de cada vez: centenas de linhas na tela deixavam a página lenta. */
+const PAGE = 50;
+
+/** Mesmos valores, mesmo que o objeto seja outro (a cada ciclo chegam objetos novos com os mesmos preços). */
+export const sameValues = (x?: object, y?: object) => {
+  if (x === y) return true;
+  if (!x || !y) return false;
+  const a = x as Record<string, unknown>, b = y as Record<string, unknown>;
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  keys.delete('updatedAt'); // o horário não aparece na tabela
+  return [...keys].every((k) => Object.is(a[k], b[k]));
+};
+const sameSpark = (x?: number[], y?: number[]) => x === y || (!!x && !!y && x.length === y.length && x.every((v, i) => v === y[i]));
+
+/** Linha da tabela: só é redesenhada quando algum valor dela muda. `version` muda quando chegam variações ou cadastros. */
+const TableRow = memo(function TableRow({ r, columns }: { r: Row; columns: Col[]; version: number }) {
+  const nav = useTransitionNavigate();
+  const open = () => nav('/ativo/' + r.a.symbol);
+  return (
+    <tr data-flip={r.a.symbol} className="click" tabIndex={0} aria-label={`Abrir ${r.a.symbol}, ${r.a.name}`} onClick={open}
+      onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); open(); } }}>
+      {columns.map((c) => <td key={c.key} className={(c.left ? 'l ' : '') + (c.className ?? '')}>{c.render(r)}</td>)}
+    </tr>
+  );
+}, (p, n) => p.version === n.version && p.columns === n.columns && p.r.a === n.r.a && sameValues(p.r.q, n.r.q) && sameValues(p.r.f, n.r.f) && sameSpark(p.r.spark, n.r.spark));
+
 interface Props {
   assets: Asset[];
   columns: Col[];
@@ -52,9 +78,9 @@ interface Props {
 export function AssetTable({ assets, columns, defaultSort, limit, maxHeight, empty = 'Nenhum ativo encontrado.' }: Props) {
   const quotes = useMarket((s) => s.quotes);
   const sparks = useMarket((s) => s.sparks);
-  const nav = useTransitionNavigate();
+  const version = useMarket((s) => s.refsVersion);
+  const [shown, setShown] = useState(PAGE);
   const body = useRef<HTMLTableSectionElement>(null);
-  useFlip(body); // quando a ordem muda (cotação nova ou clique no cabeçalho), as linhas deslizam
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | undefined>(defaultSort);
 
   const rows = useMemo(() => {
@@ -69,7 +95,10 @@ export function AssetTable({ assets, columns, defaultSort, limit, maxHeight, emp
       });
     }
     return limit ? rs.slice(0, limit) : rs;
-  }, [assets, quotes, sparks, sort, columns, limit]);
+  }, [assets, quotes, sparks, sort, columns, limit, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const visible = rows.slice(0, shown);
+  const rest = rows.length - visible.length;
+  useFlip(body, visible.map((r) => r.a.symbol).join()); // quando a ordem muda (cotação nova ou clique no cabeçalho), as linhas deslizam
 
   const clickSort = (c: Col) => {
     if (!c.sort) return;
@@ -94,15 +123,15 @@ export function AssetTable({ assets, columns, defaultSort, limit, maxHeight, emp
           </tr>
         </thead>
         <tbody ref={body}>
-          {rows.map((r) => (
-            <tr key={r.a.symbol} data-flip={r.a.symbol} className="click" tabIndex={0} aria-label={`Abrir ${r.a.symbol}, ${r.a.name}`}
-              onClick={() => nav('/ativo/' + r.a.symbol)}
-              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); nav('/ativo/' + r.a.symbol); } }}>
-              {columns.map((c) => <td key={c.key} className={(c.left ? 'l ' : '') + (c.className ?? '')}>{c.render(r)}</td>)}
-            </tr>
-          ))}
+          {visible.map((r) => <TableRow key={r.a.symbol} r={r} columns={columns} version={version} />)}
         </tbody>
       </table>
+      {rest > 0 && (
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8, padding: 12, position: 'sticky', left: 0 }}>
+          <button type="button" className="btn" onClick={() => setShown((n) => n + PAGE)}>Ver mais {Math.min(PAGE, rest)}</button>
+          <span className="dim" style={{ fontSize: 12 }}>{visible.length} de {rows.length}</span>
+        </div>
+      )}
       {!rows.length && <div className="empty">{empty}</div>}
     </div>
   );

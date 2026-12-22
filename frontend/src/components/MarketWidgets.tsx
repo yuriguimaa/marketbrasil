@@ -16,10 +16,10 @@ export function CardRow({ items }: { items: [string, string][] }) {
 export function Movers({ assets, n = 5 }: { assets: Asset[]; n?: number }) {
   const quotes = useMarket((s) => s.quotes);
   const box = useRef<HTMLDivElement>(null);
-  useFlip(box);
   const sorted = useMemo(() => assets.filter((a) => quotes[a.symbol]).sort((a, b) => quotes[b.symbol].changePct - quotes[a.symbol].changePct), [assets, quotes]);
   const ups = sorted.filter((a) => quotes[a.symbol].changePct > 0).length;
   const downs = sorted.filter((a) => quotes[a.symbol].changePct < 0).length;
+  useFlip(box, [...sorted.slice(0, n), ...sorted.slice(-n)].map((a) => a.symbol).join());
   const list = (xs: Asset[]) => xs.map((a) => (
     <Link key={a.symbol} to={'/ativo/' + a.symbol} className="list-row" data-flip={a.symbol}>
       <b style={{ width: 64 }}>{a.symbol}</b>
@@ -85,13 +85,13 @@ export function DayMovers({ groups, n = 5, title = 'Maiores altas e baixas do di
   const quotes = useMarket((s) => s.quotes);
   const [g, setG] = useState(groups[0][0]);
   const box = useRef<HTMLDivElement>(null);
-  useFlip(box);
   const assets = (groups.find((x) => x[0] === g) ?? groups[0])[2];
   const { ups, downs, total } = useMemo(() => {
     const xs = assets.filter((a) => quotes[a.symbol] && isFinite(quotes[a.symbol].changePct) && isLiquid(a, quotes[a.symbol]));
     const by = [...xs].sort((a, b) => quotes[b.symbol].changePct - quotes[a.symbol].changePct);
     return { ups: by.filter((a) => quotes[a.symbol].changePct > 0).slice(0, n), downs: by.filter((a) => quotes[a.symbol].changePct < 0).reverse().slice(0, n), total: xs.length };
   }, [assets, quotes, n]);
+  useFlip(box, [...ups, ...downs].map((a) => a.symbol).join());
   const col = (label: string, xs: Asset[], cls: string, empty: string) => (
     <div className="movers-col">
       <div className={'movers-head ' + cls}>{label}</div>

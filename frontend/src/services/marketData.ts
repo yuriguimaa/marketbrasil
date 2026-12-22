@@ -21,10 +21,12 @@ export interface MarketState {
   liveCount: number;
   /** Fundos reais da CVM disponíveis no backend (senão, só os de exemplo). */
   funds: boolean;
+  /** Muda quando chegam variações, dividendos ou cadastros, que ficam fora das cotações. */
+  refsVersion: number;
 }
 
 let state: MarketState = {
-  quotes: {}, sparks: {}, lastUpdate: 0, backend: 'checking', providers: [], liveCount: 0, funds: false,
+  quotes: {}, sparks: {}, lastUpdate: 0, backend: 'checking', providers: [], liveCount: 0, funds: false, refsVersion: 0,
 };
 /** Ativos com gerador de demonstração (os demais só aparecem com dados reais). */
 const DEMO_ASSETS = ALL_ASSETS.filter((a) => !a.realOnly);
@@ -94,9 +96,11 @@ onFundsRegistered(() => { state = { ...state, ...compose() }; emit(); });
 
 async function refresh() {
   demoTick(DEMO_ASSETS);
-  // 1) publica imediatamente (demo + últimas cotações reais)
-  state = { ...state, ...compose(), lastUpdate: Date.now() };
-  emit();
+  // sem o servidor, publica já; com ele, uma vez só por ciclo, quando as cotações chegam
+  if (state.backend !== 'online') {
+    state = { ...state, ...compose(), lastUpdate: Date.now() };
+    emit();
+  }
   if (busy) return;
   busy = true;
   try { await refreshBackend(); } finally { busy = false; }
@@ -105,6 +109,10 @@ async function refresh() {
 async function refreshBackend() {
   let backend = state.backend;
   let providers = state.providers;
+  // na abertura, tudo sai junto: esperar um para pedir o outro somava as demoras
+  const askQuotes = () => api.quotes(DEMO_ASSETS.filter((a) => a.cls !== 'fund').map((a) => a.symbol));
+  const early = backend === 'checking' ? askQuotes() : null;
+  if (early) { void loadEtfs(); void loadStocks(); }
   if (backend !== 'online' || Date.now() - statusChecked > 60_000) {
     const st = await api.status();
     statusChecked = Date.now();
@@ -116,7 +124,7 @@ async function refreshBackend() {
   }
 
   if (backend === 'online') {
-    const res = await api.quotes(DEMO_ASSETS.filter((a) => a.cls !== 'fund').map((a) => a.symbol));
+    const res = await (early ?? askQuotes());
     if (res?.quotes) {
       for (const [sym, q] of Object.entries(res.quotes)) {
         const a = ALL_ASSETS.find((x) => x.symbol === sym);
@@ -147,6 +155,9 @@ async function refreshBackend() {
   if (backend === 'online' && Object.keys(lastLive).length) { void warmPerf(); void loadEtfs(); void loadStocks(); }
 }
 
+/** Resposta guardada na CDN há mais de 15 minutos: aparece na hora, e a atualizada é pedida 20 segundos depois. */
+const nextLoad = (at?: number) => (at && Date.now() - at > 15 * 60_000 ? Date.now() - 10 * 60_000 + 20_000 : Date.now());
+
 let etfsAt = 0;
 /** Todos os ETFs da B3, em lote e a cada 10 minutos (a maioria negocia pouco). */
 async function loadEtfs() {
@@ -154,12 +165,13 @@ async function loadEtfs() {
   etfsAt = Date.now();
   const res = await api.etfs();
   if (!res?.quotes) { etfsAt = Date.now() - 9 * 60_000; return; } // tenta de novo em 1 minuto
+  etfsAt = nextLoad(res.at);
   etfInfos = res.info ?? {};
   for (const [s, q] of Object.entries(res.quotes)) {
     if (res.refs[s]) perfRefs.set(s, res.refs[s]);
-    if (getAsset(s)?.realOnly && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
+    if ((getAsset(s)?.realOnly || !lastLive[s]) && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
   }
-  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length };
+  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length, refsVersion: state.refsVersion + 1 };
   emit();
   etfsReady();
 }
@@ -173,13 +185,15 @@ async function loadStocks() {
   stocksAt = Date.now();
   const res = await api.stocks();
   if (!res?.quotes) { stocksAt = Date.now() - 9 * 60_000; return; }
+  stocksAt = nextLoad(res.at);
   stockDy = res.dy ?? {};
   stockQuotes = res.quotes;
   for (const [s, q] of Object.entries(res.quotes)) {
     if (res.refs[s]) perfRefs.set(s, res.refs[s]);
-    if (getAsset(s)?.realOnly && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
+    // a principal que ainda não recebeu a cotação do ciclo já aparece com a desta rota
+    if ((getAsset(s)?.realOnly || !lastLive[s]) && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
   }
-  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length };
+  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length, refsVersion: state.refsVersion + 1 };
   emit();
   stocksReady();
 }
@@ -199,9 +213,17 @@ export async function fundsAvailable(): Promise<boolean> {
 
 export function startMarketData(intervalSec: number) {
   if (timer) clearInterval(timer);
-  void refresh();
-  timer = setInterval(refresh, Math.max(2, intervalSec) * 1000);
+  everyMs = Math.max(2, intervalSec) * 1000;
+  const run = () => { refreshedAt = Date.now(); void refresh(); };
+  run();
+  // aba em segundo plano não consulta nada; ao voltar, atualiza na hora se já passou da vez
+  timer = setInterval(() => { if (!document.hidden) run(); }, everyMs);
+  if (!watching) {
+    watching = true;
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - refreshedAt >= everyMs) { refreshedAt = Date.now(); void refresh(); } });
+  }
 }
+let everyMs = 15_000, refreshedAt = 0, watching = false;
 
 export const refreshNow = () => refresh();
 
@@ -243,7 +265,7 @@ async function warmPerf() {
   const res = await api.perf(syms);
   if (!res?.refs) { warmedAt = 0; return; } // tenta de novo no próximo ciclo
   for (const [s, r] of Object.entries(res.refs)) perfRefs.set(s, r);
-  state = { ...state };
+  state = { ...state, refsVersion: state.refsVersion + 1 };
   emit();
 }
 

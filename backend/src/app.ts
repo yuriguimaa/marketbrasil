@@ -7,7 +7,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyError, type FastifyInstance, type FastifyReply } from 'fastify';
 import compress from '@fastify/compress';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
@@ -190,16 +190,25 @@ export async function buildApp(): Promise<FastifyInstance> {
     api.addHook('onSend', async (_req, reply) => { if (!reply.hasHeader('Cache-Control')) reply.header('Cache-Control', 'no-store'); });
     const limited = { rateLimit: {} };
 
+    /**
+     * Dados públicos e iguais para todos: a CDN atende os visitantes com a mesma resposta por `fresh` segundos e, por mais
+     * `stale`, entrega a guardada na hora enquanto busca outra. O navegador sempre pergunta à CDN.
+     */
+    const share = (reply: FastifyReply, fresh: number, stale: number) => reply.header('Cache-Control', `public, max-age=0, s-maxage=${fresh}, stale-while-revalidate=${stale}`);
+
     // informa ao frontend quais ativos têm histórico/fundamentos reais, para não pedir o que não existe
-    api.get('/status', { config: limited }, async () => ({
-      ok: true,
-      time: Date.now(),
-      history: ALL_SYMBOLS.filter((s) => QUOTE_PROVIDERS.some((p) => p.history && p.supports(s))),
-      fundamentals: ALL_SYMBOLS.filter((s) => brapi.supports(s) && !(s in B3_INDEX)),
-      // fundos reais da CVM (sem banco configurado, o site mostra os fundos de exemplo)
-      funds: fundsConfigured(),
-      providers: [...QUOTE_PROVIDERS, news].map((p) => ({ id: p.id, name: p.name, scope: p.scope, enabled: p.enabled(), note: p.note })),
-    }));
+    api.get('/status', { config: limited }, async (_req, reply) => {
+      share(reply, 60, 600);
+      return {
+        ok: true,
+        time: Date.now(),
+        history: ALL_SYMBOLS.filter((s) => QUOTE_PROVIDERS.some((p) => p.history && p.supports(s))),
+        fundamentals: ALL_SYMBOLS.filter((s) => brapi.supports(s) && !(s in B3_INDEX)),
+        // fundos reais da CVM (sem banco configurado, o site mostra os fundos de exemplo)
+        funds: fundsConfigured(),
+        providers: [...QUOTE_PROVIDERS, news].map((p) => ({ id: p.id, name: p.name, scope: p.scope, enabled: p.enabled(), note: p.note })),
+      };
+    });
 
     await fundRoutes(api, limited);
 
@@ -219,6 +228,9 @@ export async function buildApp(): Promise<FastifyInstance> {
       if (missing.length) {
         try { Object.assign(quotes, await yahoo.quotes(missing)); } catch (e) { console.warn('[quotes] yahoo:', (e as Error).message); }
       }
+      // resposta incompleta (fonte fora do ar) não é guardada
+      const known = symbols.filter((s) => QUOTE_PROVIDERS.some((p) => p.supports(s))).length;
+      if (known && Object.keys(quotes).length >= known * 0.9) share(reply, 10, 60);
       return { quotes };
     });
 
@@ -234,7 +246,7 @@ export async function buildApp(): Promise<FastifyInstance> {
       const [symbol] = parseSymbols(req.query.symbol);
       if (!symbol) return reply.code(400).send({ error: 'símbolo inválido' });
       const h = await historyOf(symbol, req.query.period);
-      if (h) return h;
+      if (h) { share(reply, 60, 600); return h; }
       return reply.code(404).send({ error: 'histórico indisponível' });
     });
 
@@ -261,6 +273,8 @@ export async function buildApp(): Promise<FastifyInstance> {
       return { refs };
     });
 
+    // Guardada por até um dia para ninguém esperar as centenas de consultas; o site vê a idade (`at`) e pede a nova em seguida.
+    const LIST_CACHE = 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400';
     // Todos os ETFs da B3 numa resposta só (cotação + referências das variações). São centenas de consultas ao
     // provedor: a CDN guarda a resposta, então isso acontece no máximo uma vez a cada 10 minutos.
     api.get('/etfs', { config: limited }, async (_req, reply) => {
@@ -280,8 +294,8 @@ export async function buildApp(): Promise<FastifyInstance> {
       const n = Object.keys(quotes).length;
       if (!n) return reply.code(502).send({ error: 'cotações dos ETFs indisponíveis no momento' });
       // resposta pela metade (provedor limitando) não fica guardada por muito tempo
-      reply.header('Cache-Control', n >= B3_ETFS.length * 0.9 ? 'public, max-age=120, s-maxage=600, stale-while-revalidate=3600' : 'public, max-age=30, s-maxage=60');
-      return { quotes, refs, info };
+      reply.header('Cache-Control', n >= B3_ETFS.length * 0.9 ? LIST_CACHE : 'public, max-age=30, s-maxage=60');
+      return { quotes, refs, info, at: Date.now() };
     });
 
     // Todas as ações da B3, do mesmo jeito: cotação, referências das variações, rendimentos de 12 meses e valor de mercado.
@@ -302,8 +316,8 @@ export async function buildApp(): Promise<FastifyInstance> {
       }
       const n = Object.keys(quotes).length;
       if (!n) return reply.code(502).send({ error: 'cotações das ações indisponíveis no momento' });
-      reply.header('Cache-Control', n >= B3_STOCKS.length * 0.9 ? 'public, max-age=120, s-maxage=600, stale-while-revalidate=3600' : 'public, max-age=30, s-maxage=60');
-      return { quotes, refs, dy };
+      reply.header('Cache-Control', n >= B3_STOCKS.length * 0.9 ? LIST_CACHE : 'public, max-age=30, s-maxage=60');
+      return { quotes, refs, dy, at: Date.now() };
     });
 
     api.get<{ Querystring: { symbol: string } }>('/fundamentals', {
@@ -322,7 +336,11 @@ export async function buildApp(): Promise<FastifyInstance> {
     api.get<{ Querystring: { q?: string; limit: number } }>('/news', {
       config: limited,
       schema: { querystring: { type: 'object', properties: { q: { type: 'string', maxLength: 100 }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 40 } } } },
-    }, async (req) => news.list({ q: req.query.q?.slice(0, 40) || undefined, limit: req.query.limit }));
+    }, async (req, reply) => {
+      const r = await news.list({ q: req.query.q?.slice(0, 40) || undefined, limit: req.query.limit });
+      if (r.items.length) share(reply, 120, 600);
+      return r;
+    });
 
     api.get('/calendar', { config: limited }, async (_req, reply) => {
       try {

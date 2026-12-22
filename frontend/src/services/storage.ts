@@ -76,7 +76,7 @@ export const watchlistRepo = localRepo<Watchlist[]>('watchlists', [
 export const localPortfolioRepo = localRepo<Transaction[]>('portfolio', []);
 
 export const settingsRepo = localRepo<Settings>('settings', {
-  refreshSec: 5,
+  refreshSec: 15,
   density: 'compact',
   showDemoBadges: true,
   baseCurrency: 'BRL',

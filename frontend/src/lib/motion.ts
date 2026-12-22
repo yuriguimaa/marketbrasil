@@ -211,7 +211,7 @@ export function useViewTransitionLinks() {
  * Mede a posição de cada [data-flip] depois de cada renderização e, se um item mudou de lugar,
  * anima do lugar antigo até o novo (First, Last, Invert, Play). Itens novos aparecem com fade.
  */
-export function useFlip(ref: RefObject<HTMLElement | null>) {
+export function useFlip(ref: RefObject<HTMLElement | null>, order: string) {
   const positions = useRef(new Map<string, number>());
   const mounted = useRef(false);
   useLayoutEffect(() => {
@@ -237,5 +237,5 @@ export function useFlip(ref: RefObject<HTMLElement | null>) {
         { duration: dy == null ? 320 : 520, easing: 'cubic-bezier(.2, .8, .2, 1)' },
       );
     }
-  });
+  }, [order]); // eslint-disable-line react-hooks/exhaustive-deps -- medir as linhas custa caro: só quando a ordem muda
 }
