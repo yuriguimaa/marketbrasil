@@ -3,8 +3,8 @@ import { BullLogo } from '../components/Icon';
 import { usePageMeta } from '../lib/pageMeta';
 
 const LINKS: [string, string][] = [
-  ['/', 'Visão Geral'], ['/brasil', 'Bolsa de Valores'],
-  ['/cripto', 'Criptomoedas'], ['/rankings', 'Rankings'], ['/noticias', 'Notícias'],
+  ['/', 'Notícias'], ['/visao-geral', 'Visão Geral'], ['/brasil', 'Bolsa de Valores'],
+  ['/cripto', 'Criptomoedas'], ['/rankings', 'Rankings'],
 ];
 
 export default function NotFound({ message }: { message?: string }) {

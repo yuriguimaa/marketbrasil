@@ -9,7 +9,7 @@ import { startMotion } from './lib/motion';
 import { settingsRepo, useRepo } from './services/storage';
 import { startAuth } from './services/auth';
 import './services/portfolio';
-import Dashboard from './pages/Dashboard';
+import News from './pages/News';
 
 /**
  * Depois de uma nova publicação, abas abertas podem pedir arquivos da versão anterior (já removidos).
@@ -28,7 +28,7 @@ function lazy<T extends React.ComponentType<any>>(load: () => Promise<{ default:
   }));
 }
 
-// Páginas carregadas sob demanda (a Visão Geral entra no pacote inicial).
+// Páginas carregadas sob demanda (Notícias, a tela principal, entra no pacote inicial).
 const BrazilMarket = lazy(() => import('./pages/BrazilMarket'));
 const USMarket = lazy(() => import('./pages/USMarket'));
 const Crypto = lazy(() => import('./pages/Crypto'));
@@ -41,7 +41,7 @@ const Investments = lazy(() => import('./pages/Investments'));
 const AssetPage = lazy(() => import('./pages/AssetPage'));
 const Watchlist = lazy(() => import('./pages/Watchlist'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
-const News = lazy(() => import('./pages/News'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Settings = lazy(() => import('./pages/Settings'));
 const About = lazy(() => import('./pages/About'));
 const Login = lazy(() => import('./pages/Login'));
@@ -56,6 +56,12 @@ function LegacyAnalysis() {
   return <Navigate to={'/comparador' + search} replace />;
 }
 
+/** Notícias virou a tela principal: /noticias (e ?aba=carteira) continua funcionando. */
+function LegacyNews() {
+  const { search } = useLocation();
+  return <Navigate to={'/' + search} replace />;
+}
+
 function App() {
   const [s] = useRepo(settingsRepo);
   useEffect(() => { startMarketData(s.refreshSec); }, [s.refreshSec]);
@@ -65,7 +71,8 @@ function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<News />} />
+        <Route path="/visao-geral" element={page(<Dashboard />)} />
         <Route path="/brasil" element={page(<BrazilMarket />)} />
         <Route path="/eua" element={page(<USMarket />)} />
         <Route path="/cripto" element={page(<Crypto />)} />
@@ -79,7 +86,7 @@ function App() {
         <Route path="/ativo/:symbol" element={page(<AssetPage />)} />
         <Route path="/watchlist" element={page(<Watchlist />)} />
         <Route path="/carteira" element={page(<Portfolio />)} />
-        <Route path="/noticias" element={page(<News />)} />
+        <Route path="/noticias" element={<LegacyNews />} />
         <Route path="/calendario" element={page(<Calendar />)} />
         <Route path="/configuracoes" element={page(<Settings />)} />
         <Route path="/sobre" element={page(<About />)} />

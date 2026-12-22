@@ -9,7 +9,7 @@
   },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index?__path=:path*" },
-    { "source": "/(brasil|eua|cripto|etfs|fundos|rankings|comparador|analise|watchlist|carteira|noticias|configuracoes|sobre|entrar|calendario|investimentos|cartoes)", "destination": "/index.html" },
+    { "source": "/(visao-geral|brasil|eua|cripto|etfs|fundos|rankings|comparador|analise|watchlist|carteira|noticias|configuracoes|sobre|entrar|calendario|investimentos|cartoes)", "destination": "/index.html" },
     { "source": "/ativo/:symbol", "destination": "/index.html" }
   ],
   "headers": [

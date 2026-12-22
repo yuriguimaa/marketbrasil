@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey?: s
           <code className="dim" style={{ fontSize: 11.5, wordBreak: 'break-word' }}>{this.state.error.message}</code>
           <div style={{ display: 'flex', gap: 8 }}>
             <button className="btn primary" onClick={() => location.reload()}>Recarregar página</button>
-            <a className="btn" href="/">Ir para a Visão Geral</a>
+            <a className="btn" href="/">Ir para a página inicial</a>
           </div>
         </div>
       </div>

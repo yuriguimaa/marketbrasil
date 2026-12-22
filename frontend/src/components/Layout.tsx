@@ -19,7 +19,7 @@ import { WelcomeModal } from './WelcomeModal';
 const BOLSA = 'bolsa';
 
 const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
-  { items: [['/', 'Visão Geral', 'overview']] },
+  { items: [['/', 'Notícias', 'news'], ['/visao-geral', 'Visão Geral', 'overview']] },
   { group: 'Mercados', items: [
     // Brasil e EUA são uma página só (Bolsa de Valores), com seletor dentro: veja MarketSwitch.
     [BOLSA, 'Bolsa de Valores', 'br', 'BR · US'],
@@ -32,7 +32,6 @@ const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
     ['/comparador', 'Comparador de Ativos', 'compare'],
     ['/investimentos', 'Área de Investimentos', 'invest'],
     ['/cartoes', 'Cartões XP', 'card'],
-    ['/noticias', 'Notícias', 'news'],
     ['/calendario', 'Calendário Econômico', 'calendar'],
   ] },
   { group: 'Pessoal', items: [
@@ -48,7 +47,7 @@ function Sidebar({ onNav }: { onNav: () => void }) {
   const inBolsa = pathname === '/brasil' || pathname === '/eua';
   return (
     <aside className="sidebar" aria-label="Navegação principal">
-      <Link to="/" className="brand" onClick={onNav} aria-label="MarketBrasil — Visão Geral">
+      <Link to="/" className="brand" onClick={onNav} aria-label="MarketBrasil — página inicial">
         <span className="brand-mark"><BullLogo size={20} /></span>
         <span>Market<span style={{ color: 'var(--up)' }}>Brasil</span></span>
       </Link>

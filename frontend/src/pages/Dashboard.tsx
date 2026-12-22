@@ -28,7 +28,7 @@ const HEAT: Record<HeatMkt, { label: string; assets: typeof BR_STOCKS; to: strin
 };
 
 export default function Dashboard() {
-  usePageMeta('', 'Panorama do mercado: Ibovespa, dólar, Selic, CDI, S&P 500, Nasdaq e Bitcoin, com destaques do dia, mapa de calor, agenda econômica e notícias.');
+  usePageMeta('Visão Geral', 'Panorama do mercado: Ibovespa, dólar, Selic, CDI, S&P 500, Nasdaq e Bitcoin, com destaques do dia, mapa de calor, agenda econômica e notícias.');
   const [chartSym, setChartSym] = useState('IBOV');
   const [moversMkt, setMoversMkt] = useState<'BR' | 'US'>('BR');
   const [heatMkt, setHeatMkt] = useState<HeatMkt>('BR');
@@ -72,7 +72,7 @@ export default function Dashboard() {
           </Panel>
           <UpcomingEvents />
         </div>
-        <Panel flush title="Principais notícias do mercado" right={<Link to="/noticias" className="link">Todas →</Link>}
+        <Panel flush title="Principais notícias do mercado" right={<Link to="/" className="link">Todas →</Link>}
           foot={news ? (news.live ? 'Fontes: portais financeiros brasileiros (RSS)' : 'Manchetes de exemplo — backend de notícias desconectado') : 'Carregando…'}>
           {(news?.items ?? []).slice(0, 9).map((n) => <NewsRow key={n.id} n={n} compact />)}
         </Panel>
