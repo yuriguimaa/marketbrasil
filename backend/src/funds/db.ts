@@ -66,9 +66,18 @@ export async function ensureSchema(db: Db) {
     `select to_regclass('public.funds')::text as t, exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'funds' and column_name = 'xp_name') as xp`);
   if (col?.t && col.xp) return;
   if (col?.t) { await db.script(migration('004_funds_xp.sql')); return; }
-  let sql = migration('003_funds.sql') + '\n' + migration('004_funds_xp.sql');
-  // fora do Supabase não existem os papéis da API pública
+  const sql = migration('003_funds.sql') + '\n' + migration('004_funds_xp.sql');
+  await db.script(await withoutMissingRoles(db, sql));
+}
+
+/** Cria a tabela das séries do Banco Central (005), se ainda faltar. */
+export async function ensureBcbSchema(db: Db) {
+  const { rows: [r] } = await db.query<{ t: string | null }>(`select to_regclass('public.bcb_series')::text as t`);
+  if (!r?.t) await db.script(await withoutMissingRoles(db, migration('005_bcb_series.sql')));
+}
+
+/** Fora do Supabase não existem os papéis da API pública. */
+async function withoutMissingRoles(db: Db, sql: string) {
   const { rows: roles } = await db.query<{ n: number }>(`select count(*)::int as n from pg_roles where rolname in ('anon','authenticated')`);
-  if (roles[0]?.n !== 2) sql = sql.replace(/^revoke .*$/m, '');
-  await db.script(sql);
+  return roles[0]?.n === 2 ? sql : sql.replace(/^revoke .*$/m, '');
 }

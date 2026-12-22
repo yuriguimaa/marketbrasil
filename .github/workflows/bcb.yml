@@ -1,0 +1,43 @@
+name: Taxas do Banco Central
+
+# Guarda CDI, Selic e IPCA no banco do site, para o comparador não depender de a API do Banco Central
+# estar no ar. Precisa do segredo DATABASE_URL (o mesmo dos fundos). Sem ele, não faz nada.
+
+on:
+  schedule:
+    - cron: '20 0,9,12,15,21 * * *' # 21h20, 6h20, 9h20, 12h20 e 18h20 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bcb-series
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Verifica o banco
+        id: db
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::Segredo DATABASE_URL não configurado: taxas ignoradas."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.db.outputs.skip != '1'
+      - uses: actions/setup-node@v4
+        if: steps.db.outputs.skip != '1'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.db.outputs.skip != '1'
+      - name: Atualiza
+        if: steps.db.outputs.skip != '1'
+        run: npm run bcb:import -w backend

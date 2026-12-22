@@ -73,6 +73,7 @@ Em `/comparador` (o antigo `/analise` redireciona para lá), até 5 ativos lado 
 
 A página `/fundos` mostra os fundos em funcionamento e não exclusivos dos [dados abertos da CVM](https://dados.cvm.gov.br/group/fundos-de-investimento) (uns 13 mil): cadastro (gestora, administrador, classificação, público-alvo), extrato anual (taxas, aplicação mínima, prazo de resgate) e informe diário (cota, patrimônio, cotistas). Sem banco configurado, ela mostra os oito fundos de exemplo.
 
+- **CDI, Selic e IPCA**: `backend/jobs/bcb-series.ts` guarda uma cópia no banco algumas vezes por dia (`.github/workflows/bcb.yml`), porque a API do Banco Central sai do ar com frequência. O site lê a cópia e só consulta a API ao vivo se ela faltar ou estiver velha.
 - **Importação**: `backend/jobs/cvm-funds.ts`, rodada todo dia pelo GitHub Actions (`.github/workflows/funds.yml`, 7h30 de Brasília). Ela cria as tabelas na primeira vez (migração `003_funds.sql`), grava os fundos e as cotas em blocos anuais e remove os fundos encerrados.
 - **Leitura**: o site consulta `/api/funds`, `/api/funds/lookup` e `/api/funds/:id/history`; a CDN guarda as respostas por uma hora. As tabelas ficam fora da API pública do Supabase.
 - **Limites da fonte**: taxas, aplicação mínima e prazo de resgate só existem para quem entrega o extrato anual (cerca de metade dos fundos); FIDCs, FIIs e FIPs informam por outros relatórios e quase não aparecem; a CVM não dá nota de risco.
