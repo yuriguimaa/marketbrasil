@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.jobs.json",
     "funds:import": "tsx jobs/cvm-funds.ts",
     "etfs:list": "tsx jobs/b3-etfs.ts",
+    "stocks:list": "tsx jobs/b3-stocks.ts",
     "etfs:info": "tsx jobs/etf-info.ts",
     "bcb:import": "tsx jobs/bcb-series.ts",
     "funds:xp": "tsx jobs/xp-funds.ts",

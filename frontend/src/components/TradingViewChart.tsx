@@ -12,8 +12,6 @@ const INDEX: Record<string, string> = {
   USDBRL: 'FX_IDC:USDBRL',
   // futuros: contrato contínuo (vencimento atual)
   WINZ26: 'BMFBOVESPA:WIN1!', WDOZ26: 'BMFBOVESPA:WDO1!', DI1F27: 'BMFBOVESPA:DI1F2027', BGIZ26: 'BMFBOVESPA:BGI1!',
-  // tickers renomeados na B3
-  EMBR3: 'BMFBOVESPA:EMBJ3', ELET3: 'BMFBOVESPA:AXIA3',
 };
 
 /** Símbolo no TradingView, ou null se o ativo não existe lá (ex.: Selic e CDI). */

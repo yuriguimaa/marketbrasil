@@ -8,6 +8,7 @@ import { DemoNotice, Flash, Logo, MarketTag, Odometer, Panel, Seg, SourceTag, St
 import { Icon } from '../components/Icon';
 import { getEtfInfo, loadFundamentals, loadHistory, perf, useMarket } from '../services/marketData';
 import { relatedTo } from '../services/news';
+import { matchAssets } from '../services/portfolioNews';
 import { compact, dirClass, num, pct, price, signed, timeHM, unitLabel } from '../lib/format';
 import { supportResistance, technicalSummary } from '../lib/indicators';
 import type { Bar, Fundamentals, History } from '../types';
@@ -18,6 +19,8 @@ import { fundMissing, useEnsureFunds } from '../services/funds';
 import { FundDetail } from '../components/funds/FundDetail';
 
 const sigClass = (s: string) => (s === 'Compra' ? 'up' : s === 'Venda' ? 'down' : 'muted');
+
+const PERF_WINDOWS: [string, number][] = [['7 dias', 5], ['30 dias', 21], ['3 meses', 63], ['6 meses', 126], ['12 meses', 252]];
 
 export default function AssetPage() {
   const { symbol = '' } = useParams();
@@ -50,7 +53,7 @@ export default function AssetPage() {
 
   const tech = useMemo(() => (daily.length > 30 ? technicalSummary(daily) : null), [daily]);
   const sr = useMemo(() => (daily.length > 30 ? supportResistance(daily.slice(-120)) : null), [daily]);
-  const related = useMemo(() => (a && news ? relatedTo(news.items, a.symbol, a.name).slice(0, 6) : []), [news, a]);
+  const related = useMemo(() => (a && news ? (a.realOnly && a.cls === 'stock' ? news.items.filter((n) => matchAssets(n, [a]).length) : relatedTo(news.items, a.symbol, a.name)).slice(0, 6) : []), [news, a]);
 
   if (isFundId(symbol) && !getFund(symbol)) {
     return fundMissing(symbol)
@@ -66,6 +69,7 @@ export default function AssetPage() {
   const isRate = a.unit === 'PCT';
   // futuros da B3: sem fonte gratuita própria; cotação e gráfico vêm só do widget do TradingView
   const tvOnly = a.cls === 'future';
+  const b3Stock = a.cls === 'stock' && a.market === 'BR';
   const etf = a.cls === 'etf' ? getEtfInfo(a.symbol) : undefined;
   const curr = a.unit === 'BRL' ? 'R$' : a.unit === 'USD' ? 'US$' : unitLabel(a.unit);
   const w52 = daily.length ? { hi: Math.max(...daily.map((b) => b.high)), lo: Math.min(...daily.map((b) => b.low)) } : null;
@@ -152,7 +156,13 @@ export default function AssetPage() {
         </Panel>
 
         {hasFundamentals(a) ? (
-          <Panel title={<h2>Indicadores fundamentalistas {fund && <SourceTag source={fund.source} />}</h2>}>
+          <Panel title={<h2>{b3Stock ? 'Desempenho e dividendos' : 'Indicadores fundamentalistas'} {fund && <SourceTag source={fund.source} />}</h2>}
+            foot={b3Stock ? 'Dividend yield: proventos de 12 meses sobre o preço atual. Só aparecem indicadores com fonte real.' : undefined}>
+            {b3Stock && (
+              <div className="kv">
+                {PERF_WINDOWS.map(([l, d]) => { const v = perf(a, d); return <div key={l}><div className="k">{l}</div><div className={'v num ' + dirClass(v)}>{pct(v)}</div></div>; })}
+              </div>
+            )}
             {fund ? (
               <div className="kv">
                 {([
@@ -175,7 +185,7 @@ export default function AssetPage() {
               </div>
             )}
             <div className="kv">
-              {([['7 dias', 5], ['30 dias', 21], ['3 meses', 63], ['6 meses', 126], ['12 meses', 252]] as [string, number][]).map(([l, d]) => {
+              {(PERF_WINDOWS).map(([l, d]) => {
                 const v = perf(a, a.cls === 'crypto' ? Math.round(d * 365 / 252) : d);
                 return <div key={l}><div className="k">{l}</div><div className={'v num ' + dirClass(v)}>{pct(v)}</div></div>;
               })}

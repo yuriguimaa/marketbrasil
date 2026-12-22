@@ -1,5 +1,7 @@
 import type { Asset } from '../types';
 import { B3_ETF_LIST } from './b3Etfs';
+import { B3_STOCK_LIST } from './b3Stocks';
+import { currentSymbol } from './renamed';
 import { BR_FUNDS, fundAssetOf } from './funds';
 
 /**
@@ -22,7 +24,8 @@ const mk = (
     symbol, name, sector, base, vol, mcapB, avgVol, market, cls, unit, exchange, decimals,
   }));
 
-export const BR_STOCKS = mk('BR', 'stock', 'BRL', 'B3', [
+/** Ações mais conhecidas, atualizadas a cada ciclo. */
+export const BR_MAIN_STOCKS = mk('BR', 'stock', 'BRL', 'B3', [
   ['PETR4', 'Petrobras PN', 'Petróleo e Gás', 36.4, 0.32, 470, 38e6],
   ['VALE3', 'Vale ON', 'Mineração', 61.2, 0.3, 275, 24e6],
   ['ITUB4', 'Itaú Unibanco PN', 'Bancos', 37.8, 0.22, 365, 22e6],
@@ -35,13 +38,20 @@ export const BR_STOCKS = mk('BR', 'stock', 'BRL', 'B3', [
   ['B3SA3', 'B3 ON', 'Serviços Financeiros', 12.7, 0.29, 68, 28e6],
   ['SUZB3', 'Suzano ON', 'Papel e Celulose', 54.8, 0.27, 70, 5e6],
   ['RENT3', 'Localiza ON', 'Locação', 42.5, 0.4, 45, 8e6],
-  ['ELET3', 'Eletrobras ON', 'Energia Elétrica', 45.9, 0.3, 102, 10e6],
+  ['AXIA3', 'Axia Energia (ex-Eletrobras) ON', 'Energia Elétrica', 45.9, 0.3, 102, 10e6],
   ['RADL3', 'Raia Drogasil ON', 'Saúde', 24.3, 0.28, 41, 8e6],
   ['EQTL3', 'Equatorial ON', 'Energia Elétrica', 34.6, 0.24, 43, 7e6],
   ['GGBR4', 'Gerdau PN', 'Siderurgia', 17.4, 0.31, 30, 12e6],
-  ['JBSS3', 'JBS ON', 'Alimentos', 38.2, 0.33, 85, 9e6],
-  ['EMBR3', 'Embraer ON', 'Bens Industriais', 71.5, 0.42, 52, 4e6],
+  ['EMBJ3', 'Embraer ON', 'Bens Industriais', 71.5, 0.42, 52, 4e6],
 ]);
+
+/** Todas as ações da B3 com negócio recente: as principais e as demais, estas só com dados reais. */
+export const BR_STOCKS: Asset[] = [
+  ...BR_MAIN_STOCKS,
+  ...B3_STOCK_LIST.filter(([s]) => !BR_MAIN_STOCKS.some((a) => a.symbol === s)).map(([symbol, name, sector]): Asset => ({
+    symbol, name, sector, market: 'BR', cls: 'stock', unit: 'BRL', exchange: 'B3', base: 0, vol: 0, realOnly: true,
+  })),
+];
 
 export const BR_FIIS = mk('BR', 'fii', 'BRL', 'B3', [
   ['HGLG11', 'CSHG Logística', 'Logística', 158.4, 0.12, 5.6, 9e4],
@@ -79,6 +89,7 @@ export const BR_BDRS = mk('BR', 'bdr', 'BRL', 'B3', [
   ['AMZO34', 'Amazon BDR', 'Consumo', 64.8, 0.32, undefined, 6e5],
   ['TSLA34', 'Tesla BDR', 'Automóveis', 95.3, 0.6, undefined, 5e5],
   ['GOGL34', 'Alphabet BDR', 'Tecnologia', 79.4, 0.3, undefined, 3e5],
+  ['JBSS32', 'JBS BDR', 'Alimentos', 76.4, 0.33, undefined, 5e6],
 ]);
 
 export const BR_INDICES = mk('BR', 'index', 'PTS', 'B3', [
@@ -173,7 +184,7 @@ export const ALL_ASSETS: Asset[] = [
 export const ASSET_MAP: Record<string, Asset> = Object.fromEntries(ALL_ASSETS.map((a) => [a.symbol, a]));
 
 /** Ativos da lista fixa ou, pelo CNPJ, um fundo da CVM. */
-export const getAsset = (symbol: string): Asset | undefined => ASSET_MAP[symbol.toUpperCase()] ?? fundAssetOf(symbol);
+export const getAsset = (symbol: string): Asset | undefined => ASSET_MAP[currentSymbol(symbol.toUpperCase())] ?? fundAssetOf(symbol);
 
 export const CLASS_LABEL: Record<Asset['cls'], string> = {
   stock: 'Ação', fii: 'FII', etf: 'ETF', fund: 'Fundo', bdr: 'BDR', index: 'Índice', future: 'Futuro',

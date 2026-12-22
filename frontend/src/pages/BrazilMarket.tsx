@@ -13,9 +13,9 @@ const LIQ: [string, string, number, number][] = [
 ];
 
 export default function BrazilMarket() {
-  usePageMeta('Bolsa de Valores · Brasil', 'Ações, FIIs, ETFs, BDRs, índices e futuros da B3 com cotação, variação, volume, P/L, dividend yield e market cap.');
+  usePageMeta('Bolsa de Valores · Brasil', 'Ações, FIIs, ETFs, BDRs, índices e futuros da B3 com cotação, variação, desempenho, volume, dividend yield e market cap.');
   const s = marketSession('BR', 'stock');
-  const stockCols = [C.ticker(), C.sector(), C.price('Último (R$)'), C.change(), C.changeAbs(), C.volume('Volume (R$)'), C.high(), C.low(), C.pl(), C.dy(), C.mcap(), C.star()];
+  const stockCols = [C.ticker(), C.sector(), C.price('Último (R$)'), C.change(), C.changeAbs(), C.perf(21, '30 dias'), C.perf(252, '12 meses'), C.volume('Volume (R$)'), C.high(), C.low(), C.dy('DY 12m'), C.mcap(), C.star()];
   return (
     <>
       <div className="page-head">

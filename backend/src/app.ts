@@ -16,12 +16,13 @@ import './config.js';
 import { coingecko } from './providers/coingecko.js';
 import { bcb } from './providers/bcb.js';
 import { fx } from './providers/fx.js';
-import { brapi } from './providers/brapi.js';
+import { brapi, marketCaps } from './providers/brapi.js';
 import { finnhub } from './providers/finnhub.js';
 import { news } from './providers/news.js';
 import { calendar } from './providers/calendar.js';
 import { getLogo } from './providers/logos.js';
 import { B3_ETFS } from './b3-etfs.js';
+import { B3_STOCKS } from './b3-stocks.js';
 import { yahoo, yearly, YAHOO_SYMBOLS } from './providers/yahoo.js';
 import { B3_INDEX, B3_SYMBOLS, BCB_SERIES, COINGECKO_IDS, US_SYMBOLS } from './symbols.js';
 import { PERIODS, type Bar, type History, type Period, type Provider, type Quotes } from './types.js';
@@ -281,6 +282,28 @@ export async function buildApp(): Promise<FastifyInstance> {
       // resposta pela metade (provedor limitando) não fica guardada por muito tempo
       reply.header('Cache-Control', n >= B3_ETFS.length * 0.9 ? 'public, max-age=120, s-maxage=600, stale-while-revalidate=3600' : 'public, max-age=30, s-maxage=60');
       return { quotes, refs, info };
+    });
+
+    // Todas as ações da B3, do mesmo jeito: cotação, referências das variações, rendimentos de 12 meses e valor de mercado.
+    api.get('/stocks', { config: limited }, async (_req, reply) => {
+      const [data, caps] = await Promise.all([
+        yearly(B3_STOCKS),
+        marketCaps().catch((e: Error): Record<string, number> => { console.warn('[stocks] valor de mercado:', e.message); return {}; }),
+      ]);
+      const quotes: Quotes = {};
+      const refs: Record<string, Record<number, number>> = {};
+      const dy: Record<string, number> = {};
+      for (const [s, d] of Object.entries(data)) {
+        // sem negócio no dia, a diferença é só arredondamento da fonte
+        const flat = Math.abs(d.quote.change) < 0.005 && d.quote.volume === 0 ? { change: 0, changePct: 0 } : {};
+        quotes[s] = { ...d.quote, ...flat, marketCap: caps[s.slice(0, 4)] };
+        refs[s] = perfRefs(cleanBars(d.bars));
+        if (d.dy) dy[s] = d.dy;
+      }
+      const n = Object.keys(quotes).length;
+      if (!n) return reply.code(502).send({ error: 'cotações das ações indisponíveis no momento' });
+      reply.header('Cache-Control', n >= B3_STOCKS.length * 0.9 ? 'public, max-age=120, s-maxage=600, stale-while-revalidate=3600' : 'public, max-age=30, s-maxage=60');
+      return { quotes, refs, dy };
     });
 
     api.get<{ Querystring: { symbol: string } }>('/fundamentals', {

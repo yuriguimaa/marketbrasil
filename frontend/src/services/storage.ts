@@ -4,6 +4,7 @@
  * remota (ex.: /api/users/me/...) quando autenticação e banco forem ligados.
  */
 import { useSyncExternalStore } from 'react';
+import { currentSymbol } from '../data/renamed';
 
 export interface Repo<T> {
   get(): T;
@@ -64,6 +65,12 @@ export const watchlistRepo = localRepo<Watchlist[]>('watchlists', [
   { id: 'principal', name: 'Principal', symbols: ['PETR4', 'VALE3', 'ITUB4', 'WEGE3', 'AAPL', 'NVDA', 'BTC'] },
   { id: 'dividendos', name: 'Dividendos', symbols: ['BBAS3', 'ITUB4', 'HGLG11', 'MXRF11', 'KO', 'O'] },
 ]);
+
+// códigos trocados na B3 (ELET3 → AXIA3…)
+{
+  const lists = watchlistRepo.get();
+  if (lists.some((l) => l.symbols.some((s) => currentSymbol(s) !== s))) watchlistRepo.set(lists.map((l) => ({ ...l, symbols: [...new Set(l.symbols.map(currentSymbol))] })));
+}
 
 /** Carteira deste navegador (sem login). Com login a carteira vem da conta: veja portfolio.ts. */
 export const localPortfolioRepo = localRepo<Transaction[]>('portfolio', []);

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BR_FIIS, BR_STOCKS, US_REITS, US_STOCKS } from '../data/universe';
 import { DemoNotice, Panel, Seg, UpdatedAt } from '../components/ui';
-import { fundamentalsSync, perf, useMarket } from '../services/marketData';
+import { fundamentalsSync, isLiquid, perf, useMarket } from '../services/marketData';
 import { compact, dirClass, num, pct } from '../lib/format';
 import type { Asset, Fundamentals, Quote } from '../types';
 
@@ -27,6 +27,9 @@ const RANKS: RankDef[] = [
   { title: 'Melhores fundamentos', desc: 'Score: ROE, P/L, dívida e margem', value: (r) => quality(r.f), fmt: (v) => num(v, 0) + ' pts', dir: -1 },
 ];
 
+/** Critérios de balanço: as ações da B3 ainda não têm fonte para eles. */
+const needsBalance = (rk: RankDef) => rk.title === 'Menores P/L' || rk.title === 'Melhores fundamentos';
+
 export default function Rankings() {
   usePageMeta('Rankings', 'Maiores altas e quedas do dia, maior volume, valorização em 30 dias e 12 meses, maiores dividend yields e menores P/L.');
   const [mkt, setMkt] = useState<'BR' | 'US'>('BR');
@@ -35,14 +38,14 @@ export default function Rankings() {
   const quotes = useMarket((s) => s.quotes);
   const assets = mkt === 'BR' ? (universe === 'stocks' ? BR_STOCKS : BR_FIIS) : (universe === 'stocks' ? US_STOCKS : US_REITS);
 
-  const rows: R[] = useMemo(() => assets.filter((a) => quotes[a.symbol]).map((a) => ({ a, q: quotes[a.symbol], f: fundamentalsSync(a) })), [assets, quotes]);
+  const rows: R[] = useMemo(() => assets.filter((a) => quotes[a.symbol] && isLiquid(a, quotes[a.symbol])).map((a) => ({ a, q: quotes[a.symbol], f: fundamentalsSync(a) })), [assets, quotes]);
 
   return (
     <>
       <div className="page-head">
         <div>
           <h1>Rankings</h1>
-          <div className="sub">Melhores e piores desempenhos · <UpdatedAt /></div>
+          <div className="sub">Melhores e piores desempenhos{mkt === 'BR' && universe === 'stocks' ? ' · ações com pelo menos R$ 1 milhão negociado no dia' : ''} · <UpdatedAt /></div>
         </div>
         <div className="actions">
           <Seg value={mkt} options={[['BR', 'Brasil'], ['US', 'Estados Unidos']]} onChange={setMkt} />
@@ -52,7 +55,7 @@ export default function Rankings() {
       </div>
       <DemoNotice />
       <div className="grid g-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))' }}>
-        {RANKS.map((rk) => {
+        {RANKS.filter((rk) => !(needsBalance(rk) && mkt === 'BR' && universe === 'stocks')).map((rk) => {
           const list = rows.filter((r) => rk.value(r) != null && (!rk.filter || rk.filter(r)))
             .sort((x, y) => (rk.value(x)! - rk.value(y)!) * rk.dir).slice(0, n);
           return (

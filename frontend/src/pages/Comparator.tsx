@@ -1,3 +1,4 @@
+import { currentSymbol } from '../data/renamed';
 /**
  * Comparador de Ativos (ComparisonContainer): o estado vive na URL
  * (?ativos=PETR4,VALE3&bench=CDI,IBOV&periodo=1A), então recarregar ou compartilhar o link
@@ -29,7 +30,7 @@ const periodLabel = (p: ComparePeriod) => COMPARE_PERIODS.find(([id]) => id === 
 
 /** Lê e valida a seleção da URL (ignora símbolos desconhecidos e repetidos). */
 function parseParams(sp: URLSearchParams) {
-  const symbols = [...new Set((sp.get('ativos') ?? '').toUpperCase().split(',').map((s) => s.trim()).filter((s) => s && getAsset(s)))].slice(0, MAX_ASSETS);
+  const symbols = [...new Set((sp.get('ativos') ?? '').toUpperCase().split(',').map((s) => s.trim()).map(currentSymbol).filter((s) => s && getAsset(s)))].slice(0, MAX_ASSETS);
   const rawBench = sp.get('bench');
   const benchmarks = (rawBench == null ? DEFAULT_BENCHMARKS : rawBench.toUpperCase().split(','))
     .filter((s) => BENCHMARK_SYMBOLS.includes(s) && !symbols.includes(s));
@@ -130,7 +131,7 @@ export default function Comparator() {
     const d = isFundId(s) ? getFund(s)?.quotaDate : undefined;
     return d && Date.now() - Date.parse(d) > 45 * 86_400_000 ? d.split('-').reverse().join('/') : undefined;
   };
-  // ETF da B3 que ainda não negociou (ou só tem um pregão): também não adianta tentar de novo
+  // ETF ou ação da B3 que ainda não negociou (ou só tem um pregão): também não adianta tentar de novo
   const noTrades = (s: string) => { const a = getAsset(s); return !!a?.realOnly && perf(a, 5) == null; };
   const untraded = computed.filter((c) => c.state === 'error' && noTrades(c.symbol));
   const stopped = computed.filter((c) => stoppedAt(c.symbol));
@@ -206,7 +207,7 @@ export default function Comparator() {
           )}
           {untraded.length > 0 && (
             <div className="notice" role="status">
-              <b style={{ whiteSpace: 'nowrap' }}>ETF sem histórico</b>
+              <b style={{ whiteSpace: 'nowrap' }}>Sem histórico</b>
               <span>Ainda não há negociações suficientes de {untraded.map((f) => itemLabel(f)).join(', ')} para montar o gráfico. Os demais continuam na comparação.</span>
             </div>
           )}

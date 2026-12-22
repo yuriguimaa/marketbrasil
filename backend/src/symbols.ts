@@ -5,10 +5,10 @@ export const COINGECKO_IDS: Record<string, string> = {
 };
 
 export const B3_SYMBOLS = new Set([
-  'PETR4', 'VALE3', 'ITUB4', 'BBAS3', 'WEGE3', 'BBDC4', 'PRIO3', 'MGLU3', 'ABEV3', 'B3SA3', 'SUZB3', 'RENT3', 'ELET3', 'RADL3', 'EQTL3', 'GGBR4', 'JBSS3', 'EMBR3',
+  'PETR4', 'VALE3', 'ITUB4', 'BBAS3', 'WEGE3', 'BBDC4', 'PRIO3', 'MGLU3', 'ABEV3', 'B3SA3', 'SUZB3', 'RENT3', 'AXIA3', 'RADL3', 'EQTL3', 'GGBR4', 'EMBJ3',
   'HGLG11', 'KNRI11', 'MXRF11', 'XPML11', 'VISC11', 'BTLG11', 'KNCR11', 'HGBS11',
   'BOVA11', 'IVVB11', 'SMAL11', 'DIVO11', 'HASH11', 'GOLD11',
-  'AAPL34', 'NVDC34', 'MSFT34', 'AMZO34', 'TSLA34', 'GOGL34',
+  'AAPL34', 'NVDC34', 'MSFT34', 'AMZO34', 'TSLA34', 'GOGL34', 'JBSS32',
 ]);
 /** Índices B3 na brapi */
 export const B3_INDEX: Record<string, string> = { IBOV: '^BVSP' };

@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useFlip } from '../lib/motion';
 import { getAsset } from '../data/universe';
-import { useMarket } from '../services/marketData';
+import { isLiquid, useMarket } from '../services/marketData';
 import type { Asset } from '../types';
 import { price } from '../lib/format';
 import { Change, Logo, MarketCard, Panel, Seg } from './ui';
@@ -88,7 +88,7 @@ export function DayMovers({ groups, n = 5, title = 'Maiores altas e baixas do di
   useFlip(box);
   const assets = (groups.find((x) => x[0] === g) ?? groups[0])[2];
   const { ups, downs, total } = useMemo(() => {
-    const xs = assets.filter((a) => quotes[a.symbol] && isFinite(quotes[a.symbol].changePct));
+    const xs = assets.filter((a) => quotes[a.symbol] && isFinite(quotes[a.symbol].changePct) && isLiquid(a, quotes[a.symbol]));
     const by = [...xs].sort((a, b) => quotes[b.symbol].changePct - quotes[a.symbol].changePct);
     return { ups: by.filter((a) => quotes[a.symbol].changePct > 0).slice(0, n), downs: by.filter((a) => quotes[a.symbol].changePct < 0).reverse().slice(0, n), total: xs.length };
   }, [assets, quotes, n]);

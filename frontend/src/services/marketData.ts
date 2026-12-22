@@ -6,6 +6,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Asset, Fundamentals, History, Period, ProviderStatus, Quote } from '../types';
 import { ALL_ASSETS, getAsset } from '../data/universe';
+import { RENAMED } from '../data/renamed';
 import { getFund, isFundId, onFundsRegistered, registeredFunds } from '../data/funds';
 import type { EtfInfo, FundInfo } from '../types';
 import { demoFundamentals, demoHistory, demoPerf, demoQuote, demoSpark, demoTick } from '../data/demo';
@@ -42,17 +43,33 @@ let etfInfos: Record<string, EtfInfo> = {};
 export const getEtfInfo = (symbol: string): EtfInfo | undefined => etfInfos[symbol];
 let busy = false;
 
+/** Cotações da rota de ações, para completar as principais (que vêm de outra rota). */
+let stockQuotes: Record<string, Quote> = {};
+const dayOf = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+/**
+ * Completa a cotação de uma ação principal: valor de mercado que faltou e fechamento anterior já sem o provento
+ * na data ex, como nas demais ações. Só vale se as duas cotações forem do mesmo dia.
+ */
+export function completeQuote(q: Quote, full?: Quote): Quote {
+  if (!full) return q;
+  const out = { ...q, marketCap: q.marketCap ?? full.marketCap };
+  if (!(full.prevClose > 0) || dayOf(q.updatedAt) !== dayOf(full.updatedAt)) return out;
+  const change = q.price - full.prevClose;
+  return { ...out, prevClose: full.prevClose, change, changePct: (change / full.prevClose) * 100 };
+}
+
 function compose(): { quotes: Record<string, Quote>; sparks: Record<string, number[]> } {
   const quotes: Record<string, Quote> = {};
   const sparks: Record<string, number[]> = {};
   for (const a of ALL_ASSETS) {
     const l = lastLive[a.symbol];
     const pl = etfInfos[a.symbol]?.netWorth;
-    if (l) { quotes[a.symbol] = pl ? { ...l.q, marketCap: pl } : l.q; sparks[a.symbol] = l.spark; continue; }
+    if (l) { quotes[a.symbol] = pl ? { ...l.q, marketCap: pl } : a.realOnly ? l.q : completeQuote(l.q, stockQuotes[a.symbol]); sparks[a.symbol] = l.spark; continue; }
     if (a.realOnly) continue;
     quotes[a.symbol] = demoQuote(a);
     sparks[a.symbol] = demoSpark(a);
   }
+  for (const [old, now] of Object.entries(RENAMED)) if (quotes[now]) { quotes[old] = quotes[now]; sparks[old] = sparks[now]; }
   for (const f of registeredFunds()) {
     const q = fundQuote(f);
     if (q) { quotes[f.symbol] = q; sparks[f.symbol] = [q.prevClose, q.price]; }
@@ -121,13 +138,13 @@ async function refreshBackend() {
     }
   } else {
     for (const k of Object.keys(lastLive)) delete lastLive[k];
-    etfsAt = 0;
+    etfsAt = 0; stocksAt = 0;
   }
 
   state = { ...state, ...compose(), lastUpdate: Date.now(), backend, providers, liveCount: Object.keys(lastLive).length, funds: backend === 'online' && fundsLive };
   emit();
   markReady();
-  if (backend === 'online' && Object.keys(lastLive).length) { void warmPerf(); void loadEtfs(); }
+  if (backend === 'online' && Object.keys(lastLive).length) { void warmPerf(); void loadEtfs(); void loadStocks(); }
 }
 
 let etfsAt = 0;
@@ -146,6 +163,28 @@ async function loadEtfs() {
   emit();
   etfsReady();
 }
+
+let stocksAt = 0;
+/** Rendimentos de 12 meses das ações da B3 (% do preço). */
+let stockDy: Record<string, number> = {};
+/** Todas as ações da B3, no mesmo ritmo dos ETFs. As principais seguem com a cotação de cada ciclo. */
+async function loadStocks() {
+  if (Date.now() - stocksAt < 10 * 60_000) return;
+  stocksAt = Date.now();
+  const res = await api.stocks();
+  if (!res?.quotes) { stocksAt = Date.now() - 9 * 60_000; return; }
+  stockDy = res.dy ?? {};
+  stockQuotes = res.quotes;
+  for (const [s, q] of Object.entries(res.quotes)) {
+    if (res.refs[s]) perfRefs.set(s, res.refs[s]);
+    if (getAsset(s)?.realOnly && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
+  }
+  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length };
+  emit();
+  stocksReady();
+}
+let stocksReady: () => void = () => {};
+const stocksLoaded = new Promise<void>((r) => { stocksReady = r; });
 let etfsReady: () => void = () => {};
 const etfsLoaded = new Promise<void>((r) => { etfsReady = r; });
 
@@ -248,7 +287,7 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
     if (r?.bars?.length) h = { symbol, period, intraday: r.intraday, bars: r.bars, source: r.source };
     else failed = true;
   }
-  if (!h && a.realOnly) throw new Error('Histórico indisponível: ETF sem negociação registrada no período');
+  if (!h && a.realOnly) throw new Error('Histórico indisponível: sem negociação registrada no período');
   if (!h) {
     h = demoHistory(a, period);
     // ancora o histórico fictício na cotação real, se houver
@@ -277,6 +316,11 @@ export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
     await Promise.race([etfsLoaded, new Promise((r) => setTimeout(r, 20_000))]);
     return etfFundamentals(a);
   }
+  if (isB3Stock(a)) {
+    const f = state.backend === 'online' && fundamentalsSet.has(a.symbol) ? await api.fundamentals(a.symbol) : null;
+    await Promise.race([stocksLoaded, new Promise((r) => setTimeout(r, 20_000))]);
+    return { ...stockFundamentals(a), ...(f?.pl != null ? { pl: f.pl } : {}) };
+  }
   if (state.backend === 'online' && fundamentalsSet.has(a.symbol)) {
     const f = await api.fundamentals(a.symbol);
     if (f && f.source) return f;
@@ -285,7 +329,13 @@ export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
 }
 
 /** Fundamentos de demonstração síncronos (para tabelas e rankings). */
-export const fundamentalsSync = (a: Asset) => (isB3Etf(a) ? etfFundamentals(a) : demoFundamentals(a));
+export const fundamentalsSync = (a: Asset) => (isB3Etf(a) ? etfFundamentals(a) : isB3Stock(a) ? stockFundamentals(a) : demoFundamentals(a));
 
+/** Ações da B3: só o que tem fonte (rendimentos pagos). P/L, ROE e outros sem fonte ficam em branco, nunca sorteados. */
+const isB3Stock = (a: Asset) => a.cls === 'stock' && a.market === 'BR';
+const stockFundamentals = (a: Asset): Fundamentals => ({ dy: stockDy[a.symbol], source: 'delayed' });
 const isB3Etf = (a: Asset) => a.cls === 'etf' && a.market === 'BR';
 const etfFundamentals = (a: Asset): Fundamentals => ({ dy: etfInfos[a.symbol]?.dy, source: 'delayed' });
+
+/** Ação pouco negociada distorce altas e baixas: um único negócio pequeno pode mover o preço 20%. */
+export const isLiquid = (a: Asset, q: Quote) => !(a.realOnly && a.cls === 'stock') || q.volumeFin >= 1e6;

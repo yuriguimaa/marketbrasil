@@ -1,11 +1,13 @@
+import { B3_STOCKS } from '../b3-stocks.js';
 import { B3_SYMBOLS, COINGECKO_IDS, US_SYMBOLS } from '../symbols.js';
 
 // Logos das empresas/ativos. O backend busca, guarda em memória e serve ao frontend,
 // para que o navegador não dependa diretamente de servidores de terceiros.
 export interface Logo { type: string; body: Buffer }
 
+const STOCKS = new Set(B3_STOCKS);
 const sources = (s: string): string[] => {
-  if (B3_SYMBOLS.has(s)) return [`https://icons.brapi.dev/icons/${s}.svg`];
+  if (B3_SYMBOLS.has(s) || STOCKS.has(s)) return [`https://icons.brapi.dev/icons/${s}.svg`];
   if (US_SYMBOLS.has(s)) return [`https://financialmodelingprep.com/image-stock/${s}.png`];
   if (s in COINGECKO_IDS) return [`https://assets.coincap.io/assets/icons/${s.toLowerCase()}@2x.png`];
   return [];

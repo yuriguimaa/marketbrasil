@@ -130,3 +130,16 @@ test('ETF cruza com o cadastro da CVM pela razão social; nome ambíguo fica sem
   assert.equal((await db.query('select * from public.etf_info')).rows.length, 1);
   await db.end();
 });
+
+test('nomes e setores das ações da B3', async () => {
+  const { stockName, stockSector } = await import('../jobs/b3-stocks.js');
+  assert.equal(stockName('TAEE11', 'TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.'), 'Taesa Unit');
+  assert.equal(stockName('BRKM5', 'BRASKEM S.A.'), 'Braskem PNA');
+  assert.equal(stockSector('EGIE3', 'Energia Elétrica'), 'Energia Elétrica');
+  assert.equal(stockSector('ZZZZ3', 'Emp. Adm. Part. - Sem Setor Principal'), 'Outros');
+});
+
+test('ação: corrige o desdobramento sem descartar as velas longas', async () => {
+  const { repairBars } = await import('../src/providers/yahoo.js');
+  assert.equal(repairBars([bar(D, 1), bar(30 * D, 4), bar(60 * D, 5)], [], false, true, false).length, 3);
+});

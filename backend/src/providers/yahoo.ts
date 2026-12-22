@@ -1,5 +1,6 @@
 import { cached, getJSON } from '../cache.js';
 import { B3_BOND_ETFS, B3_ETFS } from '../b3-etfs.js';
+import { B3_STOCKS } from '../b3-stocks.js';
 import { B3_SYMBOLS, US_SYMBOLS } from '../symbols.js';
 import type { Bar, History, Period, Provider, Quotes } from '../types.js';
 
@@ -19,12 +20,12 @@ interface ChartResult {
 const MAP: Record<string, string> = {
   IBOV: '^BVSP', IFIX: 'IFIX.SA', SMLL: 'SMLL.SA', IDIV: 'IDIV.SA',
   SPX: '^GSPC', NDX: '^NDX', DJI: '^DJI', RUT: '^RUT', VIX: '^VIX',
-  ...Object.fromEntries([...B3_SYMBOLS, ...B3_ETFS].map((s) => [s, s + '.SA'])),
+  ...Object.fromEntries([...B3_SYMBOLS, ...B3_ETFS, ...B3_STOCKS].map((s) => [s, s + '.SA'])),
   // reserva quando Finnhub/AwesomeAPI não respondem (ex.: bloqueio de IPs de nuvem)
   ...Object.fromEntries([...US_SYMBOLS].map((s) => [s, s])),
   USDBRL: 'BRL=X',
-  // tickers renomeados na B3 (a brapi ainda aceita o código antigo)
   ...Object.fromEntries(['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'AVAX', 'LINK', 'DOT'].map((s) => [s, s + '-USD'])),
+  // códigos antigos na B3: seguem valendo para carteiras e links salvos
   EMBR3: 'EMBJ3.SA', ELET3: 'AXIA3.SA', JBSS3: 'JBSS32.SA',
 };
 /** Índices em que o Yahoo só tem dados intradiários: as velas diárias/semanais são montadas a partir das horárias. */
@@ -44,7 +45,7 @@ function aggregate(bars: Bar[], unit: 'day' | 'week'): Bar[] {
   return out.map(({ key, ...b }) => b);
 }
 const CRYPTO = new Set(['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'AVAX', 'LINK', 'DOT']);
-const BR = new Set(['IBOV', 'IFIX', 'SMLL', 'IDIV', ...B3_SYMBOLS, ...B3_ETFS]);
+const BR = new Set(['IBOV', 'IFIX', 'SMLL', 'IDIV', 'EMBR3', 'ELET3', 'JBSS3', ...B3_SYMBOLS, ...B3_ETFS, ...B3_STOCKS]);
 const INDEX = new Set(['IBOV', 'IFIX', 'SMLL', 'IDIV', 'SPX', 'NDX', 'DJI', 'RUT', 'VIX']);
 
 /** Executa no máximo `n` tarefas ao mesmo tempo. */
@@ -70,13 +71,14 @@ const chart = (sym: string, range: string, interval: string, ttl: number): Promi
     });
 
 const ETF = new Set(B3_ETFS);
+const STOCK = new Set(B3_STOCKS);
 
 /**
- * Conserta o histórico de ETFs da B3, que o Yahoo às vezes entrega com defeito:
+ * Conserta o histórico de ETFs e ações da B3, que o Yahoo às vezes entrega com defeito:
  * - desdobramento registrado mas não aplicado aos preços antigos: divide os preços anteriores pela proporção;
  * - salto impossível entre duas velas (preço antigo em outra escala): descarta o que vem antes dele.
  */
-export function repairBars(input: Bar[], splits: { date: number; numerator: number; denominator: number }[], bond: boolean, monthly = false): Bar[] {
+export function repairBars(input: Bar[], splits: { date: number; numerator: number; denominator: number }[], bond: boolean, monthly = false, dropJumps = true): Bar[] {
   const bars = input.map((b) => ({ ...b }));
   for (const s of splits) {
     const ratio = s.numerator / s.denominator;
@@ -92,6 +94,7 @@ export function repairBars(input: Bar[], splits: { date: number; numerator: numb
       break;
     }
   }
+  if (!dropJumps) return bars;
   const [up, down] = bond ? (monthly ? [1.25, 0.8] : [1.12, 0.88]) : [2.5, 0.3];
   let from = 0;
   for (let i = 1; i < bars.length; i++) { const r = bars[i].close / bars[i - 1].close; if (r > up || r < down) from = i; }
@@ -156,6 +159,8 @@ export const yahoo: Provider = {
     const r = await chart(symbol, range, interval, period === '1D' ? 60_000 : 15 * 60_000);
     let bars = toBars(r);
     if (ETF.has(symbol) && !intraday) bars = repairBars(bars, Object.values(r.events?.splits ?? {}), B3_BOND_ETFS.has(symbol), interval === '1mo');
+    // em um mês (ou semana) uma ação pode mesmo multiplicar de preço: nas velas longas só o desdobramento é corrigido
+    if (STOCK.has(symbol) && !intraday) bars = repairBars(bars, Object.values(r.events?.splits ?? {}), false, false, interval === '1d');
     if (hourly) bars = aggregate(bars, period === '5A' || period === 'MAX' ? 'week' : 'day');
     return { bars, intraday, source: BR.has(symbol) ? 'delayed' : 'live' };
   },

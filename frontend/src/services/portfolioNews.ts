@@ -31,11 +31,11 @@ export function classify(title: string): NewsKind {
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const word = (s: string) => new RegExp(`(^|[^\\p{L}\\d])${escape(s)}(?![\\p{L}\\d])`, 'u');
 /** Nomes que também são palavras comuns: para eles valem só o código e a marcação da fonte. */
-const AMBIGUOUS = new Set(['Vale', 'Meta', 'Visa']);
+const AMBIGUOUS = new Set(['Vale', 'Meta', 'Visa', 'Azul', 'Light', 'Rumo', 'Even', 'Viver', 'Desktop', 'Mundial', 'Estrela', 'Compass', 'Natura', 'Valid', 'Hercules', 'Vamos', 'Tenda', 'Marisa', 'Positivo', 'Irani', 'Triunfo', 'Cury', 'Unit', 'B3']);
 const NAMED: AssetClass[] = ['stock', 'bdr', 'fii', 'reit', 'crypto'];
 
 /** "Petrobras PN" → "Petrobras"; "Apple BDR" → "Apple"; "NVIDIA Corp." → "NVIDIA". */
-export const companyName = (a: Asset) => a.name.replace(/\s+(ON|PN|BDR|Inc\.?|Corp\.?|Co\.?)$/, '').trim();
+export const companyName = (a: Asset) => a.name.replace(/\s+\(.*?\)/, '').replace(/\s+(ON|PN[A-D]?|Unit|BDR|Inc\.?|Corp\.?|Co\.?)$/, '').trim();
 
 /** Ativos da carteira citados na notícia: marcados pela fonte, pelo código ou pelo nome completo no título. */
 export function matchAssets(n: NewsItem, assets: Asset[]): string[] {

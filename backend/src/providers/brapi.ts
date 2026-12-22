@@ -22,6 +22,14 @@ async function one(sym: string, extra = ''): Promise<BrapiResult | undefined> {
   return data?.results?.[0];
 }
 
+/** Valor de mercado por empresa (as 4 letras do código), da lista pública da brapi. Units não vêm com o valor: usam o das ações da mesma empresa. */
+export async function marketCaps(): Promise<Record<string, number>> {
+  const data = await cached<{ stocks?: { stock: string; market_cap: number | null }[] }>('brapi:list', 60 * 60_000, () => getJSON('https://brapi.dev/api/quote/list?type=stock&limit=2000'));
+  const out: Record<string, number> = {};
+  for (const s of data?.stocks ?? []) if (/^[A-Z][A-Z0-9]{3}\d{1,2}$/.test(s.stock) && s.market_cap && s.market_cap > 0) out[s.stock.slice(0, 4)] ??= s.market_cap;
+  return out;
+}
+
 export const brapi: Provider & { fundamentals(symbol: string): Promise<Fundamentals | null> } = {
   id: 'brapi', name: 'brapi.dev', scope: 'B3: ações, FIIs, ETFs, BDRs, Ibovespa',
   enabled: () => true,

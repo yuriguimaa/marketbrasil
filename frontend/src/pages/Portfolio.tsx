@@ -7,6 +7,7 @@ import { Change, DemoNotice, Logo, MarketTag, Modal, Panel, Seg, UpdatedAt } fro
 import { Icon } from '../components/Icon';
 import { useMarket } from '../services/marketData';
 import { localPortfolioRepo, uid, useRepo, type Transaction } from '../services/storage';
+import { currentTx } from '../data/renamed';
 import { holdingsOf } from '../lib/holdings';
 import { moveLocalToAccount, portfolioRepo, usePortfolioStatus } from '../services/portfolio';
 import { authEnabled } from '../services/auth';
@@ -98,7 +99,7 @@ export default function Portfolio() {
   const realizedBRL = useMemo(() => {
     let r = 0;
     const m = new Map<string, { qty: number; cost: number }>();
-    for (const t of txs.slice().sort((x, y) => x.date.localeCompare(y.date))) {
+    for (const t of txs.map(currentTx).sort((x, y) => x.date.localeCompare(y.date))) {
       const p = m.get(t.symbol) ?? { qty: 0, cost: 0 };
       const fx = getAsset(t.symbol)?.unit === 'USD' ? usd : 1;
       if (t.side === 'buy') { p.cost += t.qty * t.price + (t.fees ?? 0); p.qty += t.qty; }
