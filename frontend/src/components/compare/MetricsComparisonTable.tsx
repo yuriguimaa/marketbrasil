@@ -41,11 +41,11 @@ const ROWS = (step: Step): MetricRow[] => [
   { label: 'Dividend yield (12m)', value: (_it, f) => f?.dy, format: (v) => pct(v, 2, false), better: 'max' },
   { label: 'P/L', value: (_it, f) => (f?.pl != null && f.pl > 0 ? f.pl : undefined), format: (v) => num(v, 1), better: 'min', hint: 'Preço sobre lucro; menor = mais barato (só lucros positivos)' },
   { label: 'P/VP', value: (_it, f) => f?.pvp, format: (v) => num(v, 2), better: 'min' },
-  { label: 'Taxa de administração', value: (_it, f) => f?.taxaAdm, format: (v) => pct(v, 2, false), better: 'min', only: (xs) => xs.some((x) => x.asset.cls === 'etf' || x.asset.cls === 'fii' || x.asset.cls === 'fund') },
+  { label: 'Taxa de administração', value: (_it, f) => f?.taxaAdm, format: (v) => pct(v, 2, false), better: 'min', only: hasFund },
   { label: 'Taxa de performance', value: (it) => getFund(it.symbol)?.perfFee, format: (v) => (v ? pct(v, 0, false) : 'não cobra'), better: 'min', only: hasFund, hint: 'Cobrada sobre o que o fundo render acima do benchmark' },
   { label: 'Prazo de resgate', value: (it) => getFund(it.symbol)?.redemptionDays, format: (v) => `D+${v}`, better: 'min', only: hasFund },
   { label: 'Aplicação mínima', value: (it) => getFund(it.symbol)?.minInvestment, format: (v) => 'R$ ' + num(v, 0), better: 'min', only: hasFund },
-  { label: 'Patrimônio líquido', value: (it) => getFund(it.symbol)?.netWorth, format: (v) => compact(v, 'BRL'), only: hasFund },
+  { label: 'Patrimônio líquido', value: (it, _f, q) => getFund(it.symbol)?.netWorth ?? (it.asset.cls === 'etf' && it.asset.market === 'BR' ? q?.marketCap : undefined), format: (v) => compact(v, 'BRL'), only: (xs) => hasFund(xs) || xs.some((x) => x.asset.cls === 'etf' && x.asset.market === 'BR') },
 ];
 
 /**

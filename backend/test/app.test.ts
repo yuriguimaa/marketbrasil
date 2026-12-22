@@ -101,3 +101,29 @@ test('ETF: aplica o desdobramento que faltou e descarta preço antigo em outra e
   // queda forte de mercado em ETF de ações continua no histórico
   assert.equal(repairBars([bar(D, 100), bar(2 * D, 65)], [], false).length, 2);
 });
+
+test('dividend yield do ETF soma 12 meses e não inventa zero', async () => {
+  const { yieldOf } = await import('../src/providers/yahoo.js');
+  const now = 1000 * D;
+  assert.equal(yieldOf([{ date: now - 400 * D, amount: 50 }, { date: now - 30 * D, amount: 1 }, { date: now - 60 * D, amount: 1 }], 100, now), 2);
+  assert.equal(yieldOf([], 100, now), undefined);
+});
+
+test('ETF cruza com o cadastro da CVM pela razão social; nome ambíguo fica sem dado', async () => {
+  const { matchEtfs, saveEtfs } = await import('../jobs/etf-info.js');
+  const { ensureEtfSchema, pglite } = await import('../src/funds/db.js');
+  const classes = ['ID_Registro_Fundo;CNPJ_Classe;Denominacao_Social;Situacao;Patrimonio_Liquido;Data_Patrimonio_Liquido',
+    '1;10406511000161;ISHARES IBOVESPA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA;Em Funcionamento Normal;16544538470.23;2026-12-16',
+    '2;11111111000111;ETF X FUNDO DE ÍNDICE;Em Funcionamento Normal;10;2026-12-16', '2;22222222000122;ETF X CLASSE DE ÍNDICE;Em Funcionamento Normal;20;2026-12-16'].join('\n');
+  const funds = 'ID_Registro_Fundo;Denominacao_Social;Gestor;Administrador\n1;ISHARES;BLACKROCK BRASIL GESTORA DE INVESTIMENTOS LTDA;BANCO BNP PARIBAS BRASIL S/A\n2;Y;;';
+  const rows = matchEtfs([{ acronym: 'BOVA', fundName: 'ISHARES IBOVESPA FUNDO DE  ÍNDICE RESPONSABILIDADE LIMITADA' }, { acronym: 'XXXX', fundName: 'ETF X FUNDO DE ÍNDICE' }], classes, funds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].ticker, 'BOVA11');
+  assert.equal(rows[0].manager, 'BlackRock');
+  assert.equal(rows[0].netWorth, 16544538470.23);
+  const db = await pglite();
+  await ensureEtfSchema(db); await ensureEtfSchema(db);
+  await saveEtfs(db, rows); await saveEtfs(db, rows);
+  assert.equal((await db.query('select * from public.etf_info')).rows.length, 1);
+  await db.end();
+});

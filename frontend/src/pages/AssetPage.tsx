@@ -6,7 +6,7 @@ import { TradingViewChart, tvSymbol } from '../components/TradingViewChart';
 import { NewsRow, useNews } from '../components/NewsList';
 import { DemoNotice, Flash, Logo, MarketTag, Odometer, Panel, Seg, SourceTag, StarButton } from '../components/ui';
 import { Icon } from '../components/Icon';
-import { loadFundamentals, loadHistory, perf, useMarket } from '../services/marketData';
+import { getEtfInfo, loadFundamentals, loadHistory, perf, useMarket } from '../services/marketData';
 import { relatedTo } from '../services/news';
 import { compact, dirClass, num, pct, price, signed, timeHM, unitLabel } from '../lib/format';
 import { supportResistance, technicalSummary } from '../lib/indicators';
@@ -66,6 +66,7 @@ export default function AssetPage() {
   const isRate = a.unit === 'PCT';
   // futuros da B3: sem fonte gratuita própria; cotação e gráfico vêm só do widget do TradingView
   const tvOnly = a.cls === 'future';
+  const etf = a.cls === 'etf' ? getEtfInfo(a.symbol) : undefined;
   const curr = a.unit === 'BRL' ? 'R$' : a.unit === 'USD' ? 'US$' : unitLabel(a.unit);
   const w52 = daily.length ? { hi: Math.max(...daily.map((b) => b.high)), lo: Math.min(...daily.map((b) => b.low)) } : null;
 
@@ -103,7 +104,7 @@ export default function AssetPage() {
         <div><div className="k">Mínima do dia</div><div className="v num">{price(q?.low, a)}</div></div>
         <div><div className="k">Fech. anterior</div><div className="v num">{price(q?.prevClose, a)}</div></div>
         {!isRate && a.cls !== 'index' && <div><div className="k">Volume financeiro</div><div className="v num">{compact(q?.volumeFin, a.unit)}</div></div>}
-        {q?.marketCap ? <div><div className="k">Market cap</div><div className="v num">{compact(q.marketCap, a.unit)}</div></div> : null}
+        {q?.marketCap ? <div><div className="k">{a.cls === 'etf' ? 'Patrimônio' : 'Market cap'}</div><div className="v num">{compact(q.marketCap, a.unit)}</div></div> : null}
         {w52 && <div><div className="k">Faixa 52 sem.</div><div className="v num">{price(w52.lo, a)} – {price(w52.hi, a)}</div></div>}
         {daily.length > 1 && q && (() => { const v = (q.price / daily[0].close - 1) * 100; return <div><div className="k">12 meses</div><div className={'v num ' + dirClass(v)}>{pct(v)}</div></div>; })()}
       </div>}
@@ -164,7 +165,15 @@ export default function AssetPage() {
             ) : <div className="empty">Carregando…</div>}
           </Panel>
         ) : (
-          <Panel title="Desempenho">
+          <Panel title={etf ? 'Sobre o ETF' : 'Desempenho'} foot={etf ? 'Cadastro da CVM. Dividend yield: rendimentos de 12 meses sobre o preço atual.' : undefined}>
+            {etf && (
+              <div className="kv">
+                {([['Gestora', etf.manager], ['Administradora', etf.administrator], ['CNPJ', etf.cnpj],
+                  ['Patrimônio líquido', etf.netWorth ? `${compact(etf.netWorth, 'BRL')}${etf.netWorthDate ? ` (${etf.netWorthDate.split('-').reverse().join('/')})` : ''}` : undefined],
+                  ['Dividend yield 12m', etf.dy ? pct(etf.dy, 2, false) : undefined]] as [string, string | undefined][])
+                  .filter(([, v]) => v).map(([k, v]) => <div key={k}><div className="k">{k}</div><div className="v num">{v}</div></div>)}
+              </div>
+            )}
             <div className="kv">
               {([['7 dias', 5], ['30 dias', 21], ['3 meses', 63], ['6 meses', 126], ['12 meses', 252]] as [string, number][]).map(([l, d]) => {
                 const v = perf(a, a.cls === 'crypto' ? Math.round(d * 365 / 252) : d);

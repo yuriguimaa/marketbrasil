@@ -6,7 +6,7 @@ import type { Bar, History, Period, Provider, Quotes } from '../types.js';
 interface ChartResult {
   meta?: { regularMarketPrice?: number; chartPreviousClose?: number; previousClose?: number; regularMarketDayHigh?: number; regularMarketDayLow?: number; regularMarketVolume?: number; regularMarketTime?: number };
   timestamp?: number[];
-  events?: { splits?: Record<string, { date: number; numerator: number; denominator: number }> };
+  events?: { splits?: Record<string, { date: number; numerator: number; denominator: number }>; dividends?: Record<string, { date: number; amount: number }> };
   indicators?: { quote?: { open?: (number | null)[]; high?: (number | null)[]; low?: (number | null)[]; close?: (number | null)[]; volume?: (number | null)[] }[] };
 }
 
@@ -62,7 +62,7 @@ const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; MarketBrasil/0.1)' };
 
 const chart = (sym: string, range: string, interval: string, ttl: number): Promise<ChartResult> =>
   cached<{ chart?: { result?: ChartResult[]; error?: { description?: string } } }>(`yh:${sym}:${range}:${interval}`, ttl, () =>
-    getJSON(`${BASE}${encodeURIComponent(MAP[sym])}?range=${range}&interval=${interval}&includePrePost=false&events=split`, { headers: HEADERS }))
+    getJSON(`${BASE}${encodeURIComponent(MAP[sym])}?range=${range}&interval=${interval}&includePrePost=false&events=split%2Cdiv`, { headers: HEADERS }))
     .then((j) => {
       const r = j?.chart?.result?.[0];
       if (!r) throw new Error(j?.chart?.error?.description ?? 'resposta vazia');
@@ -165,18 +165,26 @@ export const yahoo: Provider = {
  * Cotação e histórico diário de 1 ano de muitos ativos da B3 (uma consulta por ativo serve para os dois).
  * Quem falhar ou nunca negociou fica de fora.
  */
-export async function yearly(symbols: readonly string[]): Promise<Record<string, { quote: Quotes[string]; bars: Bar[] }>> {
+export async function yearly(symbols: readonly string[]): Promise<Record<string, Yearly>> {
   if (!enabled()) return {};
   const list = symbols.filter((s) => s in MAP);
   const res = await pool(list, 8, (s) => chart(s, '1y', '1d', 10 * 60_000));
-  const out: Record<string, { quote: Quotes[string]; bars: Bar[] }> = {};
+  const out: Record<string, Yearly> = {};
   res.forEach((r, i) => {
     if (r.status !== 'fulfilled') return;
     const bars = repairBars(toBars(r.value), Object.values(r.value.events?.splits ?? {}), B3_BOND_ETFS.has(list[i]));
     const quote = lastQuote(list[i], bars, r.value.meta);
-    if (quote) out[list[i]] = { quote, bars };
+    if (quote) out[list[i]] = { quote, bars, dy: yieldOf(Object.values(r.value.events?.dividends ?? {}), quote.price) };
   });
   return out;
+}
+
+export interface Yearly { quote: Quotes[string]; bars: Bar[]; dy?: number }
+
+/** Rendimentos dos últimos 12 meses sobre o preço (%). Sem nenhum registrado, não dá para saber se é zero ou falta de dado. */
+export function yieldOf(dividends: { date: number; amount: number }[], price: number, now = Date.now() / 1000): number | undefined {
+  const sum = dividends.filter((d) => d.date > now - 365 * 86400 && d.amount > 0).reduce((a, d) => a + d.amount, 0);
+  return sum > 0 && price > 0 ? (sum / price) * 100 : undefined;
 }
 
 /** Cotação a partir das velas diárias: a última é o pregão mais recente, a penúltima dá o fechamento anterior. */

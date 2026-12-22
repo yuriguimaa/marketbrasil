@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFlip, useTransitionNavigate } from '../lib/motion';
 import type { Asset, Fundamentals, Quote } from '../types';
 import { compact, dirClass, num, pct, price, signed } from '../lib/format';
-import { fundamentalsSync, perf, useMarket } from '../services/marketData';
+import { fundamentalsSync, getEtfInfo, perf, useMarket } from '../services/marketData';
 import { Change, Flash, Sparkline, StarButton, TickerCell } from './ui';
 
 export interface Row { a: Asset; q?: Quote; f: Fundamentals; spark?: number[] }
@@ -36,6 +36,7 @@ export const C = {
   perf: (days: number, label: string): Col => ({ key: 'perf' + days, label, render: (r) => <Change v={perf(r.a, days)} />, sort: (r) => perf(r.a, days) }),
   spark: (label = 'Hoje'): Col => ({ key: 'spark', label, render: (r) => <Sparkline data={r.spark ?? []} width={72} height={22} up={(r.q?.change ?? 0) >= 0} />, className: 'hide-sm' }),
   sector: (label = 'Setor'): Col => ({ key: 'sector', label, left: true, render: (r) => <span className="muted">{r.a.sector}</span>, sort: (r) => r.a.sector, className: 'hide-sm' }),
+  manager: (label = 'Gestora'): Col => ({ key: 'manager', label, left: true, render: (r) => <span className="muted">{getEtfInfo(r.a.symbol)?.manager ?? '—'}</span>, sort: (r) => getEtfInfo(r.a.symbol)?.manager, className: 'hide-sm' }),
   star: (): Col => ({ key: 'star', label: '', render: (r) => <StarButton symbol={r.a.symbol} /> }),
 };
 

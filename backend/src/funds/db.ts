@@ -76,6 +76,12 @@ export async function ensureBcbSchema(db: Db) {
   if (!r?.t) await db.script(await withoutMissingRoles(db, migration('005_bcb_series.sql')));
 }
 
+/** Cria a tabela dos dados dos ETFs (006), se ainda faltar. */
+export async function ensureEtfSchema(db: Db) {
+  const { rows: [r] } = await db.query<{ t: string | null }>(`select to_regclass('public.etf_info')::text as t`);
+  if (!r?.t) await db.script(await withoutMissingRoles(db, migration('006_etf_info.sql')));
+}
+
 /** Fora do Supabase não existem os papéis da API pública. */
 async function withoutMissingRoles(db: Db, sql: string) {
   const { rows: roles } = await db.query<{ n: number }>(`select count(*)::int as n from pg_roles where rolname in ('anon','authenticated')`);

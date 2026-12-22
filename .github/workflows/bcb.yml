@@ -1,4 +1,4 @@
-name: Taxas do Banco Central
+name: Taxas e ETFs
 
 # Guarda CDI, Selic e IPCA no banco do site, para o comparador não depender de a API do Banco Central
 # estar no ar. Precisa do segredo DATABASE_URL (o mesmo dos fundos). Sem ele, não faz nada.
@@ -41,3 +41,7 @@ jobs:
       - name: Atualiza
         if: steps.db.outputs.skip != '1'
         run: npm run bcb:import -w backend
+      # patrimônio, gestora e administradora dos ETFs (B3 e CVM); roda mesmo se o Banco Central estiver fora do ar
+      - name: Dados dos ETFs
+        if: always() && steps.db.outputs.skip != '1'
+        run: npm run etfs:info -w backend

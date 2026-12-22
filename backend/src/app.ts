@@ -26,8 +26,11 @@ import { yahoo, yearly, YAHOO_SYMBOLS } from './providers/yahoo.js';
 import { B3_INDEX, B3_SYMBOLS, BCB_SERIES, COINGECKO_IDS, US_SYMBOLS } from './symbols.js';
 import { PERIODS, type Bar, type History, type Period, type Provider, type Quotes } from './types.js';
 import { cached } from './cache.js';
-import { fundsConfigured } from './funds/db.js';
-import { fundRoutes } from './funds/routes.js';
+import { fundsConfigured, getDb } from './funds/db.js';
+import { formatCnpj, fundRoutes } from './funds/routes.js';
+
+/** Dados de um ETF da B3 além da cotação: cadastro da CVM e rendimentos de 12 meses. */
+interface EtfInfo { cnpj?: string; netWorth?: number; netWorthDate?: string; manager?: string; administrator?: string; dy?: number }
 
 // Fontes oficiais primeiro; o Yahoo (não oficial) só completa o que faltar.
 // No histórico vale o primeiro provedor que retornar dados.
@@ -260,15 +263,24 @@ export async function buildApp(): Promise<FastifyInstance> {
     // Todos os ETFs da B3 numa resposta só (cotação + referências das variações). São centenas de consultas ao
     // provedor: a CDN guarda a resposta, então isso acontece no máximo uma vez a cada 10 minutos.
     api.get('/etfs', { config: limited }, async (_req, reply) => {
-      const data = await yearly(B3_ETFS);
+      const [data, db] = await Promise.all([yearly(B3_ETFS), getDb().catch(() => null)]);
       const quotes: Quotes = {};
       const refs: Record<string, Record<number, number>> = {};
       for (const [s, { quote, bars }] of Object.entries(data)) { quotes[s] = quote; refs[s] = perfRefs(cleanBars(bars)); }
+      // cadastro da CVM; sem ele (banco fora do ar ou ainda sem a tabela) as cotações seguem normalmente
+      const info: Record<string, EtfInfo> = {};
+      for (const [s, { dy }] of Object.entries(data)) if (dy) info[s] = { dy };
+      try {
+        const { rows } = await db!.query('select ticker, cnpj, net_worth, net_worth_date::text as day, manager, administrator from public.etf_info');
+        for (const r of rows) {
+          info[r.ticker] = { ...info[r.ticker], cnpj: formatCnpj(r.cnpj), netWorth: r.net_worth == null ? undefined : Number(r.net_worth), netWorthDate: r.day ?? undefined, manager: r.manager ?? undefined, administrator: r.administrator ?? undefined };
+        }
+      } catch (e) { console.warn('[etfs] cadastro:', (e as Error).message); }
       const n = Object.keys(quotes).length;
       if (!n) return reply.code(502).send({ error: 'cotações dos ETFs indisponíveis no momento' });
       // resposta pela metade (provedor limitando) não fica guardada por muito tempo
       reply.header('Cache-Control', n >= B3_ETFS.length * 0.9 ? 'public, max-age=120, s-maxage=600, stale-while-revalidate=3600' : 'public, max-age=30, s-maxage=60');
-      return { quotes, refs };
+      return { quotes, refs, info };
     });
 
     api.get<{ Querystring: { symbol: string } }>('/fundamentals', {

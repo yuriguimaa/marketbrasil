@@ -64,6 +64,12 @@ async function segment(typeFund: Segment) {
   }
 }
 
+/** Todos os ETFs da B3, com a razão social. */
+export async function b3Funds() {
+  const lists = await Promise.all(SEGMENTS.map(segment));
+  return lists.flat().filter((f) => /^[A-Z0-9]{4}$/.test(f.acronym));
+}
+
 async function run() {
   const rows: [string, string, string][] = [];
   for (const s of SEGMENTS) for (const f of await segment(s)) {

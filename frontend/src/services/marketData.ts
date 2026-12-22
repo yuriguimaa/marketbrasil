@@ -7,7 +7,7 @@ import { useSyncExternalStore } from 'react';
 import type { Asset, Fundamentals, History, Period, ProviderStatus, Quote } from '../types';
 import { ALL_ASSETS, getAsset } from '../data/universe';
 import { getFund, isFundId, onFundsRegistered, registeredFunds } from '../data/funds';
-import type { FundInfo } from '../types';
+import type { EtfInfo, FundInfo } from '../types';
 import { demoFundamentals, demoHistory, demoPerf, demoQuote, demoSpark, demoTick } from '../data/demo';
 import { api } from './api';
 
@@ -37,6 +37,9 @@ let statusChecked = 0;
 
 /** Últimas cotações reais recebidas (mantidas entre ciclos). */
 const lastLive: Record<string, { q: Quote; spark: number[] }> = {};
+/** Cadastro e rendimentos dos ETFs da B3 (chegam com as cotações deles). */
+let etfInfos: Record<string, EtfInfo> = {};
+export const getEtfInfo = (symbol: string): EtfInfo | undefined => etfInfos[symbol];
 let busy = false;
 
 function compose(): { quotes: Record<string, Quote>; sparks: Record<string, number[]> } {
@@ -44,7 +47,8 @@ function compose(): { quotes: Record<string, Quote>; sparks: Record<string, numb
   const sparks: Record<string, number[]> = {};
   for (const a of ALL_ASSETS) {
     const l = lastLive[a.symbol];
-    if (l) { quotes[a.symbol] = l.q; sparks[a.symbol] = l.spark; continue; }
+    const pl = etfInfos[a.symbol]?.netWorth;
+    if (l) { quotes[a.symbol] = pl ? { ...l.q, marketCap: pl } : l.q; sparks[a.symbol] = l.spark; continue; }
     if (a.realOnly) continue;
     quotes[a.symbol] = demoQuote(a);
     sparks[a.symbol] = demoSpark(a);
@@ -133,13 +137,17 @@ async function loadEtfs() {
   etfsAt = Date.now();
   const res = await api.etfs();
   if (!res?.quotes) { etfsAt = Date.now() - 9 * 60_000; return; } // tenta de novo em 1 minuto
+  etfInfos = res.info ?? {};
   for (const [s, q] of Object.entries(res.quotes)) {
     if (res.refs[s]) perfRefs.set(s, res.refs[s]);
     if (getAsset(s)?.realOnly && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
   }
   state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length };
   emit();
+  etfsReady();
 }
+let etfsReady: () => void = () => {};
+const etfsLoaded = new Promise<void>((r) => { etfsReady = r; });
 
 /** Resolvido após a primeira consulta ao backend (sucesso ou falha). */
 let markReady: () => void = () => {};
@@ -265,6 +273,10 @@ function fundHistoryFrom(period: Period): string | undefined {
 export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
   // fundo da CVM: a taxa de administração vem do extrato anual (quando o fundo entrega)
   if (isFundId(a.symbol)) return { taxaAdm: getFund(a.symbol)?.adminFee, source: 'live' };
+  if (isB3Etf(a)) {
+    await Promise.race([etfsLoaded, new Promise((r) => setTimeout(r, 20_000))]);
+    return etfFundamentals(a);
+  }
   if (state.backend === 'online' && fundamentalsSet.has(a.symbol)) {
     const f = await api.fundamentals(a.symbol);
     if (f && f.source) return f;
@@ -273,4 +285,7 @@ export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
 }
 
 /** Fundamentos de demonstração síncronos (para tabelas e rankings). */
-export const fundamentalsSync = (a: Asset) => demoFundamentals(a);
+export const fundamentalsSync = (a: Asset) => (isB3Etf(a) ? etfFundamentals(a) : demoFundamentals(a));
+
+const isB3Etf = (a: Asset) => a.cls === 'etf' && a.market === 'BR';
+const etfFundamentals = (a: Asset): Fundamentals => ({ dy: etfInfos[a.symbol]?.dy, source: 'delayed' });

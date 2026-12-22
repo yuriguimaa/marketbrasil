@@ -60,6 +60,9 @@ export interface Quote {
   delayMin?: number;
 }
 
+/** Dados de um ETF da B3: cadastro da CVM e rendimentos de 12 meses. */
+export interface EtfInfo { cnpj?: string; netWorth?: number; netWorthDate?: string; manager?: string; administrator?: string; dy?: number }
+
 export interface Fundamentals {
   pl?: number;
   pvp?: number;
