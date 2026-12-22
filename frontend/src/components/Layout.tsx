@@ -19,7 +19,7 @@ import { WelcomeModal } from './WelcomeModal';
 const BOLSA = 'bolsa';
 
 const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
-  { items: [['/', 'Notícias', 'news'], ['/visao-geral', 'Visão Geral', 'overview']] },
+  { items: [['/', 'Notícias', 'news']] },
   { group: 'Mercados', items: [
     // Brasil e EUA são uma página só (Bolsa de Valores), com seletor dentro: veja MarketSwitch.
     [BOLSA, 'Bolsa de Valores', 'br', 'BR · US'],

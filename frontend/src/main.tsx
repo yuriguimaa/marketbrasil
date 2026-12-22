@@ -41,7 +41,6 @@ const Investments = lazy(() => import('./pages/Investments'));
 const AssetPage = lazy(() => import('./pages/AssetPage'));
 const Watchlist = lazy(() => import('./pages/Watchlist'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Settings = lazy(() => import('./pages/Settings'));
 const About = lazy(() => import('./pages/About'));
 const Login = lazy(() => import('./pages/Login'));
@@ -56,7 +55,7 @@ function LegacyAnalysis() {
   return <Navigate to={'/comparador' + search} replace />;
 }
 
-/** Notícias virou a tela principal: /noticias (e ?aba=carteira) continua funcionando. */
+/** Notícias é a tela principal: /noticias (com ?aba=carteira) e a antiga /visao-geral levam a ela. */
 function LegacyNews() {
   const { search } = useLocation();
   return <Navigate to={'/' + search} replace />;
@@ -72,7 +71,7 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<News />} />
-        <Route path="/visao-geral" element={page(<Dashboard />)} />
+        <Route path="/visao-geral" element={<LegacyNews />} />
         <Route path="/brasil" element={page(<BrazilMarket />)} />
         <Route path="/eua" element={page(<USMarket />)} />
         <Route path="/cripto" element={page(<Crypto />)} />
