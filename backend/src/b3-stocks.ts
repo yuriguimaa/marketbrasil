@@ -181,7 +181,6 @@ export const B3_STOCKS: readonly string[] = [
   'HBRE3',
   'HBSA3',
   'HBTS5',
-  'HETA4',
   'HOOT4',
   'HYPE3',
   'IFCM3',

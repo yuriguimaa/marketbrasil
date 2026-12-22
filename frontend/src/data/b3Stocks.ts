@@ -182,7 +182,6 @@ export const B3_STOCK_LIST: readonly [string, string, string][] = [
   ['HBRE3', 'HBR Realty ON', 'Construção e Imóveis'],
   ['HBSA3', 'Hidrovias do Brasil ON', 'Transporte e Logística'],
   ['HBTS5', 'Habitasul PNA', 'Construção e Imóveis'],
-  ['HETA4', 'Hercules PN', 'Siderurgia e Metalurgia'],
   ['HOOT4', 'Hotéis Othon PN', 'Turismo'],
   ['HYPE3', 'Hypera ON', 'Saúde'],
   ['IFCM3', 'Infracommerce ON', 'Varejo'],

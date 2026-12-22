@@ -143,3 +143,11 @@ test('ação: corrige o desdobramento sem descartar as velas longas', async () =
   const { repairBars } = await import('../src/providers/yahoo.js');
   assert.equal(repairBars([bar(D, 1), bar(30 * D, 4), bar(60 * D, 5)], [], false, true, false).length, 3);
 });
+
+test('lista de ações: acrescenta as novas e nunca tira nem renomeia as que já estão no site', async () => {
+  const { mergeStocks } = await import('../jobs/b3-stocks.js');
+  const r = mergeStocks([['BBBB3', 'Bê ON', 'Bancos'], ['CCCC3', 'Cê ON', 'Varejo']], [['AAAA3', 'Á ON', 'Saúde'], ['CCCC3', 'Outro nome', 'Outros']]);
+  assert.deepEqual(r.rows.map((x) => x[1]), ['Á ON', 'Bê ON', 'Cê ON']);
+  assert.deepEqual([r.added.length, r.quiet], [1, ['BBBB3']]);
+  assert.throws(() => mergeStocks([], Array.from({ length: 26 }, (_, i) => [`A${i}`, '', ''] as const)), /26 ações novas/);
+});

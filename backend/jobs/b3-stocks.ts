@@ -2,10 +2,11 @@
  * Atualiza a lista de ações da B3 no código (Bolsa, busca, comparador e carteira).
  *   npm run stocks:list -w backend
  * Códigos e setores: formulário cadastral das companhias abertas (CVM, dados abertos), completado pela lista da brapi.
- * Entram só as ações com negócio no último mês (Yahoo Finance).
+ * Entram as ações com negócio no último mês (Yahoo Finance). Quem já está na lista nunca sai sozinho, nem muda de nome:
+ * senão a posição de quem tem a ação sumiria da carteira. O workflow "Ações da B3" roda isto nos dias úteis.
  * Grava backend/src/b3-stocks.ts (códigos) e frontend/src/data/b3Stocks.ts (código, nome e setor).
  */
-import { writeFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 import { readCsv, shortName } from './cvm.js';
@@ -84,24 +85,47 @@ async function traded(ticker: string): Promise<boolean> {
   return !!q?.volume?.some((v, i) => (v ?? 0) > 0 && q.close?.[i] != null);
 }
 
+export type StockRow = readonly [string, string, string];
+/** Mais novidades que isto de uma vez é sinal de defeito na fonte, não de estreias na bolsa. */
+const MAX_NEW = 25;
+
+/** Junta as novas às que já estão no site, sem tirar nem renomear nenhuma. */
+export function mergeStocks(current: readonly StockRow[], found: readonly StockRow[]): { rows: StockRow[]; added: StockRow[]; quiet: string[] } {
+  const known = new Set(current.map((r) => r[0]));
+  const seen = new Set(found.map((r) => r[0]));
+  const added = found.filter((r) => !known.has(r[0]));
+  if (added.length > MAX_NEW) throw new Error(`${added.length} ações novas de uma vez: confira a fonte antes de gravar`);
+  return { rows: [...current, ...added].sort((a, b) => (a[0] < b[0] ? -1 : 1)), added, quiet: current.map((r) => r[0]).filter((s) => !seen.has(s)) };
+}
+
 async function run() {
+  // fora da pasta do backend: caminho em variável, para o TypeScript não tentar compilar o frontend junto
+  const listFile = new URL('../../frontend/src/data/b3Stocks.ts', import.meta.url).href;
+  const { B3_STOCK_LIST: current } = await import(listFile) as { B3_STOCK_LIST: readonly StockRow[] };
   const all = await candidates();
-  const rows: [string, string, string][] = [];
+  const found: StockRow[] = [];
   let i = 0, failed = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (i < all.length) {
       const c = all[i++];
-      try { if (await traded(c.ticker)) rows.push([c.ticker, stockName(c.ticker, c.legal), stockSector(c.ticker, c.sector)]); } catch { failed++; }
+      try { if (await traded(c.ticker).catch(() => traded(c.ticker))) found.push([c.ticker, stockName(c.ticker, c.legal), stockSector(c.ticker, c.sector)]); } catch { failed++; }
     }
   }));
-  if (rows.length < 300 || failed > 10) throw new Error(`${rows.length} ações e ${failed} consultas com falha: lista incompleta, nada foi alterado`);
-  rows.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (found.length < 300 || failed > 10) throw new Error(`${found.length} ações e ${failed} consultas com falha: lista incompleta, nada foi alterado`);
+  const { rows, added, quiet } = mergeStocks(current, found);
+  const report = [
+    added.length ? `Ações novas: ${added.map((r) => `${r[0]} (${r[1]}, ${r[2]})`).join(', ')}` : 'Nenhuma ação nova.',
+    `Sem negócio no último mês, mantidas na lista: ${quiet.join(', ') || 'nenhuma'}`,
+  ].join('\n\n');
+  console.log(report);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');
+  if (!added.length) return;
   const head = '// Gerado por backend/jobs/b3-stocks.ts a partir dos dados abertos da CVM e da lista da brapi. Não edite à mão.\n';
   const str = (s: string) => `'${s.replace(/'/g, "\\'")}'`;
   const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
   writeFileSync(at('../src/b3-stocks.ts'), `${head}export const B3_STOCKS: readonly string[] = [\n${rows.map((r) => `  ${str(r[0])},`).join('\n')}\n];\n`);
   writeFileSync(at('../../frontend/src/data/b3Stocks.ts'), `${head}/** [código, nome, setor] */\nexport const B3_STOCK_LIST: readonly [string, string, string][] = [\n${rows.map((r) => `  [${r.map(str).join(', ')}],`).join('\n')}\n];\n`);
-  console.log(`${rows.length} ações gravadas de ${all.length} códigos (${failed} consultas com falha)`);
+  console.log(`${rows.length} ações na lista, de ${all.length} códigos (${failed} consultas com falha)`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) run().catch((e) => { console.error((e as Error).message); process.exit(1); });

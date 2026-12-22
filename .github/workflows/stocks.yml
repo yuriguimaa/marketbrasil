@@ -1,0 +1,56 @@
+name: Ações da B3
+
+# Procura ações que estrearam na B3 e as acrescenta ao site. Só grava na main se houver novidade
+# e se tipos, testes e build passarem. Nenhuma ação sai da lista por aqui.
+
+on:
+  schedule:
+    - cron: '40 22 * * 1-5' # 19h40 em Brasília, depois do fechamento
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: b3-stocks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Procura ações novas
+        run: npm run stocks:list -w backend
+      - name: Há novidade?
+        id: diff
+        run: |
+          if git diff --quiet -- backend/src/b3-stocks.ts frontend/src/data/b3Stocks.ts; then
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+          fi
+      # o push feito por um workflow não dispara o CI: as mesmas verificações rodam aqui, antes de publicar
+      - name: Tipos, testes e build
+        if: steps.diff.outputs.changed == '1'
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Publica
+        if: steps.diff.outputs.changed == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/src/b3-stocks.ts frontend/src/data/b3Stocks.ts
+          git commit -m "Acrescenta ações novas da B3"
+          git pull --rebase origin main
+          git push origin HEAD:main
