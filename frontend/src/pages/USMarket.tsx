@@ -32,7 +32,7 @@ export default function USMarket() {
           liquidity={LIQ}
           categories={[
             { id: 'stocks', label: 'Ações (Stocks)', assets: US_STOCKS, columns: [C.ticker(), C.sector('Setor'), C.price('Preço (US$)'), C.change(), C.changeAbs('Var. US$'), C.volume('Volume (US$)'), C.high(), C.low(), C.mcap(), C.pl('P/L (P/E)'), C.dy('Div. Yield'), C.star()] },
-            { id: 'etfs', label: 'ETFs', assets: US_ETFS, columns: [C.ticker(), C.sector('Categoria'), C.price('Preço (US$)'), C.change(), C.volume('Volume (US$)'), C.high(), C.low(), C.fee('Taxa adm.'), C.dy('Div. Yield'), C.mcap('Patrimônio'), C.star()] },
+            { id: 'etfs', label: 'ETFs', assets: US_ETFS, columns: [C.ticker(), C.sector('Categoria'), C.price('Preço (US$)'), C.change(), C.volume('Volume (US$)'), C.high(), C.low(), C.star()] },
             { id: 'reits', label: 'REITs', assets: US_REITS, columns: [C.ticker(), C.sector('Tipo'), C.price('Preço (US$)'), C.change(), C.volume('Volume (US$)'), C.high(), C.low(), C.mcap(), C.pl('P/FFO'), C.dy('Div. Yield'), C.star()] },
             { id: 'indices', label: 'Índices', assets: US_INDICES, columns: [C.ticker('Índice'), C.price('Pontos'), C.change(), C.changeAbs('Var. pts'), C.high(), C.low(), C.perf(21, '30 dias'), C.perf(252, '12 meses'), C.spark()], defaultSort: { key: 'ticker', dir: 1 } },
           ]}

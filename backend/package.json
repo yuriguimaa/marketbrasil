@@ -8,6 +8,7 @@
     "build": "tsc -p .",
     "typecheck": "tsc -p tsconfig.jobs.json",
     "funds:import": "tsx jobs/cvm-funds.ts",
+    "etfs:list": "tsx jobs/b3-etfs.ts",
     "bcb:import": "tsx jobs/bcb-series.ts",
     "funds:xp": "tsx jobs/xp-funds.ts",
     "start": "node dist/server.js",

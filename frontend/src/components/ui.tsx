@@ -125,7 +125,7 @@ export const Logo = memo(function Logo({ a, size }: { a: Asset; size?: number })
   const cls = a.market === 'BR' ? 'br' : a.market === 'US' ? 'us' : 'crypto';
   const [failed, setFailed] = useState(() => failedLogos.has(a.symbol));
   const style = size ? { width: size, height: size } : undefined;
-  if (LOGO_CLASSES.has(a.cls) && !failed) {
+  if (LOGO_CLASSES.has(a.cls) && !a.realOnly && !failed) {
     return (
       <span className={'tk-logo has-img ' + cls} style={style}>
         <img src={`/api/logo?symbol=${a.symbol}`} alt="" loading="lazy" decoding="async" draggable={false}

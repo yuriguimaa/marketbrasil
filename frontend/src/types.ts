@@ -34,6 +34,8 @@ export interface Asset {
   /** Volume médio diário em unidades — demo. */
   avgVol?: number;
   decimals?: number;
+  /** Só dados reais: sem cotação ou histórico, a tela fica vazia em vez de usar a demonstração. */
+  realOnly?: boolean;
 }
 
 /** demo = dados fictícios; live = tempo real; delayed = atrasado (ex.: 15 min). */

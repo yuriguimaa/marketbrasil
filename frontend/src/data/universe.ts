@@ -1,4 +1,5 @@
 import type { Asset } from '../types';
+import { B3_ETF_LIST } from './b3Etfs';
 import { BR_FUNDS, fundAssetOf } from './funds';
 
 /**
@@ -53,7 +54,8 @@ export const BR_FIIS = mk('BR', 'fii', 'BRL', 'B3', [
   ['HGBS11', 'Hedge Brasil Shopping', 'Shoppings', 21.1, 0.14, 2.4, 2.5e5],
 ]);
 
-export const BR_ETFS = mk('BR', 'etf', 'BRL', 'B3', [
+/** ETFs mais negociados, atualizados junto com as ações. */
+export const BR_MAIN_ETFS = mk('BR', 'etf', 'BRL', 'B3', [
   ['BOVA11', 'iShares Ibovespa', 'Renda Variável BR', 124.6, 0.2, 14, 9e6],
   ['IVVB11', 'iShares S&P 500 (BRL)', 'Internacional', 338.9, 0.18, 7, 6e5],
   ['SMAL11', 'iShares Small Cap', 'Small Caps', 98.2, 0.25, 2.1, 1.2e6],
@@ -61,6 +63,14 @@ export const BR_ETFS = mk('BR', 'etf', 'BRL', 'B3', [
   ['HASH11', 'Hashdex Nasdaq Crypto', 'Cripto', 58.3, 0.6, 1.4, 6e5],
   ['GOLD11', 'Trend Ouro', 'Commodities', 19.7, 0.15, 0.9, 1.1e6],
 ]);
+
+/** Todos os ETFs da B3: os principais e os demais da lista oficial, estes só com dados reais. */
+export const BR_ETFS: Asset[] = [
+  ...BR_MAIN_ETFS,
+  ...B3_ETF_LIST.filter(([s]) => !BR_MAIN_ETFS.some((a) => a.symbol === s)).map(([symbol, name, sector]): Asset => ({
+    symbol, name, sector, market: 'BR', cls: 'etf', unit: 'BRL', exchange: 'B3', base: 0, vol: 0, realOnly: true,
+  })),
+];
 
 export const BR_BDRS = mk('BR', 'bdr', 'BRL', 'B3', [
   ['AAPL34', 'Apple BDR', 'Tecnologia', 64.2, 0.28, undefined, 4e5],
@@ -175,4 +185,4 @@ export const MARKET_LABEL: Record<Asset['market'], string> = {
 };
 
 /** Ativos com dados fundamentalistas (empresas/fundos). */
-export const hasFundamentals = (a: Asset) => ['stock', 'fii', 'etf', 'bdr', 'reit'].includes(a.cls);
+export const hasFundamentals = (a: Asset) => ['stock', 'fii', 'bdr', 'reit'].includes(a.cls);

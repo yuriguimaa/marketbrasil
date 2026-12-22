@@ -9,7 +9,7 @@ import { usePageMeta } from '../lib/pageMeta';
 import { getAsset } from '../data/universe';
 import { useEnsureFunds } from '../services/funds';
 import { getFund, isFundId } from '../data/funds';
-import { loadFundamentals, loadHistory, useMarket } from '../services/marketData';
+import { loadFundamentals, loadHistory, perf, useMarket } from '../services/marketData';
 import { alignStart, commonStep, COMPARE_PERIODS, cumulative, curveFrom, metrics, periodSource, resample, type ComparePeriod } from '../lib/compareMetrics';
 import { deleteComparison, saveComparison, sameComparison, useSavedComparisons } from '../services/comparisons';
 import type { Fundamentals, History } from '../types';
@@ -130,8 +130,11 @@ export default function Comparator() {
     const d = isFundId(s) ? getFund(s)?.quotaDate : undefined;
     return d && Date.now() - Date.parse(d) > 45 * 86_400_000 ? d.split('-').reverse().join('/') : undefined;
   };
+  // ETF da B3 que ainda não negociou (ou só tem um pregão): também não adianta tentar de novo
+  const noTrades = (s: string) => { const a = getAsset(s); return !!a?.realOnly && perf(a, 5) == null; };
+  const untraded = computed.filter((c) => c.state === 'error' && noTrades(c.symbol));
   const stopped = computed.filter((c) => stoppedAt(c.symbol));
-  const failed = computed.filter((c) => c.state === 'error' && !noQuota(c.symbol) && !stoppedAt(c.symbol));
+  const failed = computed.filter((c) => c.state === 'error' && !noQuota(c.symbol) && !stoppedAt(c.symbol) && !noTrades(c.symbol));
   const withoutQuota = computed.filter((c) => noQuota(c.symbol));
   // memorizado: o gráfico só é recriado quando as curvas mudam, não a cada cotação nova
   const chartItems = useMemo(() => computed.filter((c) => c.state === 'ready' && c.cumulative.length > 1), [computed]);
@@ -199,6 +202,12 @@ export default function Comparator() {
               <b>Histórico indisponível</b>
               <span>Não foi possível carregar {failed.map((f) => itemLabel(f)).join(', ')}. Os demais continuam na comparação.</span>
               <button type="button" className="btn sm" onClick={() => setRetry((n) => n + 1)}><Icon name="refresh" size={13} />Tentar de novo</button>
+            </div>
+          )}
+          {untraded.length > 0 && (
+            <div className="notice" role="status">
+              <b style={{ whiteSpace: 'nowrap' }}>ETF sem histórico</b>
+              <span>Ainda não há negociações suficientes de {untraded.map((f) => itemLabel(f)).join(', ')} para montar o gráfico. Os demais continuam na comparação.</span>
             </div>
           )}
           {stopped.length > 0 && (

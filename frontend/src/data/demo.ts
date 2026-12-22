@@ -315,7 +315,7 @@ export function demoFundamentals(a: Asset): Fundamentals {
     case 'fii':
       return { pvp: rng(0.78, 1.08), dy: rng(8, 13.5), source: 'demo' };
     case 'etf':
-      return { dy: rng(0, 6), taxaAdm: rng(0.03, 0.8), source: 'demo' };
+      return { source: 'live' }; // taxa e dividendos de ETF não têm fonte conectada: em branco, nunca sorteados
     case 'fund':
       return { taxaAdm: getFund(a.symbol)?.adminFee, source: 'demo' };
     case 'reit':

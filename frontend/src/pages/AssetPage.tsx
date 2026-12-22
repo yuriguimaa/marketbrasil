@@ -26,6 +26,7 @@ export default function AssetPage() {
   const a = getAsset(symbol);
   const q = useMarket((s) => (a ? s.quotes[a.symbol] : undefined));
   const [daily, setDaily] = useState<Bar[]>([]);
+  const [noHist, setNoHist] = useState(false);
   const [chartSrc, setChartSrc] = useState<'mb' | 'tv' | null>(null);
   const [chartHist, setChartHist] = useState<History | null>(null);
   useEffect(() => { setChartSrc(null); }, [symbol]);
@@ -41,7 +42,9 @@ export default function AssetPage() {
   useEffect(() => {
     if (!a || isFundId(a.symbol)) return;
     setFund(null);
-    loadHistory(a.symbol, '1A').then((h) => setDaily(h.bars));
+    setDaily([]);
+    setNoHist(false);
+    loadHistory(a.symbol, '1A').then((h) => { setDaily(h.bars); setNoHist(h.bars.length <= 30); }, () => setNoHist(true));
     if (hasFundamentals(a)) loadFundamentals(a).then(setFund);
   }, [a?.symbol]); // eslint-disable-line
 
@@ -133,7 +136,7 @@ export default function AssetPage() {
                 ))}
               </tbody></table>
             </>
-          ) : <div className="empty">Calculando…</div>}
+          ) : <div className="empty">{noHist ? 'Histórico insuficiente para calcular.' : 'Calculando…'}</div>}
         </Panel>
 
         <Panel flush title="Suporte e resistência" foot="Topos e fundos locais (120 pregões) + pivô clássico">
@@ -144,7 +147,7 @@ export default function AssetPage() {
               {sr.pivot != null && <tr><td className="l muted">Pivô</td><td className="num">{price(sr.pivot, a)}</td><td className="num dim">{pct(q ? (sr.pivot / q.price - 1) * 100 : undefined)}</td></tr>}
               {sr.supports.map((v, i) => <tr key={'s' + i}><td className="l up">Suporte {i + 1}</td><td className="num">{price(v, a)}</td><td className="num dim">{pct(q ? (v / q.price - 1) * 100 : undefined)}</td></tr>)}
             </tbody></table>
-          ) : <div className="empty">Calculando…</div>}
+          ) : <div className="empty">{noHist ? 'Histórico insuficiente para calcular.' : 'Calculando…'}</div>}
         </Panel>
 
         {hasFundamentals(a) ? (

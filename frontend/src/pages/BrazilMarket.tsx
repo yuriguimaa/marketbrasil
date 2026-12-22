@@ -1,5 +1,5 @@
 import { usePageMeta } from '../lib/pageMeta';
-import { BR_BDRS, BR_ETFS, BR_FIIS, BR_FUTURES, BR_INDICES, BR_STOCKS } from '../data/universe';
+import { BR_BDRS, BR_ETFS, BR_MAIN_ETFS, BR_FIIS, BR_FUTURES, BR_INDICES, BR_STOCKS } from '../data/universe';
 import { C } from '../components/AssetTable';
 import { MarketExplorer } from '../components/MarketExplorer';
 import { DemoNotice, MarketSwitch, UpdatedAt } from '../components/ui';
@@ -27,14 +27,14 @@ export default function BrazilMarket() {
       </div>
       <DemoNotice />
       <CardRow items={[['IBOV', 'Ibovespa'], ['IFIX', 'IFIX'], ['SMLL', 'Small Caps'], ['IDIV', 'Dividendos'], ['USDBRL', 'Dólar'], ['BOVA11', 'BOVA11 (ETF Ibovespa)']]} />
-      <div style={{ marginTop: 12 }}><DayMovers groups={[['acoes', 'Ações', BR_STOCKS], ['fiis', 'FIIs', BR_FIIS], ['etfs', 'ETFs', BR_ETFS], ['bdrs', 'BDRs', BR_BDRS]]} /></div>
+      <div style={{ marginTop: 12 }}><DayMovers groups={[['acoes', 'Ações', BR_STOCKS], ['fiis', 'FIIs', BR_FIIS], ['etfs', 'ETFs', BR_MAIN_ETFS], ['bdrs', 'BDRs', BR_BDRS]]} /></div>
       <div style={{ marginTop: 12 }}>
         <MarketExplorer
           liquidity={LIQ}
           categories={[
             { id: 'acoes', label: 'Ações', assets: BR_STOCKS, columns: stockCols },
             { id: 'fiis', label: 'FIIs', assets: BR_FIIS, columns: [C.ticker(), C.sector('Segmento'), C.price('Último (R$)'), C.change(), C.volume('Volume (R$)'), C.high(), C.low(), C.pvp(), C.dy('DY 12m'), C.mcap('Patrimônio'), C.star()] },
-            { id: 'etfs', label: 'ETFs', assets: BR_ETFS, columns: [C.ticker(), C.sector('Categoria'), C.price('Último (R$)'), C.change(), C.volume('Volume (R$)'), C.high(), C.low(), C.fee(), C.mcap('Patrimônio'), C.star()] },
+            { id: 'etfs', label: 'ETFs', assets: BR_ETFS, columns: [C.ticker(), C.sector('Categoria'), C.price('Último (R$)'), C.change(), C.volume('Volume (R$)'), C.high(), C.low(), C.star()] },
             { id: 'bdrs', label: 'BDRs', assets: BR_BDRS, columns: [C.ticker(), C.sector(), C.price('Último (R$)'), C.change(), C.volume('Volume (R$)'), C.high(), C.low(), C.pl(), C.dy(), C.star()] },
             { id: 'indices', label: 'Índices', assets: BR_INDICES, columns: [C.ticker('Índice'), C.price('Pontos'), C.change(), C.changeAbs('Var. pts'), C.high(), C.low(), C.perf(21, '30 dias'), C.perf(252, '12 meses'), C.spark()], defaultSort: { key: 'ticker', dir: 1 } },
             { id: 'futuros', label: 'Futuros', assets: BR_FUTURES, columns: [C.ticker('Contrato'), C.sector('Tipo'), C.price('Último'), C.change(), C.changeAbs('Var.'), C.qty('Contratos'), C.high(), C.low(), C.spark()], defaultSort: { key: 'qty', dir: -1 },

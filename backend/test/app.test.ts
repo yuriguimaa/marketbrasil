@@ -71,3 +71,33 @@ test('limite por pessoa usa x-real-ip só na Vercel', async () => {
   assert.equal(clientKey(req), '200.1.2.3');
   if (prev === undefined) delete process.env.VERCEL; else process.env.VERCEL = prev;
 });
+
+test('cotação dos ETFs sai das velas diárias; recém-listado usa a abertura', async () => {
+  const { lastQuote } = await import('../src/providers/yahoo.js');
+  const q = lastQuote('LFTS11', [bar(D, 100), bar(2 * D, 102, { volume: 10 })])!;
+  assert.equal(q.prevClose, 100);
+  assert.ok(Math.abs(q.changePct - 2) < 1e-9);
+  assert.equal(q.volumeFin, 1020);
+  assert.equal(lastQuote('XF3511', [bar(D, 10, { open: 8 })])!.changePct, 25);
+  assert.equal(lastQuote('STRH11', []), undefined);
+});
+
+test('nomes e categorias dos ETFs da B3', async () => {
+  const { etfName, etfCategory } = await import('../jobs/b3-etfs.js');
+  assert.equal(etfName('BB ETF IBOVESPA FUNDO DE ÍNDICE RESPONSABILIDADE LIMITADA'), 'BB ETF Ibovespa');
+  assert.equal(etfName('TREND ETF B3 REALBRLCLASSE DE ÍNDICE  RESPONSABILIDADE LIMITADA'), 'Trend ETF B3 Real BRL');
+  assert.equal(etfCategory('LFTS11', 'Investo Teva Tesouro Selic ETF', 'ETF-RF'), 'Renda Fixa');
+  assert.equal(etfCategory('SPXB11', 'BTG Pactual S&P 500', 'ETF'), 'Internacional');
+  assert.equal(etfCategory('BOVA11', 'iShares Ibovespa', 'ETF'), 'Renda Variável BR');
+});
+
+test('ETF: aplica o desdobramento que faltou e descarta preço antigo em outra escala', async () => {
+  const { repairBars } = await import('../src/providers/yahoo.js');
+  const split = repairBars([bar(D, 400), bar(2 * D, 408), bar(3 * D, 50), bar(4 * D, 51)], [{ date: 3 * D, numerator: 8, denominator: 1 }], false);
+  assert.deepEqual(split.map((b) => b.close), [50, 51, 50, 51]);
+  // já ajustado pela fonte: não divide de novo
+  assert.deepEqual(repairBars([bar(D, 50), bar(2 * D, 51), bar(3 * D, 50)], [{ date: 3 * D, numerator: 8, denominator: 1 }], false).map((b) => b.close), [50, 51, 50]);
+  assert.deepEqual(repairBars([bar(D, 63), bar(2 * D, 97), bar(3 * D, 98)], [], true).map((b) => b.close), [97, 98]);
+  // queda forte de mercado em ETF de ações continua no histórico
+  assert.equal(repairBars([bar(D, 100), bar(2 * D, 65)], [], false).length, 2);
+});

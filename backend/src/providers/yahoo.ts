@@ -1,10 +1,12 @@
 import { cached, getJSON } from '../cache.js';
+import { B3_BOND_ETFS, B3_ETFS } from '../b3-etfs.js';
 import { B3_SYMBOLS, US_SYMBOLS } from '../symbols.js';
 import type { Bar, History, Period, Provider, Quotes } from '../types.js';
 
 interface ChartResult {
   meta?: { regularMarketPrice?: number; chartPreviousClose?: number; previousClose?: number; regularMarketDayHigh?: number; regularMarketDayLow?: number; regularMarketVolume?: number; regularMarketTime?: number };
   timestamp?: number[];
+  events?: { splits?: Record<string, { date: number; numerator: number; denominator: number }> };
   indicators?: { quote?: { open?: (number | null)[]; high?: (number | null)[]; low?: (number | null)[]; close?: (number | null)[]; volume?: (number | null)[] }[] };
 }
 
@@ -17,7 +19,7 @@ interface ChartResult {
 const MAP: Record<string, string> = {
   IBOV: '^BVSP', IFIX: 'IFIX.SA', SMLL: 'SMLL.SA', IDIV: 'IDIV.SA',
   SPX: '^GSPC', NDX: '^NDX', DJI: '^DJI', RUT: '^RUT', VIX: '^VIX',
-  ...Object.fromEntries([...B3_SYMBOLS].map((s) => [s, s + '.SA'])),
+  ...Object.fromEntries([...B3_SYMBOLS, ...B3_ETFS].map((s) => [s, s + '.SA'])),
   // reserva quando Finnhub/AwesomeAPI não respondem (ex.: bloqueio de IPs de nuvem)
   ...Object.fromEntries([...US_SYMBOLS].map((s) => [s, s])),
   USDBRL: 'BRL=X',
@@ -42,7 +44,7 @@ function aggregate(bars: Bar[], unit: 'day' | 'week'): Bar[] {
   return out.map(({ key, ...b }) => b);
 }
 const CRYPTO = new Set(['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'AVAX', 'LINK', 'DOT']);
-const BR = new Set(['IBOV', 'IFIX', 'SMLL', 'IDIV', ...B3_SYMBOLS]);
+const BR = new Set(['IBOV', 'IFIX', 'SMLL', 'IDIV', ...B3_SYMBOLS, ...B3_ETFS]);
 const INDEX = new Set(['IBOV', 'IFIX', 'SMLL', 'IDIV', 'SPX', 'NDX', 'DJI', 'RUT', 'VIX']);
 
 /** Executa no máximo `n` tarefas ao mesmo tempo. */
@@ -60,12 +62,53 @@ const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; MarketBrasil/0.1)' };
 
 const chart = (sym: string, range: string, interval: string, ttl: number): Promise<ChartResult> =>
   cached<{ chart?: { result?: ChartResult[]; error?: { description?: string } } }>(`yh:${sym}:${range}:${interval}`, ttl, () =>
-    getJSON(`${BASE}${encodeURIComponent(MAP[sym])}?range=${range}&interval=${interval}&includePrePost=false`, { headers: HEADERS }))
+    getJSON(`${BASE}${encodeURIComponent(MAP[sym])}?range=${range}&interval=${interval}&includePrePost=false&events=split`, { headers: HEADERS }))
     .then((j) => {
       const r = j?.chart?.result?.[0];
       if (!r) throw new Error(j?.chart?.error?.description ?? 'resposta vazia');
       return r;
     });
+
+const ETF = new Set(B3_ETFS);
+
+/**
+ * Conserta o histórico de ETFs da B3, que o Yahoo às vezes entrega com defeito:
+ * - desdobramento registrado mas não aplicado aos preços antigos: divide os preços anteriores pela proporção;
+ * - salto impossível entre duas velas (preço antigo em outra escala): descarta o que vem antes dele.
+ */
+export function repairBars(input: Bar[], splits: { date: number; numerator: number; denominator: number }[], bond: boolean, monthly = false): Bar[] {
+  const bars = input.map((b) => ({ ...b }));
+  for (const s of splits) {
+    const ratio = s.numerator / s.denominator;
+    if (!(ratio > 0) || ratio === 1) continue;
+    // o salto fica na vela do desdobramento ou ao lado dela
+    const at = bars.findIndex((b) => b.time >= s.date - 86400);
+    for (let i = Math.max(1, at - 1); at >= 0 && i < Math.min(bars.length, at + 4); i++) {
+      if (Math.abs(Math.log((bars[i - 1].close / bars[i].close) / ratio)) > 0.25) continue;
+      for (const b of bars.slice(0, i)) { b.open /= ratio; b.high /= ratio; b.low /= ratio; b.close /= ratio; b.volume *= ratio; }
+      // vela semanal ou mensal que mistura os dois preços
+      const b = bars[i];
+      if (Math.abs(Math.log(b.open / b.close / ratio)) < 0.25) { b.open /= ratio; b.high = Math.max(b.open, b.close); b.low = Math.min(b.low, b.open, b.close); }
+      break;
+    }
+  }
+  const [up, down] = bond ? (monthly ? [1.25, 0.8] : [1.12, 0.88]) : [2.5, 0.3];
+  let from = 0;
+  for (let i = 1; i < bars.length; i++) { const r = bars[i].close / bars[i - 1].close; if (r > up || r < down) from = i; }
+  return bars.slice(from);
+}
+
+function toBars(r: ChartResult): Bar[] {
+  const t = r.timestamp ?? [];
+  const q = r.indicators?.quote?.[0] ?? {};
+  const bars: Bar[] = [];
+  for (let i = 0; i < t.length; i++) {
+    const [o, h, l, c] = [q.open?.[i], q.high?.[i], q.low?.[i], q.close?.[i]];
+    if (o == null || h == null || l == null || c == null || ![o, h, l, c].every(Number.isFinite)) continue;
+    bars.push({ time: t[i], open: o, high: Math.max(h, o, c), low: Math.min(l, o, c), close: c, volume: q.volume?.[i] ?? 0 });
+  }
+  return bars;
+}
 
 export const yahoo: Provider = {
   id: 'yahoo', name: 'Yahoo Finance (não oficial)', scope: 'Índices (Ibovespa, IFIX, S&P 500, Nasdaq…) e B3: ações, FIIs, ETFs e BDRs',
@@ -111,17 +154,42 @@ export const yahoo: Provider = {
         '6M': ['6mo', '1d'], '1A': ['1y', '1d'], '5A': ['5y', '1wk'], MAX: ['max', '1mo'],
       } as Record<Period, [string, string]>)[period];
     const r = await chart(symbol, range, interval, period === '1D' ? 60_000 : 15 * 60_000);
-    const t = r.timestamp ?? [];
-    const q = r.indicators?.quote?.[0] ?? {};
-    let bars: Bar[] = [];
-    for (let i = 0; i < t.length; i++) {
-      const [o, h, l, c] = [q.open?.[i], q.high?.[i], q.low?.[i], q.close?.[i]];
-      if (o == null || h == null || l == null || c == null || ![o, h, l, c].every(Number.isFinite)) continue;
-      bars.push({ time: t[i], open: o, high: Math.max(h, o, c), low: Math.min(l, o, c), close: c, volume: q.volume?.[i] ?? 0 });
-    }
+    let bars = toBars(r);
+    if (ETF.has(symbol) && !intraday) bars = repairBars(bars, Object.values(r.events?.splits ?? {}), B3_BOND_ETFS.has(symbol), interval === '1mo');
     if (hourly) bars = aggregate(bars, period === '5A' || period === 'MAX' ? 'week' : 'day');
     return { bars, intraday, source: BR.has(symbol) ? 'delayed' : 'live' };
   },
 };
+
+/**
+ * Cotação e histórico diário de 1 ano de muitos ativos da B3 (uma consulta por ativo serve para os dois).
+ * Quem falhar ou nunca negociou fica de fora.
+ */
+export async function yearly(symbols: readonly string[]): Promise<Record<string, { quote: Quotes[string]; bars: Bar[] }>> {
+  if (!enabled()) return {};
+  const list = symbols.filter((s) => s in MAP);
+  const res = await pool(list, 8, (s) => chart(s, '1y', '1d', 10 * 60_000));
+  const out: Record<string, { quote: Quotes[string]; bars: Bar[] }> = {};
+  res.forEach((r, i) => {
+    if (r.status !== 'fulfilled') return;
+    const bars = repairBars(toBars(r.value), Object.values(r.value.events?.splits ?? {}), B3_BOND_ETFS.has(list[i]));
+    const quote = lastQuote(list[i], bars, r.value.meta);
+    if (quote) out[list[i]] = { quote, bars };
+  });
+  return out;
+}
+
+/** Cotação a partir das velas diárias: a última é o pregão mais recente, a penúltima dá o fechamento anterior. */
+export function lastQuote(symbol: string, bars: Bar[], meta: ChartResult['meta'] = {}): Quotes[string] | undefined {
+  const last = bars[bars.length - 1];
+  if (!last) return undefined;
+  const price = last.close;
+  const prev = bars[bars.length - 2]?.close ?? last.open;
+  return {
+    symbol, price, prevClose: prev, change: price - prev, changePct: (price / prev - 1) * 100,
+    open: last.open, high: last.high, low: last.low, volume: last.volume, volumeFin: last.volume * price,
+    updatedAt: Math.max(last.time, meta?.regularMarketTime ?? 0) * 1000, source: 'delayed', delayMin: 15, provider: 'Yahoo Finance',
+  };
+}
 
 export const YAHOO_SYMBOLS = Object.keys(MAP);

@@ -5,8 +5,8 @@ import { MarketExplorer } from '../components/MarketExplorer';
 import { DemoNotice, UpdatedAt } from '../components/ui';
 
 export default function ETFs() {
-  usePageMeta('ETFs', 'ETFs negociados na B3 e nos EUA: desempenho em 30 dias e 12 meses, taxa de administração, dividend yield e patrimônio.');
-  const cols = (cur: string) => [C.ticker(), C.sector('Categoria'), C.price(`Preço (${cur})`), C.change(), C.perf(21, '30 dias'), C.perf(252, '12 meses'), C.volume(`Volume (${cur})`), C.fee(), C.dy(), C.mcap('Patrimônio'), C.star()];
+  usePageMeta('ETFs', 'ETFs negociados na B3 e nos EUA: todos os fundos de índice da B3, com preço, variação do dia, 30 dias e 12 meses e volume.');
+  const cols = (cur: string) => [C.ticker(), C.sector('Categoria'), C.price(`Preço (${cur})`), C.change(), C.perf(21, '30 dias'), C.perf(252, '12 meses'), C.volume(`Volume (${cur})`), C.star()];
   return (
     <>
       <div className="page-head">
@@ -17,7 +17,7 @@ export default function ETFs() {
       </div>
       <DemoNotice />
       <MarketExplorer
-        liquidity={[['alta', 'Alta (≥ 100 mi/dia)', 1e8, Infinity], ['media', 'Média (10–100 mi)', 1e7, 1e8], ['baixa', 'Baixa (< 10 mi)', 0, 1e7]]}
+        liquidity={[['alta', 'Alta (≥ 10 mi/dia)', 1e7, Infinity], ['media', 'Média (1–10 mi)', 1e6, 1e7], ['baixa', 'Baixa (< 1 mi)', 0, 1e6]]}
         categories={[
           { id: 'br', label: 'ETFs na B3 (BRL)', assets: BR_ETFS, columns: cols('R$') },
           { id: 'us', label: 'ETFs nos EUA (USD)', assets: US_ETFS, columns: cols('US$') },

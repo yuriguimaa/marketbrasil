@@ -25,6 +25,8 @@ export interface MarketState {
 let state: MarketState = {
   quotes: {}, sparks: {}, lastUpdate: 0, backend: 'checking', providers: [], liveCount: 0, funds: false,
 };
+/** Ativos com gerador de demonstração (os demais só aparecem com dados reais). */
+const DEMO_ASSETS = ALL_ASSETS.filter((a) => !a.realOnly);
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l); };
@@ -43,6 +45,7 @@ function compose(): { quotes: Record<string, Quote>; sparks: Record<string, numb
   for (const a of ALL_ASSETS) {
     const l = lastLive[a.symbol];
     if (l) { quotes[a.symbol] = l.q; sparks[a.symbol] = l.spark; continue; }
+    if (a.realOnly) continue;
     quotes[a.symbol] = demoQuote(a);
     sparks[a.symbol] = demoSpark(a);
   }
@@ -69,7 +72,7 @@ function fundQuote(f: FundInfo): Quote | undefined {
 onFundsRegistered(() => { state = { ...state, ...compose() }; emit(); });
 
 async function refresh() {
-  demoTick(ALL_ASSETS);
+  demoTick(DEMO_ASSETS);
   // 1) publica imediatamente (demo + últimas cotações reais)
   state = { ...state, ...compose(), lastUpdate: Date.now() };
   emit();
@@ -92,7 +95,7 @@ async function refreshBackend() {
   }
 
   if (backend === 'online') {
-    const res = await api.quotes(ALL_ASSETS.filter((a) => a.cls !== 'fund').map((a) => a.symbol));
+    const res = await api.quotes(DEMO_ASSETS.filter((a) => a.cls !== 'fund').map((a) => a.symbol));
     if (res?.quotes) {
       for (const [sym, q] of Object.entries(res.quotes)) {
         const a = ALL_ASSETS.find((x) => x.symbol === sym);
@@ -114,12 +117,28 @@ async function refreshBackend() {
     }
   } else {
     for (const k of Object.keys(lastLive)) delete lastLive[k];
+    etfsAt = 0;
   }
 
   state = { ...state, ...compose(), lastUpdate: Date.now(), backend, providers, liveCount: Object.keys(lastLive).length, funds: backend === 'online' && fundsLive };
   emit();
   markReady();
-  if (backend === 'online' && Object.keys(lastLive).length) void warmPerf();
+  if (backend === 'online' && Object.keys(lastLive).length) { void warmPerf(); void loadEtfs(); }
+}
+
+let etfsAt = 0;
+/** Todos os ETFs da B3, em lote e a cada 10 minutos (a maioria negocia pouco). */
+async function loadEtfs() {
+  if (Date.now() - etfsAt < 10 * 60_000) return;
+  etfsAt = Date.now();
+  const res = await api.etfs();
+  if (!res?.quotes) { etfsAt = Date.now() - 9 * 60_000; return; } // tenta de novo em 1 minuto
+  for (const [s, q] of Object.entries(res.quotes)) {
+    if (res.refs[s]) perfRefs.set(s, res.refs[s]);
+    if (getAsset(s)?.realOnly && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
+  }
+  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length };
+  emit();
 }
 
 /** Resolvido após a primeira consulta ao backend (sucesso ou falha). */
@@ -151,6 +170,7 @@ export const getQuote = (symbol: string): Quote | undefined => state.quotes[symb
  */
 export const perf = (a: Asset, days: number): number | undefined => {
   const q = state.quotes[a.symbol];
+  if (!q && a.realOnly) return undefined;
   // nunca mistura cotação real com histórico fictício
   if (q && q.source !== 'demo') {
     const ref = perfRefs.get(a.symbol)?.[days];
@@ -171,7 +191,7 @@ let warmedAt = 0;
 async function warmPerf() {
   if (Date.now() - warmedAt < 30 * 60_000) return;
   warmedAt = Date.now();
-  const syms = Object.keys(lastLive).filter((s) => historySet.has(s) && getAsset(s)?.cls !== 'rate');
+  const syms = Object.keys(lastLive).filter((s) => historySet.has(s) && getAsset(s)?.cls !== 'rate' && !getAsset(s)?.realOnly);
   if (!syms.length) return;
   const res = await api.perf(syms);
   if (!res?.refs) { warmedAt = 0; return; } // tenta de novo no próximo ciclo
@@ -220,6 +240,7 @@ async function fetchHistory(symbol: string, period: Period): Promise<History> {
     if (r?.bars?.length) h = { symbol, period, intraday: r.intraday, bars: r.bars, source: r.source };
     else failed = true;
   }
+  if (!h && a.realOnly) throw new Error('Histórico indisponível: ETF sem negociação registrada no período');
   if (!h) {
     h = demoHistory(a, period);
     // ancora o histórico fictício na cotação real, se houver

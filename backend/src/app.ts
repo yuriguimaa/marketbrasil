@@ -21,7 +21,8 @@ import { finnhub } from './providers/finnhub.js';
 import { news } from './providers/news.js';
 import { calendar } from './providers/calendar.js';
 import { getLogo } from './providers/logos.js';
-import { yahoo, YAHOO_SYMBOLS } from './providers/yahoo.js';
+import { B3_ETFS } from './b3-etfs.js';
+import { yahoo, yearly, YAHOO_SYMBOLS } from './providers/yahoo.js';
 import { B3_INDEX, B3_SYMBOLS, BCB_SERIES, COINGECKO_IDS, US_SYMBOLS } from './symbols.js';
 import { PERIODS, type Bar, type History, type Period, type Provider, type Quotes } from './types.js';
 import { cached } from './cache.js';
@@ -254,6 +255,20 @@ export async function buildApp(): Promise<FastifyInstance> {
       // dados públicos e iguais para todos: a CDN da Vercel atende a maior parte dos acessos
       reply.header('Cache-Control', 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600');
       return { refs };
+    });
+
+    // Todos os ETFs da B3 numa resposta só (cotação + referências das variações). São centenas de consultas ao
+    // provedor: a CDN guarda a resposta, então isso acontece no máximo uma vez a cada 10 minutos.
+    api.get('/etfs', { config: limited }, async (_req, reply) => {
+      const data = await yearly(B3_ETFS);
+      const quotes: Quotes = {};
+      const refs: Record<string, Record<number, number>> = {};
+      for (const [s, { quote, bars }] of Object.entries(data)) { quotes[s] = quote; refs[s] = perfRefs(cleanBars(bars)); }
+      const n = Object.keys(quotes).length;
+      if (!n) return reply.code(502).send({ error: 'cotações dos ETFs indisponíveis no momento' });
+      // resposta pela metade (provedor limitando) não fica guardada por muito tempo
+      reply.header('Cache-Control', n >= B3_ETFS.length * 0.9 ? 'public, max-age=120, s-maxage=600, stale-while-revalidate=3600' : 'public, max-age=30, s-maxage=60');
+      return { quotes, refs };
     });
 
     api.get<{ Querystring: { symbol: string } }>('/fundamentals', {

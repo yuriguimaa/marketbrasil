@@ -54,6 +54,7 @@ export const api = {
     get<{ bars: Bar[]; intraday: boolean; source: Quote['source'] }>(`/history?symbol=${encodeURIComponent(symbol)}&period=${period}`, 10000),
   perf: (symbols: string[]) =>
     get<{ refs: Record<string, Record<number, number>> }>('/perf?symbols=' + encodeURIComponent(symbols.join(',')), 30000),
+  etfs: () => get<{ quotes: Record<string, Quote>; refs: Record<string, Record<number, number>> }>('/etfs', 30000),
   fundamentals: (symbol: string) => get<Fundamentals>(`/fundamentals?symbol=${encodeURIComponent(symbol)}`),
   calendar: () => get<EconCalendar>('/calendar', 30000),
   funds: (params: URLSearchParams) => get<FundList>('/funds?' + params.toString(), 15000),

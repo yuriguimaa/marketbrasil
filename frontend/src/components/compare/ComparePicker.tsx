@@ -6,17 +6,20 @@ import type { Asset } from '../../types';
 import { XpTag } from '../funds/FundTable';
 import { Seg } from '../ui';
 
-const SCOPES = ['Tudo', 'Fundos', 'Fundos XP', 'Bolsa e cripto'] as const;
+const SCOPES = ['Tudo', 'Fundos', 'Fundos XP', 'ETFs', 'Bolsa e cripto'] as const;
 type Scope = typeof SCOPES[number];
 
 /** Ações, ETFs, criptos e índices que batem com o texto; os fundos vêm à parte, do backend. */
 export function matchAssets(q: string): Asset[] {
-  const t = q.trim().toLowerCase();
+  const t = plain(q.trim());
   const list = ALL_ASSETS.filter((a) => a.cls !== 'fund');
   if (!t) return list;
+  const words = t.split(/\s+/);
   const rank = (a: Asset) => (a.symbol.toLowerCase().startsWith(t) ? 0 : 1);
-  return list.filter((a) => a.symbol.toLowerCase().includes(t) || a.name.toLowerCase().includes(t)).sort((a, b) => rank(a) - rank(b));
+  return list.filter((a) => { const text = plain(`${a.symbol} ${a.name} ${CLASS_LABEL[a.cls]} ${a.sector ?? ''}`); return words.every((w) => text.includes(w)); })
+    .sort((a, b) => rank(a) - rank(b));
 }
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 interface FundsState { rows: Asset[]; total: number; offset: number; status: 'loading' | 'ready' | 'error' }
 const EMPTY: FundsState = { rows: [], total: 0, offset: 0, status: 'loading' };
@@ -35,7 +38,7 @@ export function ComparePicker({ onPick, exclude, placeholder }: { onPick: (symbo
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const request = useRef(0); // descarta respostas de buscas antigas
-  const withFunds = scope !== 'Bolsa e cripto';
+  const withFunds = scope !== 'Bolsa e cripto' && scope !== 'ETFs';
 
   const load = (offset: number) => {
     const id = ++request.current;
@@ -59,10 +62,11 @@ export function ComparePicker({ onPick, exclude, placeholder }: { onPick: (symbo
 
   const taken = exclude.join(',');
   const local = useMemo(() => {
-    if (scope !== 'Tudo' && scope !== 'Bolsa e cripto') return [];
+    if (scope === 'Fundos' || scope === 'Fundos XP') return [];
     if (scope === 'Tudo' && !q.trim()) return []; // sem busca, a lista abre pelos fundos
     const found = matchAssets(q).filter((a) => !exclude.includes(a.symbol));
-    return scope === 'Tudo' ? found.slice(0, 6) : found;
+    if (scope === 'ETFs') return found.filter((a) => a.cls === 'etf');
+    return scope === 'Tudo' ? found.slice(0, 12) : found;
   }, [q, scope, taken]); // eslint-disable-line react-hooks/exhaustive-deps
   const fundRows = withFunds ? funds.rows.filter((a) => !exclude.includes(a.symbol)) : [];
   const res = [...local, ...fundRows];
