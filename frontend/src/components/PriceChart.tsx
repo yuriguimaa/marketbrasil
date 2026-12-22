@@ -5,7 +5,7 @@ import {
 } from 'lightweight-charts';
 import type { Asset, Bar, History, Period } from '../types';
 import { bollinger, ema, macd, rsi, sma, supportResistance, vwap } from '../lib/indicators';
-import { compact, price } from '../lib/format';
+import { compact, pct, price } from '../lib/format';
 import { tzOffsetMin } from '../lib/marketHours';
 import { loadHistory, useMarket } from '../services/marketData';
 import { Seg, SourceTag } from './ui';
@@ -271,12 +271,21 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
 
   const toggle = (i: Ind) => setInds((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; });
   const lb = legend ?? bars[bars.length - 1];
+  // mesma regra de cor das velas: fechou acima da abertura (ou igual) é alta
+  const ups = useMemo(() => bars.filter((b) => b.close >= b.open).length, [bars]);
+  const candles = type === 'candle' && asset.unit !== 'PCT' && bars.length > 0;
 
   return (
     <div>
       <div className="chart-toolbar">
         <Seg value={period} options={PERIODS} onChange={setPeriod} />
         <Seg value={type} options={[['candle', 'Velas'], ['line', 'Linha'], ['area', 'Área']]} onChange={setType} />
+        {candles && (
+          <div className="candle-key num">
+            <span title="Fechou acima da abertura"><i className="up" aria-hidden="true" />Alta <b>{ups}</b></span>
+            <span title="Fechou abaixo da abertura"><i className="down" aria-hidden="true" />Queda <b>{bars.length - ups}</b></span>
+          </div>
+        )}
         <div style={{ flex: 1 }} />
         {hist && <span className="dim" style={{ fontSize: 11 }}>Histórico <SourceTag source={hist.source} /></span>}
       </div>
@@ -298,6 +307,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
             <span>M <b>{price(lb.high, asset)}</b></span>
             <span>m <b>{price(lb.low, asset)}</b></span>
             <span>F <b className={lb.close >= lb.open ? 'up' : 'down'}>{price(lb.close, asset)}</b></span>
+            {candles && lb.open > 0 && <span className={lb.close >= lb.open ? 'up' : 'down'}>{lb.close >= lb.open ? '▲ Vela de alta' : '▼ Vela de queda'} {pct((lb.close / lb.open - 1) * 100)}</span>}
             {lb.volume > 0 && <span>Vol <b>{compact(lb.volume)}</b></span>}
           </div>
         )}
