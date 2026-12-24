@@ -202,6 +202,7 @@ export const B3_STOCK_NAMES: Readonly<Record<string, string>> = {
   JALL3: 'Jalles Machado ON',
   JFEN3: 'João Fortes ON',
   JHSF3: 'JHSF ON',
+  JOPA4: 'Josapar-Joaquim Oliveira S.A. - Particip PN',
   JSLG3: 'JSL ON',
   KEPL3: 'Kepler Weber ON',
   KLBN11: 'Klabin Unit',

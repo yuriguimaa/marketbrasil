@@ -202,6 +202,7 @@ export const B3_STOCK_LIST: readonly [string, string, string][] = [
   ['JALL3', 'Jalles Machado ON', 'Agronegócio'],
   ['JFEN3', 'João Fortes ON', 'Construção e Imóveis'],
   ['JHSF3', 'JHSF ON', 'Construção e Imóveis'],
+  ['JOPA4', 'Josapar-Joaquim Oliveira S.A. - Particip PN', 'Alimentos'],
   ['JSLG3', 'JSL ON', 'Transporte e Logística'],
   ['KEPL3', 'Kepler Weber ON', 'Siderurgia e Metalurgia'],
   ['KLBN11', 'Klabin Unit', 'Papel e Celulose'],
