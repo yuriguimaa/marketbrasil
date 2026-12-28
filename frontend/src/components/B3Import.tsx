@@ -9,10 +9,11 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const MAX_BYTES = 10 * 1024 * 1024;
 
 async function readSheets(file: File): Promise<Sheet[]> {
-  const { default: readXlsxFile, readSheetNames } = await import('read-excel-file');
-  const names = await readSheetNames(file);
+  const [{ default: readXlsxFile, readSheetNames }, { dropSheetDimensions }] = await Promise.all([import('read-excel-file'), import('../lib/xlsx')]);
+  const data = new Blob([dropSheetDimensions(new Uint8Array(await file.arrayBuffer()))]);
+  const names = await readSheetNames(data);
   const out: Sheet[] = [];
-  for (const name of names) out.push({ name, rows: (await readXlsxFile(file, { sheet: name })) as Sheet['rows'] });
+  for (const name of names) out.push({ name, rows: (await readXlsxFile(data, { sheet: name })) as Sheet['rows'] });
   return out;
 }
 
