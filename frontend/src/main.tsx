@@ -32,6 +32,7 @@ function lazy<T extends React.ComponentType<any>>(load: () => Promise<{ default:
 const BrazilMarket = lazy(() => import('./pages/BrazilMarket'));
 const USMarket = lazy(() => import('./pages/USMarket'));
 const Crypto = lazy(() => import('./pages/Crypto'));
+const FIIs = lazy(() => import('./pages/FIIs'));
 const ETFs = lazy(() => import('./pages/ETFs'));
 const Funds = lazy(() => import('./pages/Funds'));
 const Rankings = lazy(() => import('./pages/Rankings'));
@@ -75,6 +76,7 @@ function App() {
         <Route path="/brasil" element={page(<BrazilMarket />)} />
         <Route path="/eua" element={page(<USMarket />)} />
         <Route path="/cripto" element={page(<Crypto />)} />
+        <Route path="/fiis" element={page(<FIIs />)} />
         <Route path="/etfs" element={page(<ETFs />)} />
         <Route path="/fundos" element={page(<Funds />)} />
         <Route path="/rankings" element={page(<Rankings />)} />
