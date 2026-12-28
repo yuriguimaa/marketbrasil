@@ -55,6 +55,7 @@ export const api = {
   perf: (symbols: string[]) =>
     get<{ refs: Record<string, Record<number, number>> }>('/perf?symbols=' + encodeURIComponent(symbols.join(',')), 30000),
   stocks: () => get<{ quotes: Record<string, Quote>; refs: Record<string, Record<number, number>>; dy: Record<string, number>; at?: number }>('/stocks', 30000),
+  fiis: () => get<{ quotes: Record<string, Quote>; refs: Record<string, Record<number, number>>; dy: Record<string, number>; at?: number }>('/fiis', 30000),
   etfs: () => get<{ quotes: Record<string, Quote>; refs: Record<string, Record<number, number>>; info?: Record<string, EtfInfo>; at?: number }>('/etfs', 30000),
   fundamentals: (symbol: string) => get<Fundamentals>(`/fundamentals?symbol=${encodeURIComponent(symbol)}`),
   calendar: () => get<EconCalendar>('/calendar', 30000),

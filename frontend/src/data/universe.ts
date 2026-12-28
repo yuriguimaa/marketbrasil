@@ -1,5 +1,6 @@
 import type { Asset } from '../types';
 import { B3_ETF_LIST } from './b3Etfs';
+import { B3_FII_LIST } from './b3Fiis';
 import { B3_STOCK_LIST } from './b3Stocks';
 import { currentSymbol } from './renamed';
 import { BR_FUNDS, fundAssetOf } from './funds';
@@ -53,7 +54,8 @@ export const BR_STOCKS: Asset[] = [
   })),
 ];
 
-export const BR_FIIS = mk('BR', 'fii', 'BRL', 'B3', [
+/** FIIs mais conhecidos, atualizados a cada ciclo. */
+export const BR_MAIN_FIIS = mk('BR', 'fii', 'BRL', 'B3', [
   ['HGLG11', 'CSHG Logística', 'Logística', 158.4, 0.12, 5.6, 9e4],
   ['KNRI11', 'Kinea Renda Imobiliária', 'Híbrido', 141.2, 0.11, 4.0, 6e4],
   ['MXRF11', 'Maxi Renda', 'Papel', 9.6, 0.1, 3.8, 3.2e6],
@@ -63,6 +65,14 @@ export const BR_FIIS = mk('BR', 'fii', 'BRL', 'B3', [
   ['KNCR11', 'Kinea Rendimentos', 'Papel', 103.5, 0.06, 7.5, 1.8e5],
   ['HGBS11', 'Hedge Brasil Shopping', 'Shoppings', 21.1, 0.14, 2.4, 2.5e5],
 ]);
+
+/** Todos os FIIs da lista: os principais e os demais, estes só com dados reais. */
+export const BR_FIIS: Asset[] = [
+  ...BR_MAIN_FIIS,
+  ...B3_FII_LIST.filter(([s]) => !BR_MAIN_FIIS.some((a) => a.symbol === s)).map(([symbol, name, sector]): Asset => ({
+    symbol, name, sector, market: 'BR', cls: 'fii', unit: 'BRL', exchange: 'B3', base: 0, vol: 0, realOnly: true,
+  })),
+];
 
 /** ETFs mais negociados, atualizados junto com as ações. */
 export const BR_MAIN_ETFS = mk('BR', 'etf', 'BRL', 'B3', [

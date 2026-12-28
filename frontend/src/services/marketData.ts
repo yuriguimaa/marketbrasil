@@ -112,7 +112,7 @@ async function refreshBackend() {
   // na abertura, tudo sai junto: esperar um para pedir o outro somava as demoras
   const askQuotes = () => api.quotes(DEMO_ASSETS.filter((a) => a.cls !== 'fund').map((a) => a.symbol));
   const early = backend === 'checking' ? askQuotes() : null;
-  if (early) { void loadEtfs(); void loadStocks(); }
+  if (early) { void loadEtfs(); void loadStocks(); void loadFiis(); }
   if (backend !== 'online' || Date.now() - statusChecked > 60_000) {
     const st = await api.status();
     statusChecked = Date.now();
@@ -146,13 +146,13 @@ async function refreshBackend() {
     }
   } else {
     for (const k of Object.keys(lastLive)) delete lastLive[k];
-    etfsAt = 0; stocksAt = 0;
+    etfsAt = 0; stocksAt = 0; fiisAt = 0;
   }
 
   state = { ...state, ...compose(), lastUpdate: Date.now(), backend, providers, liveCount: Object.keys(lastLive).length, funds: backend === 'online' && fundsLive };
   emit();
   markReady();
-  if (backend === 'online' && Object.keys(lastLive).length) { void warmPerf(); void loadEtfs(); void loadStocks(); }
+  if (backend === 'online' && Object.keys(lastLive).length) { void warmPerf(); void loadEtfs(); void loadStocks(); void loadFiis(); }
 }
 
 /** Resposta guardada na CDN há mais de 15 minutos: aparece na hora, e a atualizada é pedida 20 segundos depois. */
@@ -197,6 +197,28 @@ async function loadStocks() {
   emit();
   stocksReady();
 }
+
+let fiisAt = 0;
+/** Rendimentos de 12 meses dos FIIs (% do preço). */
+let fiiDy: Record<string, number> = {};
+/** Todos os FIIs, no mesmo ritmo. Os principais seguem com a cotação de cada ciclo. */
+async function loadFiis() {
+  if (Date.now() - fiisAt < 10 * 60_000) return;
+  fiisAt = Date.now();
+  const res = await api.fiis();
+  if (!res?.quotes) { fiisAt = Date.now() - 9 * 60_000; return; }
+  fiisAt = nextLoad(res.at);
+  fiiDy = res.dy ?? {};
+  for (const [s, q] of Object.entries(res.quotes)) {
+    if (res.refs[s]) perfRefs.set(s, res.refs[s]);
+    if ((getAsset(s)?.realOnly || !lastLive[s]) && isFinite(q.price)) lastLive[s] = { q, spark: [q.prevClose, q.price] };
+  }
+  state = { ...state, ...compose(), liveCount: Object.keys(lastLive).length, refsVersion: state.refsVersion + 1 };
+  emit();
+  fiisReady();
+}
+let fiisReady: () => void = () => {};
+const fiisLoaded = new Promise<void>((r) => { fiisReady = r; });
 let stocksReady: () => void = () => {};
 const stocksLoaded = new Promise<void>((r) => { stocksReady = r; });
 let etfsReady: () => void = () => {};
@@ -343,6 +365,11 @@ export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
     await Promise.race([stocksLoaded, new Promise((r) => setTimeout(r, 20_000))]);
     return { ...stockFundamentals(a), ...(f?.pl != null ? { pl: f.pl } : {}) };
   }
+  if (isB3Fii(a)) {
+    const f = state.backend === 'online' && fundamentalsSet.has(a.symbol) ? await api.fundamentals(a.symbol) : null;
+    await Promise.race([fiisLoaded, new Promise((r) => setTimeout(r, 20_000))]);
+    return { ...fiiFundamentals(a), ...(f?.pvp != null ? { pvp: f.pvp } : {}) };
+  }
   if (state.backend === 'online' && fundamentalsSet.has(a.symbol)) {
     const f = await api.fundamentals(a.symbol);
     if (f && f.source) return f;
@@ -351,13 +378,16 @@ export async function loadFundamentals(a: Asset): Promise<Fundamentals> {
 }
 
 /** Fundamentos de demonstração síncronos (para tabelas e rankings). */
-export const fundamentalsSync = (a: Asset) => (isB3Etf(a) ? etfFundamentals(a) : isB3Stock(a) ? stockFundamentals(a) : demoFundamentals(a));
+export const fundamentalsSync = (a: Asset) => (isB3Etf(a) ? etfFundamentals(a) : isB3Stock(a) ? stockFundamentals(a) : isB3Fii(a) ? fiiFundamentals(a) : demoFundamentals(a));
 
 /** Ações da B3: só o que tem fonte (rendimentos pagos). P/L, ROE e outros sem fonte ficam em branco, nunca sorteados. */
 const isB3Stock = (a: Asset) => a.cls === 'stock' && a.market === 'BR';
 const stockFundamentals = (a: Asset): Fundamentals => ({ dy: stockDy[a.symbol], source: 'delayed' });
+/** FIIs: só os rendimentos pagos. P/VP não tem fonte conectada e fica em branco. */
+const isB3Fii = (a: Asset) => a.cls === 'fii' && a.market === 'BR';
+const fiiFundamentals = (a: Asset): Fundamentals => ({ dy: fiiDy[a.symbol], source: 'delayed' });
 const isB3Etf = (a: Asset) => a.cls === 'etf' && a.market === 'BR';
 const etfFundamentals = (a: Asset): Fundamentals => ({ dy: etfInfos[a.symbol]?.dy, source: 'delayed' });
 
-/** Ação pouco negociada distorce altas e baixas: um único negócio pequeno pode mover o preço 20%. */
-export const isLiquid = (a: Asset, q: Quote) => !(a.realOnly && a.cls === 'stock') || q.volumeFin >= 1e6;
+/** Ação ou FII pouco negociado distorce altas e baixas: um único negócio pequeno pode mover o preço 20%. */
+export const isLiquid = (a: Asset, q: Quote) => !a.realOnly || (a.cls === 'stock' ? q.volumeFin >= 1e6 : a.cls === 'fii' ? q.volumeFin >= 5e5 : true);
