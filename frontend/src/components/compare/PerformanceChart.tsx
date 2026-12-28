@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createChart, LineStyle, type IChartApi, type ISeriesApi, type Time } from 'lightweight-charts';
+import { createChart, LineStyle, MismatchDirection, type IChartApi, type ISeriesApi, type Logical, type Time } from 'lightweight-charts';
 import { chartTheme } from '../PriceChart';
 import { pct } from '../../lib/format';
+import { attachMeasure, returnBetween, type Span } from '../../lib/measure';
 import type { Point } from '../../lib/compareMetrics';
 import { itemLabel, type ComputedItem } from './model';
 
@@ -16,6 +17,8 @@ const dateLabel = (t: number) => new Date(t * 1000).toLocaleDateString('pt-BR', 
 
 interface Tip { x: number; y: number; t: number }
 interface Range { from: number; to: number }
+/** Período marcado: posição na tela, datas e rendimento de cada linha no trecho. */
+interface Measure { x1: number; x2: number; w: number; h: number; from: number; to: number; ret: Record<string, number | undefined> }
 
 /**
  * Recalcula a rentabilidade a partir de `from`: com zoom, cada linha mostra quanto rendeu desde o
@@ -48,6 +51,9 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
   const tipRef = useRef<HTMLDivElement>(null);
   /** Trecho visível quando há zoom; null = período inteiro. */
   const [range, setRange] = useState<Range | null>(null);
+  const spanRef = useRef<Span | null>(null);
+  const placeMeasure = useRef<() => void>(() => {});
+  const [measure, setMeasure] = useState<Measure | null>(null);
   const zoomed = useRef(false);
   zoomed.current = range != null;
 
@@ -58,12 +64,14 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
     const el = box.current;
     if (!el) return;
     setRange(null);
+    spanRef.current = null;
+    setMeasure(null);
     const chart = createChart(el, {
       ...chartTheme(height), width: el.clientWidth,
       localization: { locale: 'pt-BR', priceFormatter: (p: number) => (p > 0 ? '+' : '') + p.toFixed(1).replace('.', ',') + '%' },
       timeScale: { borderColor: '#222a37', rightOffset: 2, fixLeftEdge: true, fixRightEdge: true },
       crosshair: { ...chartTheme(height).crosshair, horzLine: { visible: false, labelVisible: false } },
-      // arrastar move; roda do mouse e pinça (toque e touchpad) dão zoom (a roda é tratada em onWheel)
+      // arrastar mede um período e Shift + arrastar move (veja attachMeasure); roda do mouse e pinça (toque e touchpad) dão zoom (a roda é tratada em onWheel)
       handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
       handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: false, axisDoubleClickReset: false },
     });
@@ -84,6 +92,27 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
       if (!p.point || p.time == null || p.point.x < 0) { setTip(null); return; }
       setTip({ x: p.point.x, y: p.point.y, t: Number(p.time) });
     });
+
+    // datas de todas as linhas juntas: a posição no eixo é o índice nesta lista
+    const times = [...new Set(items.flatMap((it) => it.cumulative.map((p) => p.t)))].sort((a, b) => a - b);
+    const place = () => {
+      const sp = spanRef.current;
+      const ts = chart.timeScale();
+      const x1 = sp && ts.logicalToCoordinate(sp.from as Logical), x2 = sp && ts.logicalToCoordinate(sp.to as Logical);
+      if (!sp || x1 == null || x2 == null) { setMeasure(null); return; }
+      const ret: Measure['ret'] = {};
+      map.forEach((s, sym) => {
+        const at = (i: number) => (s.dataByIndex(i, MismatchDirection.NearestLeft) as { value?: number } | null)?.value;
+        const a = at(sp.from), b = at(sp.to);
+        ret[sym] = a == null || b == null ? undefined : returnBetween(a, b);
+      });
+      setMeasure({ x1, x2, w: ts.width(), h: height - ts.height(), from: times[sp.from], to: times[sp.to], ret });
+    };
+    placeMeasure.current = place;
+    const detachMeasure = attachMeasure(el, chart, () => times.length - 1, (sp) => { spanRef.current = sp; place(); });
+    const follow = () => { if (spanRef.current) place(); };
+    chart.timeScale().subscribeVisibleLogicalRangeChange(follow);
+    chart.timeScale().subscribeSizeChange(follow);
 
     // o trecho visível vira estado depois que o movimento assenta (recalcular a cada quadro pesaria)
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -130,7 +159,7 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
     });
     ro.observe(el);
     return () => {
-      clearTimeout(timer); ro.disconnect();
+      clearTimeout(timer); ro.disconnect(); detachMeasure(); placeMeasure.current = () => {};
       el.removeEventListener('wheel', onWheel); el.removeEventListener('dblclick', onDbl);
       chart.remove(); chartRef.current = null; series.current = new Map();
     };
@@ -146,6 +175,7 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
     const logical = ts.getVisibleLogicalRange();
     shown.forEach((it) => series.current.get(it.symbol)?.setData(it.cumulative.map((p) => ({ time: p.t as Time, value: p.v }))));
     if (logical) ts.setVisibleLogicalRange(logical);
+    if (spanRef.current) placeMeasure.current();
   }, [shown]);
 
   useEffect(() => {
@@ -157,16 +187,19 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
     series.current.forEach((s, sym) => s.applyOptions({ visible: !hidden.has(sym) }));
   }, [hidden, items]);
 
-  useEffect(() => { if (tipRef.current) setTipW(tipRef.current.offsetWidth); }, [tip]);
+  useEffect(() => { if (tipRef.current) setTipW(tipRef.current.offsetWidth); }, [tip, measure]);
 
-  const rows = tip
+  // com um período marcado, o quadro mostra o rendimento de cada linha dentro dele
+  const rows = tip || measure
     ? shown.filter((it) => !hidden.has(it.symbol))
-      .map((it) => ({ it, v: valueAt(it.cumulative, tip.t) }))
+      .map((it) => ({ it, v: measure ? measure.ret[it.symbol] : valueAt(it.cumulative, tip!.t) }))
       .filter((r) => r.v != null)
       .sort((a, b) => b.v! - a.v!)
     : [];
   const w = wrap.current?.clientWidth ?? 0;
-  const left = tip ? (tip.x + 16 + tipW > w - 60 ? tip.x - tipW - 16 : tip.x + 16) : 0;
+  const left = measure
+    ? Math.min(Math.max(4, (Math.max(0, measure.x1) + Math.min(measure.w, measure.x2)) / 2 - tipW / 2), measure.w - tipW)
+    : tip ? (tip.x + 16 + tipW > w - 60 ? tip.x - tipW - 16 : tip.x + 16) : 0;
 
   return (
     <div ref={wrap} className="cmp-chart" onMouseLeave={() => setTip(null)}>
@@ -174,7 +207,7 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
         <span className="cmp-zoom-info">
           {range
             ? <>Rentabilidade desde <b>{dateLabel(range.from)}</b> até {dateLabel(range.to)}</>
-            : <span className="dim">Roda do mouse ou pinça para zoom · arraste para mover · duplo clique volta</span>}
+            : <span className="dim">Arraste para medir um período · Shift + arrastar move · roda do mouse dá zoom · duplo clique volta</span>}
         </span>
         <div className="cmp-zoom-btns" role="group" aria-label="Zoom do gráfico">
           <button type="button" className="icon-btn" aria-label="Aproximar" title="Aproximar" onClick={() => chartRef.current && zoomAt(chartRef.current, ZOOM_STEP)}>+</button>
@@ -182,10 +215,17 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
           <button type="button" className="btn sm" disabled={!range} onClick={() => chartRef.current?.timeScale().fitContent()}>Ver tudo</button>
         </div>
       </div>
-      <div ref={box} style={{ height, touchAction: 'pan-y' }} role="img" aria-label={'Rentabilidade acumulada: ' + items.map((it) => `${itemLabel(it, 80)} ${pct(it.metrics.total)}`).join(', ')} />
-      {tip && rows.length > 0 && (
+      <div style={{ position: 'relative' }}>
+        <div ref={box} className="measurable" style={{ height, touchAction: 'pan-y' }} role="img" aria-label={'Rentabilidade acumulada: ' + items.map((it) => `${itemLabel(it, 80)} ${pct(it.metrics.total)}`).join(', ')} />
+        {measure && (
+          <div className="measure flat" style={{ width: measure.w, height: measure.h }}>
+            <div className="measure-band" style={{ left: measure.x1, width: measure.x2 - measure.x1 }} />
+          </div>
+        )}
+      </div>
+      {(tip || measure) && rows.length > 0 && (
         <div ref={tipRef} className="cmp-tip" style={{ left: Math.max(4, left), top: 8 }}>
-          <div className="cmp-tip-date">{dateLabel(tip.t)}</div>
+          <div className="cmp-tip-date">{measure ? `${dateLabel(measure.from)} – ${dateLabel(measure.to)}` : dateLabel(tip!.t)}</div>
           {rows.map(({ it, v }) => (
             <div key={it.symbol} className="cmp-tip-row">
               <i className={it.benchmark ? 'cmp-dash' : 'cmp-dot'} style={it.benchmark ? { color: it.color } : { background: it.color }} />

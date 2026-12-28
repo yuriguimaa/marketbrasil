@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   createChart, CrosshairMode, LineStyle,
-  type IChartApi, type ISeriesApi, type Time, type DeepPartial, type ChartOptions,
+  type IChartApi, type ISeriesApi, type Time, type DeepPartial, type ChartOptions, type Logical,
 } from 'lightweight-charts';
 import type { Asset, Bar, History, Period } from '../types';
 import { bollinger, ema, macd, rsi, sma, supportResistance, vwap } from '../lib/indicators';
-import { compact, pct, price } from '../lib/format';
+import { autoDecimals, compact, dirClass, num, pct, price } from '../lib/format';
+import { attachMeasure, spanLabel, type Span } from '../lib/measure';
 import { tzOffsetMin } from '../lib/marketHours';
 import { loadHistory, useMarket } from '../services/marketData';
 import { Seg, SourceTag } from './ui';
@@ -51,6 +52,33 @@ const shiftFor = (a: Asset, intraday: boolean) => {
   return tzOffsetMin(tz) * 60;
 };
 
+/** Período marcado: posição na tela e valores das duas pontas (fechamento a fechamento). */
+interface Measure { x1: number; x2: number; y1: number; y2: number; w: number; h: number; t1: number; t2: number; v1: number; v2: number }
+
+function MeasureOverlay({ m, asset, intraday }: { m: Measure; asset: Asset; intraday: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [lw, setLw] = useState(220);
+  useEffect(() => { if (ref.current) setLw(ref.current.offsetWidth); }, [m]);
+  const diff = m.v2 - m.v1;
+  const dir = dirClass(diff);
+  // o rótulo acompanha a parte visível do período, sem sair do gráfico
+  const mid = (Math.max(0, m.x1) + Math.min(m.w, m.x2)) / 2;
+  const left = Math.max(4, Math.min(m.w - lw - 4, mid - lw / 2));
+  const rate = asset.unit === 'PCT';
+  return (
+    <div className={'measure ' + dir} style={{ width: m.w, height: m.h }}>
+      <div className="measure-band" style={{ left: m.x1, width: m.x2 - m.x1 }} />
+      <i style={{ left: m.x1, top: m.y1 }} /><i style={{ left: m.x2, top: m.y2 }} />
+      {m.x2 > 0 && m.x1 < m.w && (
+        <div ref={ref} className="measure-label num" role="status" style={{ left }}>
+          <b>{diff > 0 ? '+' : ''}{num(diff, autoDecimals(m.v1, asset))}{rate ? ' p.p.' : <> ({pct((m.v2 / m.v1 - 1) * 100)})</>} {diff > 0 ? '↑' : diff < 0 ? '↓' : ''}</b>
+          <span>{spanLabel(m.t1, m.t2, intraday)}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface Props {
   asset: Asset;
   height?: number;
@@ -82,6 +110,9 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
   const animRef = useRef(0);
   const revealedBars = useRef<unknown>(null);
   const [pulse, setPulse] = useState<{ n: number; x: number; y: number; dir: 'up' | 'down'; price: number } | null>(null);
+  const spanRef = useRef<Span | null>(null);
+  const placeMeasure = useRef<() => void>(() => {});
+  const [measure, setMeasure] = useState<Measure | null>(null);
   const mainSeries = useRef<ISeriesApi<'Candlestick'> | ISeriesApi<'Line'> | ISeriesApi<'Area'> | null>(null);
 
   useEffect(() => { setPeriod(defaultPeriod); }, [asset.symbol]); // eslint-disable-line
@@ -128,6 +159,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
       el.animate([{ clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }],
         { duration: 700, easing: 'cubic-bezier(.16,.84,.3,1)' });
     }
+    if (revealedBars.current !== bars) { spanRef.current = null; setMeasure(null); }
     revealedBars.current = bars;
     const up = bars[bars.length - 1].close >= bars[0].open;
     const data = bars.map((b) => ({ ...b, time: b.time as Time }));
@@ -182,6 +214,28 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
       setLegend(b ?? null);
     });
 
+    // Período marcado: guarda as posições no tempo e redesenha quando o gráfico se move ou o preço muda
+    const pointAt = (i: number) => {
+      const d = main.dataByIndex(i) as { time: Time; value?: number; close?: number } | null;
+      const v = d?.close ?? d?.value;
+      const x = chart.timeScale().logicalToCoordinate(i as Logical);
+      const y = v == null ? null : main.priceToCoordinate(v);
+      return d && v != null && x != null && y != null ? { x, y, v, t: Number(d.time) } : null;
+    };
+    const place = () => {
+      const sp = spanRef.current;
+      const a = sp && pointAt(sp.from), b = sp && pointAt(sp.to);
+      setMeasure(a && b ? { x1: a.x, x2: b.x, y1: a.y, y2: b.y, t1: a.t, t2: b.t, v1: a.v, v2: b.v, w: chart.timeScale().width(), h: height - chart.timeScale().height() } : null);
+    };
+    placeMeasure.current = place;
+    let placeRaf = 0;
+    // a escala de preços só se ajusta no desenho seguinte
+    const placeSoon = () => { if (!spanRef.current) return; cancelAnimationFrame(placeRaf); placeRaf = requestAnimationFrame(() => { placeRaf = requestAnimationFrame(place); }); };
+    const detachMeasure = attachMeasure(el, chart, () => main.data().length - 1, (sp) => { spanRef.current = sp; place(); });
+    chart.timeScale().subscribeVisibleLogicalRangeChange(placeSoon);
+    chart.timeScale().subscribeSizeChange(placeSoon);
+    placeSoon();
+
     // Sub-gráficos sincronizados
     const subs: IChartApi[] = [];
     const mkSub = (node: HTMLDivElement | null) => {
@@ -234,7 +288,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
       subs.forEach((c, i) => { const n = [rsiRef.current, macdRef.current].filter(Boolean)[i]; if (n) c.applyOptions({ width: n.clientWidth }); });
     });
     ro.observe(el);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); chart.remove(); subs.forEach((c) => c.remove()); chartRef.current = null; mainSeries.current = null; };
+    return () => { cancelAnimationFrame(raf); cancelAnimationFrame(placeRaf); detachMeasure(); placeMeasure.current = () => {}; ro.disconnect(); chart.remove(); subs.forEach((c) => c.remove()); chartRef.current = null; mainSeries.current = null; };
   }, [bars, type, inds, height, showRsi, showMacd]); // eslint-disable-line
 
   // Atualização em tempo real da última barra, animada: a vela/linha "anda" até o novo preço
@@ -268,6 +322,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
       try {
         if (type === 'candle') (s as ISeriesApi<'Candlestick'>).update({ time, open, high: liveHi.current, low: liveLo.current, close: v });
         else (s as ISeriesApi<'Line'>).update({ time, value: v });
+        if (spanRef.current) placeMeasure.current();
       } catch { /* série recriada */ }
     };
     cancelAnimationFrame(animRef.current);
@@ -304,6 +359,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
           </div>
         )}
         <div style={{ flex: 1 }} />
+        <span className="measure-hint dim"><span className="by-mouse" title="Shift + arrastar move o gráfico">Arraste no gráfico para medir um período</span><span className="by-touch">Segure e arraste para medir um período</span></span>
         {hist && <span className="dim" style={{ fontSize: 11 }}>Histórico <SourceTag source={hist.source} /></span>}
       </div>
       {full && (
@@ -328,8 +384,9 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
             {lb.volume > 0 && <span>Vol <b>{compact(lb.volume)}</b></span>}
           </div>
         )}
-        <div ref={boxRef} role="img" aria-label={`Gráfico de preços de ${asset.symbol}, período ${period}`} aria-busy={loading}
+        <div ref={boxRef} className="measurable" role="img" aria-label={`Gráfico de preços de ${asset.symbol}, período ${period}`} aria-busy={loading}
           style={{ height, opacity: loading ? 0.5 : 1, transition: 'opacity .15s' }} />
+        {measure && <MeasureOverlay m={measure} asset={asset} intraday={!!hist?.intraday} />}
         {pulse && (
           <div key={pulse.n} className={'tick-pulse ' + pulse.dir} style={{ left: pulse.x, top: pulse.y }} aria-hidden="true">
             <i /><i />

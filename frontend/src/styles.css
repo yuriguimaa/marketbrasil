@@ -750,8 +750,6 @@ main:focus { outline: none; }
 .cmp-zoom-btns { display: flex; align-items: center; gap: 4px; flex: none; }
 .cmp-zoom-btns .icon-btn { width: 26px; height: 26px; font-size: 15px; font-weight: 600; line-height: 1; }
 .cmp-zoom-btns :disabled { opacity: .4; cursor: default; }
-.cmp-chart > div[role="img"] { cursor: grab; }
-.cmp-chart > div[role="img"]:active { cursor: grabbing; }
 @media (max-width: 720px) { .cmp-zoom-info .dim { display: none; } }
 .cmp-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 170px; padding: 8px 10px; margin-top: 36px; border-radius: 8px; background: var(--panel-2); border: 1px solid #2c3647; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .85); font-size: 12px; }
 .cmp-tip-date { color: var(--text-3); margin-bottom: 5px; font-size: 11.5px; }
@@ -1274,3 +1272,19 @@ html:has(.welcome[open]) { overflow: hidden; }
   .asset-chart > .asset-news > .panel { position: absolute; inset: 0; display: flex; flex-direction: column; }
   .asset-chart .asset-news-list { flex: 1; min-height: 0; overflow-y: auto; }
 }
+
+/* Período marcado no gráfico (clicar e arrastar) */
+.measurable { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+.measure { position: absolute; left: 0; top: 0; z-index: 4; overflow: hidden; pointer-events: none; color: var(--text-2); }
+.measure.up { color: var(--up); }
+.measure.down { color: var(--down); }
+.measure-band { position: absolute; top: 0; bottom: 0; border: dashed currentColor; border-width: 0 1px; }
+.measure-band::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, currentColor, transparent); opacity: .16; }
+.measure > i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px var(--panel); }
+.measure-label { position: absolute; bottom: 10px; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 6px; background: var(--panel-2); border: 1px solid #2c3647; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .8); font-size: 12.5px; white-space: nowrap; }
+.measure-label b { font-weight: 600; }
+.measure-label span { color: var(--text-2); }
+.measure-hint { font-size: 11px; }
+.measure-hint .by-touch { display: none; }
+@media (pointer: coarse) { .measure-hint .by-touch { display: inline; } .measure-hint .by-mouse { display: none; } }
+@media (max-width: 720px) { .measure-label { flex-direction: column; gap: 2px; text-align: center; } }
