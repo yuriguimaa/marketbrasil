@@ -24,6 +24,7 @@ const NAV: { group?: string; items: [string, string, string, string?][] }[] = [
     // Brasil e EUA são uma página só (Bolsa de Valores), com seletor dentro: veja MarketSwitch.
     [BOLSA, 'Bolsa de Valores', 'br', 'BR · US'],
     ['/cripto', 'Criptomoedas', 'crypto'],
+    ['/fiis', 'FIIs', 'building'],
     ['/etfs', 'ETFs', 'etf'],
     ['/fundos', 'Fundos de Investimento', 'fund'],
   ] },
