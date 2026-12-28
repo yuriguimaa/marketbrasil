@@ -45,7 +45,7 @@ export default function Rankings() {
       <div className="page-head">
         <div>
           <h1>Rankings</h1>
-          <div className="sub">Melhores e piores desempenhos{mkt === 'BR' && universe === 'stocks' ? ' · ações com pelo menos R$ 1 milhão negociado no dia' : ''} · <UpdatedAt /></div>
+          <div className="sub">Melhores e piores desempenhos{mkt === 'BR' && universe === 'stocks' ? ' · ações com pelo menos R$ 1 milhão negociado no dia' : mkt === 'BR' ? ' · FIIs com pelo menos R$ 500 mil negociados no dia' : ''} · <UpdatedAt /></div>
         </div>
         <div className="actions">
           <Seg value={mkt} options={[['BR', 'Brasil'], ['US', 'Estados Unidos']]} onChange={setMkt} />

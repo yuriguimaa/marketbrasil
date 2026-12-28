@@ -22,6 +22,7 @@ import { news } from './providers/news.js';
 import { calendar } from './providers/calendar.js';
 import { getLogo } from './providers/logos.js';
 import { B3_ETFS } from './b3-etfs.js';
+import { B3_FIIS } from './b3-fiis.js';
 import { B3_STOCKS } from './b3-stocks.js';
 import { yahoo, yearly, YAHOO_SYMBOLS } from './providers/yahoo.js';
 import { B3_INDEX, B3_SYMBOLS, BCB_SERIES, COINGECKO_IDS, US_SYMBOLS } from './symbols.js';
@@ -317,6 +318,24 @@ export async function buildApp(): Promise<FastifyInstance> {
       const n = Object.keys(quotes).length;
       if (!n) return reply.code(502).send({ error: 'cotações das ações indisponíveis no momento' });
       reply.header('Cache-Control', n >= B3_STOCKS.length * 0.9 ? LIST_CACHE : 'public, max-age=30, s-maxage=60');
+      return { quotes, refs, dy, at: Date.now() };
+    });
+
+    // Todos os FIIs (e Fiagros, FI-Infras e FIPs) da lista, do mesmo jeito: cotação, referências e rendimentos de 12 meses.
+    api.get('/fiis', { config: limited }, async (_req, reply) => {
+      const data = await yearly(B3_FIIS);
+      const quotes: Quotes = {};
+      const refs: Record<string, Record<number, number>> = {};
+      const dy: Record<string, number> = {};
+      for (const [s, d] of Object.entries(data)) {
+        const flat = Math.abs(d.quote.change) < 0.005 && d.quote.volume === 0 ? { change: 0, changePct: 0 } : {};
+        quotes[s] = { ...d.quote, ...flat };
+        refs[s] = perfRefs(cleanBars(d.bars));
+        if (d.dy) dy[s] = d.dy;
+      }
+      const n = Object.keys(quotes).length;
+      if (!n) return reply.code(502).send({ error: 'cotações dos FIIs indisponíveis no momento' });
+      reply.header('Cache-Control', n >= B3_FIIS.length * 0.9 ? LIST_CACHE : 'public, max-age=30, s-maxage=60');
       return { quotes, refs, dy, at: Date.now() };
     });
 
