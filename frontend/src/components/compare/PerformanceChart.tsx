@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createChart, LineStyle, MismatchDirection, type IChartApi, type ISeriesApi, type Logical, type Time } from 'lightweight-charts';
 import { chartTheme } from '../PriceChart';
 import { pct } from '../../lib/format';
+import { attachPan } from '../../lib/pan';
 import { attachMeasure, returnBetween, type Span } from '../../lib/measure';
 import type { Point } from '../../lib/compareMetrics';
 import { itemLabel, type ComputedItem } from './model';
@@ -110,6 +111,8 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
     };
     placeMeasure.current = place;
     const detachMeasure = attachMeasure(el, chart, () => times.length - 1, (sp) => { spanRef.current = sp; place(); });
+    // só no tempo: a escala de rentabilidade se refaz a cada trecho visível
+    const detachPan = attachPan([el], chart);
     const follow = () => { if (spanRef.current) place(); };
     chart.timeScale().subscribeVisibleLogicalRangeChange(follow);
     chart.timeScale().subscribeSizeChange(follow);
@@ -149,9 +152,7 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
       const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
       zoomAt(chart, Math.exp(Math.max(-1, Math.min(1, dy * (e.ctrlKey ? 0.01 : 0.0025)))), e.clientX - el.getBoundingClientRect().left);
     };
-    const onDbl = () => chart.timeScale().fitContent();
     el.addEventListener('wheel', onWheel, { passive: false });
-    el.addEventListener('dblclick', onDbl);
     // sem zoom, o gráfico acompanha a largura mostrando o período inteiro; com zoom, mantém o trecho escolhido
     const ro = new ResizeObserver(() => {
       chart.applyOptions({ width: el.clientWidth });
@@ -159,8 +160,8 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
     });
     ro.observe(el);
     return () => {
-      clearTimeout(timer); ro.disconnect(); detachMeasure(); placeMeasure.current = () => {};
-      el.removeEventListener('wheel', onWheel); el.removeEventListener('dblclick', onDbl);
+      clearTimeout(timer); ro.disconnect(); detachMeasure(); detachPan(); placeMeasure.current = () => {};
+      el.removeEventListener('wheel', onWheel);
       chart.remove(); chartRef.current = null; series.current = new Map();
     };
     // `hidden` e o recálculo do zoom são aplicados nos efeitos abaixo, sem recriar o gráfico
@@ -207,7 +208,7 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
         <span className="cmp-zoom-info">
           {range
             ? <>Rentabilidade desde <b>{dateLabel(range.from)}</b> até {dateLabel(range.to)}</>
-            : <span className="dim">Arraste para medir um período · Shift + arrastar move · roda do mouse dá zoom · duplo clique volta</span>}
+            : <span className="dim">Arraste para medir um período · Ctrl + botão direito move · roda do mouse dá zoom · duplo clique volta</span>}
         </span>
         <div className="cmp-zoom-btns" role="group" aria-label="Zoom do gráfico">
           <button type="button" className="icon-btn" aria-label="Aproximar" title="Aproximar" onClick={() => chartRef.current && zoomAt(chartRef.current, ZOOM_STEP)}>+</button>
@@ -247,6 +248,7 @@ function zoomAt(chart: IChartApi, factor: number, x?: number) {
   const ts = chart.timeScale();
   const r = ts.getVisibleLogicalRange();
   if (!r) return;
+  ts.applyOptions({ fixLeftEdge: true, fixRightEdge: true }); // mover o gráfico solta as bordas
   const width = r.to - r.from;
   const pivot = x != null ? ts.coordinateToLogical(x) ?? (r.from + r.to) / 2 : (r.from + r.to) / 2;
   const next = Math.max(5, width * factor);

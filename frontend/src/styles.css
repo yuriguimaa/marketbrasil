@@ -1289,3 +1289,6 @@ html:has(.welcome[open]) { overflow: hidden; }
 .measure-hint .by-touch { display: none; }
 @media (pointer: coarse) { .measure-hint .by-touch { display: inline; } .measure-hint .by-mouse { display: none; } }
 @media (max-width: 720px) { .measure-label { flex-direction: column; gap: 2px; text-align: center; } }
+
+/* Movendo o gráfico com Ctrl + botão direito */
+.panning, .panning * { cursor: grabbing !important; }
