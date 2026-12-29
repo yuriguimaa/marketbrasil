@@ -695,6 +695,7 @@ main:focus { outline: none; }
 .odo-d { display: inline-block; height: 1.25em; overflow: hidden; }
 .odo-strip { display: flex; flex-direction: column; transition: transform .9s cubic-bezier(.2, .9, .25, 1); will-change: transform; }
 .odo-strip > span, .odo-c { display: block; height: 1.25em; }
+.odo-c { white-space: pre; }
 
 /* Transição de telas (View Transitions): menu e barra do topo ficam, o conteúdo atravessa */
 .sidebar { view-transition-name: sidebar; }
@@ -1288,3 +1289,6 @@ html:has(.welcome[open]) { overflow: hidden; }
 .measure-hint .by-touch { display: none; }
 @media (pointer: coarse) { .measure-hint .by-touch { display: inline; } .measure-hint .by-mouse { display: none; } }
 @media (max-width: 720px) { .measure-label { flex-direction: column; gap: 2px; text-align: center; } }
+
+/* Movendo o gráfico com Ctrl + botão direito */
+.panning, .panning * { cursor: grabbing !important; }

@@ -16,6 +16,8 @@ import { getFund, isFundId } from '../data/funds';
 import { fundMissing, useEnsureFunds } from '../services/funds';
 import { FundDetail } from '../components/funds/FundDetail';
 
+/** Os sinais descrevem a tendência: “Compra” e “Venda” na tela soariam como recomendação. */
+const SIG_LABEL = { Compra: 'Alta', Venda: 'Baixa', Neutro: 'Neutro' } as const;
 const sigClass = (s: string) => (s === 'Compra' ? 'up' : s === 'Venda' ? 'down' : 'muted');
 
 const PERF_WINDOWS: [string, number][] = [['7 dias', 5], ['30 dias', 21], ['3 meses', 63], ['6 meses', 126], ['12 meses', 252]];
@@ -122,7 +124,7 @@ export default function AssetPage() {
 
       {!tvOnly && <>
       <div className="grid g-3" style={{ marginTop: 12 }}>
-        <Panel flush title="Indicadores técnicos" right={tech && <span className={'chg ' + (tech.overall === 'Compra' ? 'up' : tech.overall === 'Venda' ? 'down' : 'flat')}>{tech.overall}</span>}
+        <Panel flush title="Indicadores técnicos" right={tech && <span className={'chg ' + (tech.overall === 'Compra' ? 'up' : tech.overall === 'Venda' ? 'down' : 'flat')}>{tech.overall === 'Neutro' ? 'Sem tendência' : 'Tendência de ' + SIG_LABEL[tech.overall].toLowerCase()}</span>}
           foot="Calculados sobre candles diários de 12 meses. Não é recomendação.">
           {tech ? (
             <>
@@ -133,12 +135,12 @@ export default function AssetPage() {
                   <span style={{ flex: tech.sell || 0.001, background: 'var(--down)' }} />
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginTop: 5 }}>
-                  <span className="up">Compra {tech.buy}</span><span className="dim">Neutro {tech.neutral}</span><span className="down">Venda {tech.sell}</span>
+                  <span className="up">Alta {tech.buy}</span><span className="dim">Neutro {tech.neutral}</span><span className="down">Baixa {tech.sell}</span>
                 </div>
               </div>
               <table className="t"><tbody>
                 {tech.signals.map((s) => (
-                  <tr key={s.name}><td className="l muted">{s.name}</td><td className="num">{s.value}</td><td className={sigClass(s.signal)} style={{ width: 70 }}>{s.signal}</td></tr>
+                  <tr key={s.name}><td className="l muted">{s.name}</td><td className="num">{s.value}</td><td className={sigClass(s.signal)} style={{ width: 70 }}>{SIG_LABEL[s.signal]}</td></tr>
                 ))}
               </tbody></table>
             </>

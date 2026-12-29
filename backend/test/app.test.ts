@@ -164,3 +164,15 @@ test('notícias do papel: nomes, assunto e filtro de nomes que também são outr
   assert.equal(vale('texto', 'Lucro da Vale cresce'), true);
   assert.equal(vale('texto', 'Quanto custa um vale-presente'), false);
 });
+
+test('notícia: o título define a categoria antes do resumo', async () => {
+  const { categoryOf } = await import('../src/providers/news.js');
+  assert.equal(categoryOf('Ibovespa em dólar sobe hoje', 'Ibovespa em dólar sobe hoje'), 'Mercado');
+  assert.equal(categoryOf('Ambev anuncia dividendos', 'Ambev anuncia dividendos. Com juros altos, papel cai'), 'Empresas');
+  assert.equal(categoryOf('Veja a agenda', 'Copom decide'), 'Juros');
+});
+
+test('FIIs com DY não confiável estão na lista do site', async () => {
+  const { B3_FIIS, FII_DY_UNRELIABLE } = await import('../src/b3-fiis.js');
+  for (const s of FII_DY_UNRELIABLE) assert.ok(B3_FIIS.includes(s), s);
+});

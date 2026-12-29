@@ -145,6 +145,6 @@ export function technicalSummary(bars: Bar[]) {
   if (vw != null && close != null) signals.push({ name: 'VWAP (período)', value: vw.toFixed(2), signal: sig(close > vw, close < vw) });
   const buy = signals.filter((s) => s.signal === 'Compra').length;
   const sell = signals.filter((s) => s.signal === 'Venda').length;
-  const overall = buy - sell >= 2 ? 'Compra' : sell - buy >= 2 ? 'Venda' : 'Neutro';
+  const overall: 'Compra' | 'Venda' | 'Neutro' = buy - sell >= 2 ? 'Compra' : sell - buy >= 2 ? 'Venda' : 'Neutro';
   return { signals, buy, sell, neutral: signals.length - buy - sell, overall };
 }
