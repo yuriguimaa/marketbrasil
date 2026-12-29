@@ -695,6 +695,7 @@ main:focus { outline: none; }
 .odo-d { display: inline-block; height: 1.25em; overflow: hidden; }
 .odo-strip { display: flex; flex-direction: column; transition: transform .9s cubic-bezier(.2, .9, .25, 1); will-change: transform; }
 .odo-strip > span, .odo-c { display: block; height: 1.25em; }
+.odo-c { white-space: pre; }
 
 /* Transição de telas (View Transitions): menu e barra do topo ficam, o conteúdo atravessa */
 .sidebar { view-transition-name: sidebar; }

@@ -33,11 +33,18 @@ const CATS: [string, RegExp][] = [
   ['FIIs', /\bFII|fundos? imobili|IFIX/i],
   ['Câmbio', /d[oó]lar|c[aâ]mbio|real se/i],
   ['Juros', /selic|copom|juros|tesouro|\bDI\b|renda fixa|cdi/i],
-  ['Economia', /infla[cç][aã]o|ipca|pib|fiscal|governo|desemprego|economia|banco central/i],
-  ['Internacional', /wall street|nasdaq|s&p|\bfed\b|eua|estados unidos|china|europa/i],
+  ['Economia', /infla[cç][aã]o|ipca|\bpib\b|fiscal|governo|desemprego|economia|banco central/i],
+  ['Internacional', /wall street|nasdaq|s&p|\bfed\b|\beua\b|estados unidos|china|europa/i],
   ['Mercado', /ibovespa|bolsa|a[cç][oõ]es|mercado/i],
-  ['Empresas', /lucro|balan[cç]o|resultado|dividendo|JCP|receita|aquisi[cç][aã]o|ipo/i],
+  ['Empresas', /lucro|balan[cç]o|resultado|dividendo|JCP|receita|aquisi[cç][aã]o|\bipos?\b/i],
 ];
+
+/** O título manda: o resumo costuma citar juros e dólar de passagem. Ibovespa no título é sempre Mercado. */
+export function categoryOf(title: string, text: string): string {
+  if (/ibovespa/i.test(title)) return 'Mercado';
+  const find = (s: string) => CATS.find(([, re]) => re.test(s))?.[0];
+  return find(title) ?? find(text) ?? 'Geral';
+}
 
 // Seções fora do tema mercado financeiro
 const OFF_TOPIC = /\/(brasil|politica|esportes?|saude|entretenimento|lifestyle|cultura|celebridades)\//i;
@@ -54,7 +61,7 @@ function parse(xml: string, source: string, keep: (raw: string, title: string) =
     const text = title + ' ' + desc;
     const tickers = new Set<string>((title.match(/\b[A-Z]{4}\d{1,2}\b/g) ?? []));
     for (const [sym, re] of Object.entries(NAMES)) if (re.test(title)) tickers.add(sym);
-    const category = (CATS.find(([, re]) => re.test(text)) ?? ['Geral'])[0];
+    const category = categoryOf(title, text);
     return { id: Buffer.from(link || title).toString('base64url').slice(-40), title, summary: desc, url: link.startsWith('http') ? link : undefined, source, category, publishedAt: pub, tickers: [...tickers] };
   }).filter((n) => n.title && !OFF_TOPIC.test(n.url ?? ''));
 }

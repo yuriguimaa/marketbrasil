@@ -232,3 +232,12 @@ export const B3_FIIS: readonly string[] = [
   'XPSF11',
   'ZAGH11',
 ];
+
+/**
+ * Fundos em que os pagamentos do Yahoo não servem para o DY: amortização somada ao rendimento ou pagamentos faltando.
+ * Na conferência com Clube FII e fiis.com.br (29/12/2026), o DY calculado diferiu mais de 3 pontos. Ficam com “—”.
+ */
+export const FII_DY_UNRELIABLE: ReadonlySet<string> = new Set([
+  'AAZQ11', 'AZIN11', 'BDIV11', 'BTRU11', 'CPTI11', 'ENDD11', 'ICNE11', 'JGPX11', 'JMBI11',
+  'KNOX11', 'NSLU11', 'PNPR11', 'PSEC11', 'RBIF11', 'RZLC11', 'TMPS11', 'XPID11', 'XPIE11',
+]);

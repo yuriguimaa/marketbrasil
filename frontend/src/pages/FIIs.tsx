@@ -28,7 +28,7 @@ export default function FIIs() {
       <DayMovers groups={[['fiis', 'FIIs', REAL_ESTATE], ['fiagros', 'Fiagros', FIAGROS], ['infra', 'FI-Infras', INFRA]]} />
       <div style={{ marginTop: 12 }}>
         <MarketExplorer
-          foot={<span>DY 12m: rendimentos pagos em 12 meses sobre o preço atual; “—” quando não há registro de pagamento. Clique no cabeçalho para ordenar.</span>}
+          foot={<span>DY 12m: rendimentos pagos em 12 meses sobre o preço atual; “—” quando falta registro confiável dos pagamentos. Clique no cabeçalho para ordenar.</span>}
           liquidity={[['alta', 'Alta (≥ R$ 5 mi/dia)', 5e6, Infinity], ['media', 'Média (R$ 500 mil–5 mi)', 5e5, 5e6], ['baixa', 'Baixa (< R$ 500 mil)', 0, 5e5]]}
           categories={[
             { id: 'todos', label: 'Todos', assets: BR_FIIS, columns },

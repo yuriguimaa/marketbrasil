@@ -137,6 +137,16 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
     return hist.bars.map((b) => ({ ...b, time: b.time + sh }));
   }, [hist, asset]);
 
+  // 1M, 3M e 6M não têm pregões para as médias longas: elas saem do histórico de 1 ano e só o trecho visível é desenhado
+  const [year, setYear] = useState<Bar[]>([]);
+  const needYear = (period === '1M' || period === '3M' || period === '6M') && ['mm20', 'mm50', 'mm200'].some((k) => inds.has(k as never));
+  useEffect(() => {
+    let alive = true;
+    setYear([]);
+    if (needYear) loadHistory(asset.symbol, '1A').then((h) => { if (alive) setYear(h.bars); }, () => {});
+    return () => { alive = false; };
+  }, [asset.symbol, needYear]);
+
   const showRsi = full && inds.has('rsi');
   const showMacd = full && inds.has('macd');
 
@@ -192,9 +202,16 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
       const s = chart.addLineSeries({ color, lineWidth: width, lineStyle: style, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, priceFormat: pf });
       s.setData(pts.map((p) => ({ time: p.time as Time, value: p.value })));
     };
-    if (inds.has('mm20')) line(sma(bars, 20), '#e9b949');
-    if (inds.has('mm50')) line(sma(bars, 50), '#4c8dff');
-    if (inds.has('mm200')) line(sma(bars, 200), '#c084fc');
+    const avg = (n: number) => {
+      const own = sma(bars, n);
+      const seen = new Set(bars.map((b) => b.time));
+      const sh = shiftFor(asset, false);
+      const long = needYear ? sma(year, n).map((p) => ({ ...p, time: p.time + sh })).filter((p) => seen.has(p.time)) : [];
+      return long.length > own.length ? long : own;
+    };
+    if (inds.has('mm20')) line(avg(20), '#e9b949');
+    if (inds.has('mm50')) line(avg(50), '#4c8dff');
+    if (inds.has('mm200')) line(avg(200), '#c084fc');
     if (inds.has('ema9')) line(ema(bars, 9), '#2dd4bf');
     if (inds.has('bb')) {
       const bb = bollinger(bars);
@@ -289,7 +306,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
     });
     ro.observe(el);
     return () => { cancelAnimationFrame(raf); cancelAnimationFrame(placeRaf); detachMeasure(); placeMeasure.current = () => {}; ro.disconnect(); chart.remove(); subs.forEach((c) => c.remove()); chartRef.current = null; mainSeries.current = null; };
-  }, [bars, type, inds, height, showRsi, showMacd]); // eslint-disable-line
+  }, [bars, year, type, inds, height, showRsi, showMacd]); // eslint-disable-line
 
   // Atualização em tempo real da última barra, animada: a vela/linha "anda" até o novo preço
   // e um pulso verde/vermelho marca a alta ou a queda no ponto atual.
@@ -339,7 +356,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
     };
     animRef.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(animRef.current);
-  }, [q?.price, bars, type, inds]); // eslint-disable-line
+  }, [q?.price, bars, year, type, inds]); // eslint-disable-line
 
   const toggle = (i: Ind) => setInds((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; });
   const lb = legend ?? bars[bars.length - 1];

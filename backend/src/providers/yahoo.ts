@@ -129,6 +129,7 @@ export const yahoo: Provider = {
       if (r.status !== 'fulfilled') return;
       const sym = list[i];
       const m = r.value.meta ?? {};
+      // antes da abertura o Yahoo manda máxima e mínima zeradas: valem as da série do último pregão
       const price = m.regularMarketPrice;
       const prev = m.chartPreviousClose ?? m.previousClose;
       if (price == null || prev == null || !isFinite(price) || !isFinite(prev)) return;
@@ -136,7 +137,7 @@ export const yahoo: Provider = {
       const opens = (r.value.indicators?.quote?.[0]?.open ?? []).filter((v): v is number => v != null);
       out[sym] = {
         symbol: sym, price, prevClose: prev, change: price - prev, changePct: ((price - prev) / prev) * 100,
-        open: opens[0] ?? prev, high: m.regularMarketDayHigh ?? Math.max(price, ...closes), low: m.regularMarketDayLow ?? Math.min(price, ...closes),
+        open: opens[0] ?? prev, high: m.regularMarketDayHigh || Math.max(price, ...closes), low: m.regularMarketDayLow || Math.min(price, ...closes),
         volume: m.regularMarketVolume ?? 0, volumeFin: INDEX.has(sym) ? 0 : CRYPTO.has(sym) ? (m.regularMarketVolume ?? 0) : (m.regularMarketVolume ?? 0) * price,
         updatedAt: (m.regularMarketTime ?? Date.now() / 1000) * 1000,
         source: BR.has(sym) ? 'delayed' : 'live', delayMin: BR.has(sym) ? 15 : undefined, provider: 'Yahoo Finance',
