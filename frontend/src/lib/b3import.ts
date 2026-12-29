@@ -103,7 +103,17 @@ export function parseB3(sheets: Sheet[], known: (symbol: string) => boolean): B3
   let found = false;
   for (const sh of sheets) {
     const H = findHeader(sh.rows, ['codigo de negociacao', 'quantidade']);
-    if (!H) continue;
+    if (!H) {
+      // Renda Fixa e Tesouro não têm código de negociação: avisa em vez de sumir com eles
+      const F = findHeader(sh.rows, ['produto', 'vencimento', 'quantidade']);
+      if (!F) continue;
+      found = true;
+      for (const r of sh.rows.slice(F.at + 1)) {
+        const product = String(r[F.col('produto')] ?? '').trim();
+        if (product && !/^total/i.test(product)) addSkip(skipped, product, 'renda fixa ou Tesouro (ainda não importado)');
+      }
+      continue;
+    }
     found = true;
     const cSym = H.col('codigo de negociacao'), cClose = H.col('preco de fechamento'), cVal = H.col('valor atualizado');
     // "Quantidade" exata (há também "Quantidade Disponível" e "Quantidade Indisponível")
