@@ -208,7 +208,7 @@ export function PerformanceChart({ items, hidden, height = 380, onZoomValues }: 
         <span className="cmp-zoom-info">
           {range
             ? <>Rentabilidade desde <b>{dateLabel(range.from)}</b> até {dateLabel(range.to)}</>
-            : <span className="dim">Arraste para medir um período · Ctrl + botão direito move · roda do mouse dá zoom · duplo clique volta</span>}
+            : <span className="dim">Arraste para medir um período · Ctrl + arrastar move · roda do mouse dá zoom · duplo clique volta</span>}
         </span>
         <div className="cmp-zoom-btns" role="group" aria-label="Zoom do gráfico">
           <button type="button" className="icon-btn" aria-label="Aproximar" title="Aproximar" onClick={() => chartRef.current && zoomAt(chartRef.current, ZOOM_STEP)}>+</button>

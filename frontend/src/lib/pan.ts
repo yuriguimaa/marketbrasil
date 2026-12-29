@@ -7,8 +7,8 @@ interface Opts {
 }
 
 /**
- * Ctrl + botão direito + arrastar move o gráfico, em qualquer um dos elementos dados (o gráfico e seus
- * sub-gráficos). A biblioteca só arrasta com o botão esquerdo, por isso o movimento é feito aqui.
+ * Ctrl + arrastar (com o botão esquerdo ou o direito) move o gráfico, em qualquer um dos elementos dados (o gráfico e seus
+ * sub-gráficos). A biblioteca não arrasta com o direito, por isso o movimento é feito aqui.
  * Duplo clique volta ao enquadramento inicial.
  */
 export function attachPan(els: (HTMLElement | null)[], chart: IChartApi, { series = [], onMove }: Opts = {}) {
@@ -17,6 +17,7 @@ export function attachPan(els: (HTMLElement | null)[], chart: IChartApi, { serie
   let start: { x: number; y: number; pos: number; perBar: number; perPx: number; min: number; max: number } | null = null;
   let active: HTMLElement | null = null;
   let noMenu = false;
+  let held = 0; // botão que começou o movimento, como em `buttons`
   let frozen: { min: number; max: number } | null = null;
 
   const setRange = (r: typeof frozen) => {
@@ -31,10 +32,11 @@ export function attachPan(els: (HTMLElement | null)[], chart: IChartApi, { serie
 
   const onDown = (e: PointerEvent) => {
     noMenu = false;
-    if (e.pointerType === 'touch' || e.button !== 2 || !e.ctrlKey) return;
+    if (e.pointerType === 'touch' || (e.button !== 0 && e.button !== 2) || !e.ctrlKey) return;
     const view = ts.getVisibleLogicalRange();
     if (!view) return;
     noMenu = true;
+    held = e.button === 2 ? 2 : 1;
     e.preventDefault();
     active = e.currentTarget as HTMLElement;
     active.classList.add('panning');
@@ -53,7 +55,7 @@ export function attachPan(els: (HTMLElement | null)[], chart: IChartApi, { serie
   const stop = () => { start = null; active?.classList.remove('panning'); active = null; };
   const onMoveEv = (e: PointerEvent) => {
     if (!start) return;
-    if (!(e.buttons & 2)) { stop(); return; } // soltou fora da janela
+    if (!(e.buttons & held)) { stop(); return; } // soltou fora da janela
     ts.scrollToPosition(start.pos - (e.clientX - start.x) / start.perBar, false);
     if (start.perPx) {
       const d = (e.clientY - start.y) * start.perPx;
