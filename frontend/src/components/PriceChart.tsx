@@ -303,7 +303,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
     // as larguras só existem depois do primeiro desenho
     let raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => syncRange(chart.timeScale().getVisibleLogicalRange())); });
 
-    const detachPan = attachPan([el, showRsi ? rsiRef.current : null, showMacd ? macdRef.current : null], chart, { series: priced, onMove: placeSoon });
+    const detachPan = attachPan([el, showRsi ? rsiRef.current : null, showMacd ? macdRef.current : null], chart, { series: priced, onMove: () => { placeSoon(); setPulse(null); } });
 
     const ro = new ResizeObserver(() => {
       chart.applyOptions({ width: el.clientWidth });
@@ -381,7 +381,7 @@ export function PriceChart({ asset, height = 380, defaultPeriod = '1D', full = f
           </div>
         )}
         <div style={{ flex: 1 }} />
-        <span className="measure-hint dim"><span className="by-mouse" title="Shift + arrastar também move o gráfico. Duplo clique volta ao início.">Arraste para medir · Ctrl + botão direito move</span><span className="by-touch">Segure e arraste para medir um período</span></span>
+        <span className="measure-hint dim"><span className="by-mouse" title="Shift + arrastar também move o gráfico. Duplo clique volta ao início.">Arraste para medir · Ctrl + arrastar move</span><span className="by-touch">Segure e arraste para medir um período</span></span>
         {hist && <span className="dim" style={{ fontSize: 11 }}>Histórico <SourceTag source={hist.source} /></span>}
       </div>
       {full && (

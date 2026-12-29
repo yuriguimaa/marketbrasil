@@ -21,7 +21,7 @@ const HOLD_MS = 280;
 
 /**
  * Clicar e arrastar marca um período (no toque: segurar e arrastar). A marcação fica até o próximo
- * clique ou Esc. Shift + arrastar move o gráfico, papel que antes era do arrastar simples.
+ * clique ou Esc. Ctrl ou Shift + arrastar move o gráfico (veja pan.ts), papel que antes era do arrastar simples.
  */
 export function attachMeasure(el: HTMLElement, chart: IChartApi, lastIndex: () => number, onSpan: (s: Span | null) => void) {
   const ts = chart.timeScale();
@@ -47,7 +47,7 @@ export function attachMeasure(el: HTMLElement, chart: IChartApi, lastIndex: () =
     if (e.pointerType === 'touch' || e.button !== 0) return;
     // definido antes de a biblioteca receber o clique: só com Shift o arrastar move o gráfico
     chart.applyOptions({ handleScroll: { pressedMouseMove: e.shiftKey } });
-    if (e.shiftKey || !inPane(e.clientX, e.clientY)) return;
+    if (e.shiftKey || e.ctrlKey || !inPane(e.clientX, e.clientY)) return;
     mode = 'pressed';
     startX = localX(e.clientX);
   };
