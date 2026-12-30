@@ -115,6 +115,7 @@ export const B3_STOCK_NAMES: Readonly<Record<string, string>> = {
   CSNA3: 'CSN ON',
   CSUD3: 'CSU Digital ON',
   CTAX3: 'Contax ON',
+  CTKA3: 'Karsten ON',
   CTKA4: 'Karsten PN',
   CURY3: 'Cury ON',
   CVCB3: 'CVC ON',

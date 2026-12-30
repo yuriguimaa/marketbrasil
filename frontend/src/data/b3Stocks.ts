@@ -115,6 +115,7 @@ export const B3_STOCK_LIST: readonly [string, string, string][] = [
   ['CSNA3', 'CSN ON', 'Siderurgia e Metalurgia'],
   ['CSUD3', 'CSU Digital ON', 'Tecnologia'],
   ['CTAX3', 'Contax ON', 'Tecnologia'],
+  ['CTKA3', 'Karsten ON', 'Vestuário e Calçados'],
   ['CTKA4', 'Karsten PN', 'Vestuário e Calçados'],
   ['CURY3', 'Cury ON', 'Construção e Imóveis'],
   ['CVCB3', 'CVC ON', 'Turismo'],
