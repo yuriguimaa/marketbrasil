@@ -222,6 +222,7 @@ export const B3_STOCK_NAMES: Readonly<Record<string, string>> = {
   LUXM4: 'Trevisa PN',
   LWSA3: 'LWSA (Locaweb) ON',
   MAPT3: 'Cemepe ON',
+  MAPT4: 'Cemepe PN',
   MATD3: 'Mater Dei ON',
   MBRF3: 'MBRF (Marfrig e BRF) ON',
   MDIA3: 'M. Dias Branco ON',

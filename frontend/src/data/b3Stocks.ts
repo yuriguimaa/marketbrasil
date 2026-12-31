@@ -222,6 +222,7 @@ export const B3_STOCK_LIST: readonly [string, string, string][] = [
   ['LUXM4', 'Trevisa PN', 'Transporte e Logística'],
   ['LWSA3', 'LWSA (Locaweb) ON', 'Tecnologia'],
   ['MAPT3', 'Cemepe ON', 'Holdings'],
+  ['MAPT4', 'Cemepe PN', 'Holdings'],
   ['MATD3', 'Mater Dei ON', 'Saúde'],
   ['MBRF3', 'MBRF (Marfrig e BRF) ON', 'Alimentos'],
   ['MDIA3', 'M. Dias Branco ON', 'Alimentos'],
